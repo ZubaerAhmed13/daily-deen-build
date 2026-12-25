@@ -156,13 +156,6 @@
 
 :root[data-companion-theme]:not([data-companion-theme="jade"])
   #app
-  .brand-mark {
-  background: linear-gradient(150deg, var(--look-hero-edge), var(--look-hero));
-  color: var(--look-highlight);
-}
-
-:root[data-companion-theme]:not([data-companion-theme="jade"])
-  #app
   .sidebar
   nav
   a

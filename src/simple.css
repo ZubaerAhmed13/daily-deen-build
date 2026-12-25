@@ -1581,31 +1581,10 @@
   padding-inline: 22px;
 }
 
-/* ---------- A word from the maker ---------- */
-#app#app .made-by {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  margin: 26px 0 0;
-  padding: 22px 18px;
-  text-align: center;
-}
-#app#app .made-by svg {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 4px;
-  color: var(--e-accent);
-}
-#app#app .made-by p {
-  margin: 0;
-  color: var(--e-muted);
-  font-size: 0.95rem;
-}
-#app#app .made-by strong {
-  color: var(--e-ink);
-}
-#app#app .made-by p + p {
-  color: var(--e-ink);
-  font-size: 1.1rem;
-  font-weight: 600;
+/* ---------- The logo beside the name ---------- */
+#app#app .brand-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
 }

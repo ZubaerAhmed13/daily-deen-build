@@ -93,7 +93,7 @@ self.addEventListener('fetch',event=>{const request=event.request,url=new URL(re
    })());return;
  }
  /* A text notice or picture opened by itself is that file, not the app. */
- if(request.mode==='navigate'&&!/\\.(txt|png|svg|json|ics)$/.test(url.pathname)){event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(new URL('index.html',scope).href))||fetch(request)));return;}
+ if(request.mode==='navigate'&&!/\\.(txt|png|svg|json|ics|apk)$/.test(url.pathname)){event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(new URL('index.html',scope).href))||fetch(request)));return;}
  if(URLS.some(value=>new URL(value).pathname===url.pathname)){event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(request,{ignoreSearch:true}))||fetch(request)));return;}
  if(!url.pathname.startsWith(new URL('assets/',scope).pathname))return;
  event.respondWith((async()=>{for(const name of (await caches.keys()).filter(name=>name.startsWith(PREFIX)&&name!==CACHE).reverse()){const hit=await (await caches.open(name)).match(request,{ignoreSearch:true});if(hit)return hit;}return fetch(request);})());

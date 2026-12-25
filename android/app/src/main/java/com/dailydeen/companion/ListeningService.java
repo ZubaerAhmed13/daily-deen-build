@@ -159,7 +159,7 @@ public class ListeningService extends Service {
         Notices.channels(this);
         Notification notice =
                 new Notification.Builder(this, Notices.LISTENING)
-                        .setSmallIcon(R.drawable.ic_moon)
+                        .setSmallIcon(R.drawable.ic_mark)
                         .setColor(getColor(R.color.brand))
                         .setContentTitle(title)
                         .setContentText(artist)

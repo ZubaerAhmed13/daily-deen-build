@@ -63,12 +63,6 @@ body:has(.today-main) .location-chip {
   background: #d7f0eb;
 }
 
-.brand-mark {
-  background: linear-gradient(150deg, #078a7d 0%, #106b58 54%, #123e38 100%);
-  color: #ffe4a4;
-  box-shadow: 0 7px 17px rgba(7, 100, 88, 0.2);
-}
-
 .sidebar nav a[aria-current] {
   border-color: #c6e2d8;
   background: linear-gradient(112deg, #ddf4e9, #eef9f2);

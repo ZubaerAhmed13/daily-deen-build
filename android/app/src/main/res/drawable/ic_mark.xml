@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo in one colour for the status bar. Drawn by scripts/build-logo.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group android:scaleX="0.12" android:scaleY="0.12" android:translateX="-6.6" android:translateY="-4.2">
+        <path android:fillColor="#FFFFFF" android:pathData="M192 146.83A146 146 0 1 1 192 421.17V392.01A108.04 108.04 0 0 0 192 175.99ZM150 40L173 114H127ZM133 120H167V162H182L175 179V430H125V179L118 162H133Z" />
+    </group>
+</vector>

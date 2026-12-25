@@ -66,7 +66,7 @@ final class Notices {
             Context context, String channel, String title, String text) {
         channels(context);
         return new Notification.Builder(context, channel)
-                .setSmallIcon(R.drawable.ic_moon)
+                .setSmallIcon(R.drawable.ic_mark)
                 .setColor(context.getColor(R.color.brand))
                 .setContentTitle(title)
                 .setContentText(text)

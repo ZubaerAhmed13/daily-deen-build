@@ -68,11 +68,6 @@
   background: linear-gradient(160deg, #fffefa, #f0f7ef);
 }
 
-#app .brand-mark {
-  border-radius: 15px;
-  background: linear-gradient(148deg, #09866f, #12463c);
-}
-
 #app .sidebar nav a[aria-current] {
   border-color: var(--section-line);
   background: var(--section-tint);

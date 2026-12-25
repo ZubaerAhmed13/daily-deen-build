@@ -170,12 +170,6 @@ body {
 #app#app .brand {
   color: var(--e-ink);
 }
-#app#app .brand-mark {
-  background: var(--e-accent);
-  color: var(--e-on-accent);
-  border-radius: 13px;
-  box-shadow: none;
-}
 #app#app .sidebar nav a {
   color: var(--e-ink);
   background: transparent;

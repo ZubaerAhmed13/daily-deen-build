@@ -470,7 +470,7 @@ function render() {
     content += `<div id="companion-app"></div><div data-continuation></div><div id="home-extras">${homeExtras(today)}</div>`;
   }
   const tabs = TABS.map((key) => nav.find(([id]) => id === key)!);
-  root.innerHTML = `<a class="skip-link" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="#today" aria-label="Daily Deen home"><span class="brand-mark">${icon("moon")}</span><span>Daily<br><strong>Deen</strong></span></a><nav aria-label="Main navigation">${tabs
+  root.innerHTML = `<a class="skip-link" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="#today" aria-label="Daily Deen home"><img class="brand-logo" src="./icon.svg" alt="" width="44" height="44"><span>Daily<br><strong>Deen</strong></span></a><nav aria-label="Main navigation">${tabs
     .map(
       ([key, label, glyph]) =>
         `<a href="#${key}" data-tab="${key}"${key === activeNav || (key === "library" && activeNav === "settings") ? ' aria-current="page"' : ""}>${icon(glyph)}<span>${label}</span></a>`,
@@ -906,7 +906,8 @@ function bind() {
         (form.querySelector("#timezone") as HTMLInputElement).value =
           suggestTimeZone(lat, lon);
         refreshSettingsDraft();
-        keepPreferences(form);
+        if (form.hasAttribute("data-unsaved")) keepPreferences(form);
+        else saySaved();
       } catch (e) {
         if (form.isConnected && revision === locationRevision)
           message((e as Error).message);

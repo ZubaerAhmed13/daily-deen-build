@@ -129,5 +129,11 @@ export async function mountReferences(host: HTMLElement): Promise<void> {
       L("Fonts, icons & licences", "ফন্ট, আইকন ও লাইসেন্স"),
       `<p>${out("./content/NOTICES.txt", L("All notices", "সব নোটিশ"))} · ${out("./content/OFL.txt", "Amiri Quran")} · ${out("./content/BENGALI-OFL.txt", "Noto Sans Bengali")} · ${out("./LUCIDE_LICENSE.txt", "Lucide")}</p>`,
     ),
+    `<section class="rf-letter" aria-label="${L("A few words for you", "আপনার জন্য কিছু কথা")}">
+      <h2>${L("Assalamu alaikum, dear reader", "আসসালামু আলাইকুম, প্রিয় পাঠক")}</h2>
+      <p>${L("Thank you for spending a part of your day here. May Allah accept your prayers and your good deeds, put peace in your heart, and make every difficulty easy for you. May He bless you, your parents and everyone you love, and gather us all in Jannah.", "দিনের একটু সময় এখানে কাটানোর জন্য আপনাকে ধন্যবাদ। আল্লাহ আপনার সালাত ও সব ভালো কাজ কবুল করুন, আপনার অন্তরে শান্তি দিন এবং আপনার প্রতিটি কষ্ট সহজ করে দিন। তিনি আপনাকে, আপনার মা-বাবাকে ও আপনার সব প্রিয়জনকে বরকত দিন এবং আমাদের সবাইকে জান্নাতে একত্র করুন।")}</p>
+      <p>${L("If this app has helped you, just pray for me and my family.", "এই অ্যাপ আপনার উপকারে এলে শুধু আমার ও আমার পরিবারের জন্য দোয়া করবেন।")}</p>
+      <p class="rf-signed"><strong>Zubaer Ahmed</strong><small>${L("Made with Claude", "Claude-এর সাহায্যে তৈরি")}</small></p>
+    </section>`,
   ].join("");
 }

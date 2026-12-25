@@ -74,6 +74,7 @@ Daily adhkar|প্রতিদিনের যিকির
 My goals|আমার লক্ষ্য
 Special days|বিশেষ দিন
 Privacy|গোপনীয়তা
+References|তথ্যসূত্র
 Imam guidance|দ্বীনি নির্দেশনা
 Daily|ডেইলি
 Deen|দ্বীন
@@ -723,7 +724,6 @@ This timetable works for this session but could not be saved.|সময়সূ
 Times must use 24-hour HH:MM format.|সময় ২৪ ঘণ্টার ঘণ্টা:মিনিট পদ্ধতিতে লিখুন।
 Timetable version 1 and a source name are required.|সময়সূচির সঠিক তথ্য ও উৎসের নাম প্রয়োজন।
 Timetables must be smaller than 1 MB.|সময়সূচির তথ্য ১ এমবির কম হতে হবে।
-Timezone estimated from an offline map. Check it for your location before saving.|অফলাইন মানচিত্র থেকে সময় অঞ্চল অনুমান করা হয়েছে। সংরক্ষণের আগে আপনার স্থান অনুযায়ী যাচাই করুন।
 To install: use your browser’s Install app option. On iPhone or iPad, use Share → Add to Home Screen.|ইনস্টল করতে ব্রাউজারের অ্যাপ ইনস্টল অপশন ব্যবহার করুন। আইফোন বা আইপ্যাডে শেয়ার → হোম স্ক্রিনে যোগ করুন।
 Travel updates pause while you use this form. Your selected location stays in use. Change page to resume location checks.|ফর্ম ব্যবহারের সময় অবস্থান পরীক্ষা থেমে থাকে। বাছাই করা অবস্থান ব্যবহৃত হবে। অন্য পাতায় গেলে পরীক্ষা চলবে।
 You are offline.|আপনি অফলাইনে আছেন।

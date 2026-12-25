@@ -138,19 +138,6 @@ h1:focus {
 .brand strong {
   font-weight: 600;
 }
-.brand-mark {
-  width: 45px;
-  height: 49px;
-  background: var(--green);
-  border-radius: 22px 22px 8px 8px;
-  display: grid;
-  place-items: center;
-  color: #f2dfae;
-}
-.brand-mark svg {
-  width: 28px;
-  height: 28px;
-}
 nav {
   display: grid;
   gap: 9px;

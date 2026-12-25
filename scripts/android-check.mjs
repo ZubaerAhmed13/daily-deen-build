@@ -512,7 +512,7 @@ await part("sharing", async () => {
     picture(`clock-${setting}`);
   }
   await page.evaluate(() => (location.hash = "settings/share"));
-  await page.click("[data-app-share]");
+  await page.locator("[data-app-share]").first().click();
   await wait(3000);
   picture("share");
   check(

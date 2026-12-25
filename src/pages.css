@@ -294,6 +294,35 @@
 #app#app .rf-card[open] {
   padding-bottom: 18px;
 }
+/* A letter on the page itself, without a box around it. */
+#app#app .rf-letter {
+  display: grid;
+  gap: 12px;
+  margin: 34px 4px 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--e-sep-strong);
+}
+#app#app .rf-letter h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+#app#app .rf-letter p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--e-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+#app#app .rf-letter .rf-signed {
+  margin-top: 8px;
+}
+#app#app .rf-signed :is(strong, small) {
+  display: block;
+}
+#app#app .rf-signed small {
+  color: var(--e-muted);
+}
 #app#app .rf-chips {
   display: flex;
   flex-wrap: wrap;
@@ -563,8 +592,19 @@
   text-align: center;
 }
 /* Dark on white in every theme: many cameras cannot read it the other way. */
+#app#app #share-app {
+  display: grid;
+  gap: 14px;
+}
+#app#app .share-app h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+#app#app .share-app > h2 + img {
+  margin-top: 16px;
+}
 #app#app .share-app img {
-  width: min(260px, 100%);
+  width: min(220px, 100%);
   height: auto;
   border: 1px solid var(--e-sep);
   border-radius: 20px;
@@ -593,4 +633,29 @@
 }
 #app#app .share-app-actions .button[hidden] {
   display: none;
+}
+#app#app .share-apk-head {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: start;
+}
+#app#app .share-apk-head img {
+  width: 60px;
+  border: 0;
+  border-radius: 15px;
+}
+#app#app .share-apk-head p {
+  margin: 3px 0 0;
+  color: var(--e-muted);
+  font-size: 0.95rem;
+}
+/* The download stands on its own line above the two ways to pass it on. */
+#app#app .share-apk .share-app-actions {
+  flex-wrap: wrap;
+}
+#app#app .share-apk .share-app-actions > a.button {
+  flex: 1 0 100%;
 }

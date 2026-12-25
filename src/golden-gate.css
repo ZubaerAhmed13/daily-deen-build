@@ -67,17 +67,6 @@ body {
 .brand strong {
   font-weight: 730;
 }
-.brand-mark {
-  width: 44px;
-  height: 47px;
-  border-radius: 17px 17px 10px 10px;
-  background: linear-gradient(144deg, #296b52, #154738 69%, #10392d);
-  border: 1px solid rgba(255, 255, 255, 0.27);
-  color: #f7d89d;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 7px 15px rgba(23, 75, 55, 0.13);
-}
 .sidebar nav {
   gap: 6px;
 }
@@ -518,15 +507,7 @@ button[data-study-reveal][aria-pressed="true"] {
   --icon-soft-green: #e5f2e8;
   --icon-soft-gold: #f6edd9;
 }
-:is(
-    .sidebar nav a,
-    .settings-item,
-    .button,
-    .text-button,
-    .location-chip,
-    .brand-mark
-  )
-  svg {
+:is(.sidebar nav a, .settings-item, .button, .text-button, .location-chip) svg {
   display: block;
   stroke-width: 2;
   stroke-linecap: round;
@@ -574,12 +555,6 @@ button[data-study-reveal][aria-pressed="true"] {
 }
 .sidebar nav a[aria-current]:hover > svg {
   color: #fffefa;
-}
-.brand-mark svg {
-  width: 29px;
-  height: 29px;
-  stroke-width: 1.95;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
 }
 .location-chip svg {
   width: 19px;
