@@ -428,7 +428,17 @@ await part("the halal check", async () => {
             ?.textContent.replace(/\s+/g, " "),
         )),
     );
-    if (code === "4001686301265") picture("real-product");
+    if (code === "4001686301265") {
+      check(
+        "its photo appears",
+        await page
+          .waitForSelector(".halal-photo img.is-whole", { timeout: 20000 })
+          .then(() => true)
+          .catch(() => false),
+      );
+      await wait(600);
+      picture("real-product");
+    }
     await wait(4000);
   }
   check(
