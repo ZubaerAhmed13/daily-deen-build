@@ -442,15 +442,15 @@ export function marked(
   findings: Finding[],
 ): { text: string; level: Level | null }[] {
   const levels = new Map<string, Level>();
-  for (const { word, level } of findings)
-    for (const part of word?.split(/[^\p{L}\d]+/u) ?? [])
-      if (part.length > 2 || part === word) levels.set(part, level);
+  for (const { word = "", level } of findings)
+    // An E-number is one piece; of several words each long one counts.
+    for (const part of /^e[ -]?\d/.test(word)
+      ? [word.replace(/[^a-z\d]/g, "")]
+      : word.split(/[^\p{L}]+/u).filter((one) => one.length > 2))
+      levels.set(part, level);
   const parts: { text: string; level: Level | null }[] = [];
   for (const part of text.split(/(\bE[ -]?\d{3,4}[a-j]?\b|[\p{L}\p{M}]+)/iu)) {
-    const level =
-      levels.get(plain(part)) ??
-      levels.get(plain(part).replace(/[ -]/g, "")) ??
-      null;
+    const level = levels.get(plain(part).replace(/[ -]/g, "")) ?? null;
     const last = parts.at(-1);
     if (last && last.level === level) last.text += part;
     else if (part) parts.push({ text: part, level });
@@ -483,6 +483,8 @@ export const mend = (text: string) =>
     .replace(/[\p{L}\p{M}\d|]{6,}/gu, (word) => {
       const letters = plain(word);
       if (KEY.includes(letters)) return word;
-      return KEY.find((key) => oneOff(letters, key)) ?? word;
+      // “rn” and “m” look alike.
+      const other = letters.replace(/rn/g, "m");
+      return KEY.find((key) => key === other || oneOff(letters, key)) ?? word;
     })
     .trim();

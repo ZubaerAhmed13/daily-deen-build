@@ -11,12 +11,16 @@ const out = [];
 const norm = (t) => new Set(t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/\p{L}{5,}/gu) ?? []);
 const { mend, assessText } = await import("../src/halal/assess.ts");
 const list = [];
-for (const lang of ["de", "en", "de", "fr"]) {
-  const page = list.filter((p) => p.lang === lang).length ? 2 : 1;
-  const r = await fetch(`https://world.openfoodfacts.org/api/v2/search?languages_tags=en:${{ de: "german", en: "english", fr: "french" }[lang]}&states_tags=en:ingredients-completed,en:photos-validated&sort_by=unique_scans_n&page_size=40&page=${page}&fields=code,product_name,lang,ingredients_text,image_ingredients_url`, { headers: UA });
-  console.log(r.status);
-  list.push(...((await r.json().catch(() => ({}))).products ?? []));
-  await new Promise((s) => setTimeout(s, 7000));
+const notes = [];
+for (const [country, page] of [["germany", 1], ["germany", 2], ["austria", 1], ["united-kingdom", 1], ["ireland", 1]]) {
+  for (let tries = 0; tries < 3; tries++) {
+    const r = await fetch(`https://world.openfoodfacts.org/api/v2/search?countries_tags_en=${country}&sort_by=unique_scans_n&page_size=50&page=${page}&fields=code,product_name,lang,ingredients_text,image_ingredients_url`, { headers: UA }).catch((e) => ({ status: String(e), json: async () => ({}) }));
+    const got = (await r.json().catch(() => ({}))).products ?? [];
+    notes.push([country, r.status, got.length]);
+    list.push(...got);
+    await new Promise((s) => setTimeout(s, 7000));
+    if (got.length) break;
+  }
 }
 const seen = new Set();
 for (const p of list) {
@@ -37,7 +41,7 @@ for (const p of list) {
   writeFileSync(`result/${p.code}.txt`, p.ingredients_text + "\n=====\n" + best.text);
   await new Promise((s) => setTimeout(s, 700));
 }
-const sum = { photos: out.length, shown: out.filter((o) => o.shown).length, falseCalm: out.filter((o) => o.falseCalm).length, clearShown: out.filter((o) => o.shown && !o.found).length, missedOne: out.filter((o) => o.shown && o.found && o.truth.split(",").some((t) => t && !o.found.split(",").includes(t))).length };
+const sum = { notes, photos: out.length, shown: out.filter((o) => o.shown).length, falseCalm: out.filter((o) => o.falseCalm).length, clearShown: out.filter((o) => o.shown && !o.found).length, missedOne: out.filter((o) => o.shown && o.found && o.truth.split(",").some((t) => t && !o.found.split(",").includes(t))).length };
 console.log(sum);
 out.unshift(sum);
 await worker.terminate();
