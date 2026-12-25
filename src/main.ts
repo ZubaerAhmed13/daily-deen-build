@@ -1,4 +1,4 @@
-import { native } from "./native/bridge.ts";
+import { hear, native } from "./native/bridge.ts";
 import type { createAdhanSound } from "./reminders/adhan-sound.ts";
 import { mountContinuations, paintContinuations } from "./ui/continuation.ts";
 import {
@@ -1150,6 +1150,8 @@ window.addEventListener("hashchange", () => {
     ?.focus({ preventScroll: true });
 });
 window.addEventListener("online", awake);
+// The Android app says when it is back in front.
+if (native) hear("shown", awake);
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.addEventListener("message", (event) => {
     if (event.data?.type !== "OPEN_PRAYER_TIMES") return;

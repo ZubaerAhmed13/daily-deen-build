@@ -227,6 +227,7 @@ export async function openCamera(
       dialog.dataset.state = "aim";
       dialog.dataset.mode = mode;
       dialog.style.removeProperty("--done");
+      dialog.querySelector(".halal-still")?.remove();
       delete dialog.dataset.tone;
       sheet.hidden = true;
       then = undefined;
@@ -299,8 +300,14 @@ export async function openCamera(
       if (dialog.dataset.state !== "aim" || video.readyState < 2) return;
       const own = ++turn;
       const picture = framed(video, aim);
+      // The moment stays in view; a paused video turns black on some phones.
+      const still = document.createElement("canvas");
+      still.className = "halal-still";
+      still.width = video.videoWidth;
+      still.height = video.videoHeight;
+      still.getContext("2d")!.drawImage(video, 0, 0);
+      video.after(still);
       navigator.vibrate?.(30);
-      video.pause();
       dialog.dataset.state = "reading";
       say(L("Reading…", "পড়া হচ্ছে…"));
       const answer = await work.label(picture, (part) =>
@@ -313,14 +320,12 @@ export async function openCamera(
     part("[data-close]").addEventListener("click", () => finish());
     part("[data-shutter]").addEventListener("click", () => void shoot());
     next.addEventListener("click", () => {
-      void video.play().catch(() => {});
       aimAgain();
     });
     details.addEventListener("click", () => finish(then));
     for (const button of dialog.querySelectorAll<HTMLElement>("[data-mode]"))
       button.addEventListener("click", () => {
         mode = button.dataset.mode as Mode;
-        void video.play().catch(() => {});
         aimAgain();
       });
     const torch = dialog.querySelector("[data-torch]");

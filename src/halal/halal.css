@@ -496,7 +496,7 @@
 #app#app .halal-camera[data-tone="clear"] {
   --tone: #8fd3ff;
 }
-#app#app .halal-camera video {
+#app#app .halal-camera :is(video, .halal-still) {
   position: absolute;
   inset: 0;
   width: 100%;
