@@ -1,0 +1,47 @@
+ok   a first start without internet explains itself
+ok   Try again is there
+ok   Android's own error page never shows
+ok   the page has the phone's helpers
+ok   the phone asks once
+ok   the adhan is saved on the phone
+ok   a year of prayer times
+ok   alarms are set
+ok   the test adhan plays behind the Home Screen
+ok   its notification has a Stop button
+ok   Stop ends it
+ok   the next widget can be added
+ok   the today widget can be added
+ok   widgets are drawn
+ok   the app is closed before the prayer
+ok   the adhan for Asr plays although the app was closed
+ok   the notification names the prayer
+ok   the next alarm is set
+ok   it opens where it was left – http://127.0.0.1:4174/#settings/reminders
+ok   recitation starts
+ok   recitation is kept going by the phone
+ok   it goes on behind the Home Screen
+ok   the camera is not asked for on opening
+ok   Scan asks for it
+ok   the camera shows a picture
+     reader: aztec code_128 code_39 code_93 codabar data_matrix ean_13 ean_8 itf pdf417 qr_code upc_a upc_e
+ok   Back closes the camera and stays
+ok   the ingredients are read from a photo
+     4001686301265:  HariboOrsetti D'Oro Doubtful GelatineOften from pigs AromaMay be made with alcoholIngredientsGlukosesirup, Zucker, Gelatine, Dextrose, Fruchtsaft aus Fruchtsaftkonzentrat: Apfel, Erdbeere, Himbeere, Orange, Zitrone, Ananas, Säuerungsmittel: Citronensäure, Frucht - und Pflanzenkonzentrate: Saflor, Spirulina, Apfel, Holunderbeere, Orange, Schwarze Johannisbeere, Kiwi, Zitrone, Aronia, Mango, Passionsfrucht, Traube, Aroma, Holunderbeerextrakt, Überzugsmittel: Bienenwachs weiß und gelb, CarnaubawachsWrong or old? Open Food Facts 
+ok   its photo appears
+     3017620422003:  FerreroNutella Nothing haram foundThis is not a halal certificate.Ingredientssugar, palm oil, HAZELNUTS (13%), skimmed MILK powder (8.7%), low-fat cocoa (7.4%), emulsifiers: lecithins (SOYA), vanillin.Wrong or old? Open Food Facts 
+     5449000000996:  COCA-COLA SERVICES SA/NVCoca-Cola Original Nothing haram foundThis is not a halal certificate. aromasMay be made with alcoholIngredientsAgua carbonatada, azúcar, colorante (E-150d), acidulante (ácido fosfórico), aromas naturales (contiene cafeína).Wrong or old? Open Food Facts 
+     4008400402222:  FerreroNutella Nothing haram foundThis is not a halal certificate.IngredientsZucker, Palmöl, HASELNÜSSE (13%), MAGERMILCHPULVER (8,7 %), fettarmer Kakao (7,4%), Emulgator Lecithine (SOJA), Vanillin.Wrong or old? Open Food Facts 
+     4000417025005:  Ritter SportRITTER SPORT marsepein Nothing haram foundThis is not a halal certificate.IngredientsZucker, Kakaomasse, Mandeln (16%), Kakaobutter, Invertzuckersirup, Emulgator: Sojalecithin, Feuchthaltemittel: InvertaseWrong or old? Open Food Facts 
+     8000500310427:  Ferrero Technical Services SrlBiscuits NUTELLA Biscuits Noisettes et Cacao x22 - 304g Nothing haram foundThis is not a halal certificate.IngredientsPâte à tartiner aux NOISETTES et au cacao 40% (sucre, huile de palme, NOISETTES 13%**, LAIT écrémé en poudre 8,7%**, cacao maigre 7,4%**, émulsifiants : lécithines [SOJA]; vanilline), farine de FROMENT 32,5%, graisses végétales (palme, palmiste), sucre de canne (contient BLE) 8,5%, LACTOSE, son de BLE, LAIT en poudre, miel, poudres à lever (diphosphate disodique, carbonate acide de sodium, carbonate acide d'ammonium), farine d'ORGE malté, cacao maigre en poudre, sel, extrait en poudre de malt d'ORGE et de maïs, amidon de FROMENT, émulsifiants: lécithines [SOJA]; vanilline.Wrong or old? Open Food Facts 
+     4311501490105:  Not in the list yetTake a photo of the ingredients instead.
+ok   real products are found
+ok   the times follow the phone's 12-hour clock – 6:24 AM
+ok   the times follow the phone's 24-hour clock – 06:24
+ok   the share sheet opens
+ok   the Arabic voice was looked for – [{"lang":"ar-SA","localService":true}]
+ok   Back returns to the page before
+ok   everything is kept for offline use
+ok   a later start works without internet – 6 s on this slow test phone
+ok   the published pages know the app
+ok   the finished app runs
+ok   no crash
