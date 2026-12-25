@@ -23,8 +23,17 @@ for (const [country, page] of [["germany", 1], ["germany", 2], ["austria", 1], [
   }
 }
 const seen = new Set();
-for (const p of list) {
-  if (seen.has(p.code) || out.length >= 80 || !p.image_ingredients_url || !p.ingredients_text || !["de", "en"].includes(p.lang)) continue;
+const skipped = {};
+const skip = (why) => { skipped[why] = (skipped[why] ?? 0) + 1; };
+for (const { code } of list) {
+  if (seen.has(code) || out.length >= 60) continue;
+  const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=code,product_name,lang,ingredients_text,image_ingredients_url`, { headers: UA }).catch(() => null);
+  await new Promise((s) => setTimeout(s, 900));
+  const p = r?.ok ? (await r.json().catch(() => ({}))).product : null;
+  if (!p) { skip("no answer " + r?.status); continue; }
+  if (!p.image_ingredients_url) { skip("no photo"); continue; }
+  if (!p.ingredients_text) { skip("no text"); continue; }
+  if (!["de", "en"].includes(p.lang)) { skip("language"); continue; }
   seen.add(p.code);
   const i = await fetch(p.image_ingredients_url.replace(/\.400\.jpg$/, ".full.jpg"), { headers: UA });
   if (!i.ok) continue;
@@ -41,9 +50,9 @@ for (const p of list) {
   writeFileSync(`result/${p.code}.txt`, p.ingredients_text + "\n=====\n" + best.text);
   await new Promise((s) => setTimeout(s, 700));
 }
-const sum = { notes, photos: out.length, shown: out.filter((o) => o.shown).length, falseCalm: out.filter((o) => o.falseCalm).length, clearShown: out.filter((o) => o.shown && !o.found).length, missedOne: out.filter((o) => o.shown && o.found && o.truth.split(",").some((t) => t && !o.found.split(",").includes(t))).length };
+const sum = { notes, skipped, photos: out.length, shown: out.filter((o) => o.shown).length, falseCalm: out.filter((o) => o.falseCalm).length, clearShown: out.filter((o) => o.shown && !o.found).length, missedOne: out.filter((o) => o.shown && o.found && o.truth.split(",").some((t) => t && !o.found.split(",").includes(t))).length };
 console.log(sum);
 out.unshift(sum);
 await worker.terminate();
-writeFileSync("result/bench.json", JSON.stringify(out, null, 1));
+writeFileSync("result/bench2.json", JSON.stringify(out, null, 1));
 console.log(out);
