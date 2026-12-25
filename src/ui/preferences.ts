@@ -1,6 +1,7 @@
 import { appearancePicker, themeName } from "./appearance.ts";
 import type { ThemeId } from "./appearance.ts";
 import { native } from "../native/bridge.ts";
+import { clock12, clockChoice } from "../core/dates.ts";
 import { getLanguage, L } from "../core/language.ts";
 import { COUNTRIES } from "../core/countries.ts";
 import { methodDescription } from "../core/methods.ts";
@@ -11,7 +12,6 @@ import {
   isUnnamedDeviceLocation,
 } from "../core/location-label.ts";
 import { esc, icon } from "./shared.ts";
-import { shareAppPanel } from "./share-app.ts";
 import { locationSetup } from "./views.ts";
 const selected = (a: string, b: string) => (a === b ? " selected" : "");
 export const SETTINGS_SECTIONS = [
@@ -51,7 +51,6 @@ export function settingsView(
 ): string {
   const locked = s.mode === "published";
   const back = `<a class="settings-back" href="#settings" aria-label="${L("Back to Settings", "সেটিংসে ফিরুন")}">${icon("chevron-left")}<span>${L("Settings", "সেটিংস")}</span></a>`;
-  const actions = `<div class="form-actions settings-save-bar" role="group" aria-label="${L("Save settings", "সেটিংস সংরক্ষণ")}"><button class="button primary" type="submit">${icon("check")} ${L("Save preferences", "পছন্দ সংরক্ষণ করুন")}</button><a class="button secondary" data-discard-settings href="#settings">${L("Cancel", "বাতিল")}</a></div>`;
   const heading = (title: string) =>
     `<section class="settings-page-heading"><h1 tabindex="-1">${title}</h1></section>`;
   if (section === "index") {
@@ -85,8 +84,8 @@ export function settingsView(
       ],
       [
         "language",
-        L("Language", "ভাষা"),
-        getLanguage() === "bn" ? "বাংলা" : "English",
+        L("Language & clock", "ভাষা ও ঘড়ি"),
+        `${getLanguage() === "bn" ? "বাংলা" : "English"} · ${clock12() ? L("12-hour", "১২ ঘণ্টা") : L("24-hour", "২৪ ঘণ্টা")}`,
         "globe",
       ],
       [
@@ -106,18 +105,6 @@ export function settingsView(
         "headphones",
       ],
       ["appearance", L("Appearance", "চেহারা"), themeName(theme), "palette"],
-      [
-        "offline",
-        offlineName(),
-        L("Downloads and app updates", "ইন্টারনেট ছাড়া ব্যবহারের প্রস্তুতি"),
-        "download",
-      ],
-      [
-        "data",
-        L("Move to a new phone", "নতুন ফোনে নিন"),
-        L("Take your data with you", "আপনার তথ্য সঙ্গে নিন"),
-        "database",
-      ],
       [
         "days/moon",
         L("Islamic calendar", "ইসলামি ক্যালেন্ডার"),
@@ -147,7 +134,7 @@ export function settingsView(
       `<a class="settings-item" href="#${["privacy", "references", "days/moon"].includes(key) ? key : "settings/" + key}"><span class="settings-item-icon">${icon(glyph)}</span><span class="settings-item-copy"><strong>${esc(title)}</strong><span class="small" ${key === "location" || (key === "mosque" && table) ? "data-no-translate" : ""} ${key === "reminders" ? 'id="reminder-settings-summary"' : key === "appearance" ? 'id="settings-appearance-summary"' : ""}>${esc(detail)}</span></span><span class="settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a>`;
     const group = (id: string, title: string, items: string[][]) =>
       `<section class="settings-group"><h3 id="settings-group-${id}">${esc(title)}</h3><nav class="settings-grid" aria-label="${esc(title)}">${items.map(link).join("")}</nav></section>`;
-    return `<div class="settings-overview">${group("prayer", L("Prayer & location", "সালাত ও অবস্থান"), [entries[0], entries[1], entries[2], entries[4], entries[9]])}${group("personal", L("Your experience", "আপনার অভিজ্ঞতা"), [entries[3], entries[5], entries[6]])}${group("device", L("App & privacy", "অ্যাপ ও গোপনীয়তা"), [entries[12], entries[7], entries[8], entries[10], entries[11]])}</div>`;
+    return `<div class="settings-overview">${group("prayer", L("Prayer & location", "সালাত ও অবস্থান"), [entries[0], entries[1], entries[2], entries[4], entries[7]])}${group("personal", L("Your experience", "আপনার অভিজ্ঞতা"), [entries[3], entries[5], entries[6]])}${group("device", L("App & privacy", "অ্যাপ ও গোপনীয়তা"), [entries[10], entries[8], entries[9]])}<section class="card made-by">${icon("heart")}<p>${L("Made by <strong>Zubaer Ahmed</strong> with <strong>Claude</strong>", "<strong>Claude</strong>-এর সাহায্যে তৈরি করেছেন <strong>Zubaer Ahmed</strong>")}</p><p>${L("Just pray for me and my family.", "শুধু আমার ও আমার পরিবারের জন্য দোয়া করবেন।")}</p></section></div>`;
   }
   if (section === "appearance")
     return back + heading(L("Appearance", "চেহারা")) + appearancePicker(theme);
@@ -199,10 +186,8 @@ export function settingsView(
           <div class="settings-card-heading"><h2>${L("Location updates", "অবস্থান হালনাগাদ")}</h2></div>
           <fieldset data-calculated ${locked ? "disabled" : ""}>
             <label class="settings-toggle-row" for="travel-enabled"><span class="settings-toggle-copy"><strong>${L("Check for a new city", "নতুন শহর খুঁজুন")}</strong></span><input id="travel-enabled" name="travel-enabled" type="checkbox" ${travelEnabled ? "checked" : ""}></label>
-            <details class="settings-inline-details settings-travel-help"><summary>${L("How location updates work", "অবস্থান কীভাবে হালনাগাদ হয়")}</summary><p id="travel-status" class="small" role="status"></p><p class="small">${L("Checks use existing permission. To identify your city, coordinates are sent to Photon / OpenStreetMap. If unavailable, your saved city stays in use. Imported timetables stay fixed. Updates pause while you edit Settings.", "আগের অনুমতি ব্যবহার করে অবস্থান দেখা হয়। শহর শনাক্ত করতে স্থানাঙ্ক Photon / OpenStreetMap-এ পাঠানো হয়। সংযোগ না থাকলে সংরক্ষিত শহর বহাল থাকে। আমদানি করা সময়সূচি অপরিবর্তিত থাকে।")}</p><p class="small settings-data-notes">${L("City list", "শহরের তালিকা")}: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="./places/NOTICE.txt">${L("Attribution", "স্বীকৃতি")}</a>. ${L("Online search", "অনলাইন অনুসন্ধান")}: <a href="https://photon.komoot.io/" target="_blank" rel="noopener noreferrer">Photon</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. ${L("Typing searches on this device; the Search button sends your words and the country.", "লেখার সময় খোঁজা হয় এই ডিভাইসেই; খুঁজুন বোতামে লেখা ও দেশ পাঠানো হয়।")}</p></details>
           </fieldset>
         </section>
-        ${actions}
       </form>`
     );
   if (section === "prayer")
@@ -264,15 +249,23 @@ export function settingsView(
               </details>
             </fieldset>
           </section>
-          ${actions}
         </fieldset>
       </form>`
     );
   if (section === "language")
     return (
       back +
-      heading(L("Language", "ভাষা")) +
-      `<form id="preferences" data-section="language" class="card settings-language-form"><label for="language">${L("Language / ভাষা", "ভাষা / Language")}</label><select id="language" name="language"><option value="en"${getLanguage() === "en" ? " selected" : ""}>English</option><option value="bn"${getLanguage() === "bn" ? " selected" : ""}>বাংলা</option></select>${actions}</form>`
+      heading(L("Language &amp; clock", "ভাষা ও ঘড়ি")) +
+      `<form id="preferences" data-section="language" class="card settings-language-form"><label for="language">${L("Language / ভাষা", "ভাষা / Language")}</label><select id="language" name="language"><option value="en"${getLanguage() === "en" ? " selected" : ""}>English</option><option value="bn"${getLanguage() === "bn" ? " selected" : ""}>বাংলা</option></select><label for="clock">${L("Clock", "ঘড়ি")}</label><select id="clock" name="clock">${[
+        ["auto", L("Same as phone", "ফোনের মতো")],
+        ["12", L("12-hour · 2:30 PM", "১২ ঘণ্টা · ২:৩০ PM")],
+        ["24", L("24-hour · 14:30", "২৪ ঘণ্টা · ১৪:৩০")],
+      ]
+        .map(
+          ([value, name]) =>
+            `<option value="${value}"${selected(value, clockChoice())}>${name}</option>`,
+        )
+        .join("")}</select></form>`
     );
   if (section === "reminders")
     return back + heading(remindersName()) + '<div id="reminders-panel"></div>';
@@ -293,7 +286,9 @@ export function settingsView(
     return back + heading(offlineName()) + '<div id="pwa-panel"></div>';
   if (section === "share")
     return (
-      back + heading(L("Share the app", "অ্যাপ শেয়ার করুন")) + shareAppPanel()
+      back +
+      heading(L("Share the app", "অ্যাপ শেয়ার করুন")) +
+      '<div id="share-app"></div>'
     );
   if (section === "data")
     return back + heading(L("Move to a new phone", "নতুন ফোনে নিন"));

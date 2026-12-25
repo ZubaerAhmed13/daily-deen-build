@@ -9,6 +9,7 @@ Runtime packages are pinned in package-lock.json:
 - tz-lookup, CC0-1.0: https://github.com/darkskyapp/tz-lookup
 - jsbi (Temporal dependency), Apache-2.0: https://github.com/GoogleChromeLabs/jsbi
 - @zxing/library 0.23.0 (barcode reading in browsers without a reader of their own), Apache-2.0: https://github.com/zxing-js/library
+- tesseract.js 7.0.0 and tesseract.js-core (reading ingredients from a photo, on the device), Apache-2.0: https://github.com/naptha/tesseract.js. The files in `public/ocr/` are unchanged copies; the worker also contains buffer (MIT, Feross Aboukhadijeh), ieee754 (BSD-3-Clause, Feross Aboukhadijeh), regenerator-runtime (MIT, Facebook, Inc.) and zlib.js (MIT, imaya). The German and English reading data come from Tesseract's tessdata (Apache-2.0) through @tesseract.js-data.
 - magvar 2.2.0, MIT, Copyright (c) 2025 Darren Yeates: https://github.com/dpyeates/magvar. Its WMM2025 coefficients are included by the package; model information: https://www.ncei.noaa.gov/products/world-magnetic-model.
 
 Their published package licences remain authoritative and are retained when installing dependencies. Stage 3 includes the Qur’an text and translation described below. No hadith corpus or recitation audio is included.

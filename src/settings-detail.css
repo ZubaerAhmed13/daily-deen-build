@@ -64,15 +64,13 @@
   gap: 14px;
   min-width: 0;
 }
-.settings-detail-main .settings-prayer-form .settings-adjustments-card,
-.settings-detail-main .settings-prayer-form .settings-save-bar {
+.settings-detail-main .settings-prayer-form .settings-adjustments-card {
   grid-column: 1 / -1;
 }
 .settings-detail-main .settings-location-form {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.settings-detail-main .settings-location-form .settings-travel-card,
-.settings-detail-main .settings-location-form .settings-save-bar {
+.settings-detail-main .settings-location-form .settings-travel-card {
   grid-column: 1 / -1;
 }
 .settings-detail-main #preferences .card,
@@ -219,25 +217,6 @@
   > :not(summary) {
   margin-top: 7px;
 }
-.settings-detail-main #preferences .settings-data-notes {
-  margin: 10px 0 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.settings-detail-main #preferences .settings-data-notes > summary {
-  padding: 10px 8px 8px 2px;
-  min-height: 43px;
-  color: #587663;
-  font-size: 12px;
-  font-weight: 630;
-}
-.settings-detail-main #preferences .settings-data-notes .small {
-  margin: 5px 0 0;
-  padding: 10px 12px;
-  border-radius: 11px;
-  background: #f4f8f2;
-}
 .settings-detail-main .settings-search-row,
 .settings-detail-main .settings-timezone-row {
   display: flex;
@@ -376,41 +355,6 @@
   accent-color: #28714c;
   cursor: pointer;
 }
-.settings-detail-main .settings-travel-card #travel-status:empty {
-  display: none;
-}
-.settings-detail-main #preferences .settings-save-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 4px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid #e2ebe1;
-}
-.settings-detail-main #preferences .settings-save-bar .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  margin: 0;
-  padding: 9px 17px;
-  border-radius: 13px;
-  font-size: 14px;
-  font-weight: 750;
-  line-height: 1.2;
-  text-decoration: none;
-}
-.settings-detail-main #preferences .settings-save-bar .button svg {
-  width: 32px;
-  height: 32px;
-}
-.settings-detail-main #preferences .settings-save-bar .secondary {
-  background: #f4f8f2;
-  color: #335a41;
-}
 .settings-detail-main #preferences.card.settings-language-form {
   max-width: 560px;
 }
@@ -470,36 +414,6 @@
   .settings-detail-main .settings-card .form-grid {
     gap: 8px;
   }
-  .settings-detail-main #preferences .settings-save-bar {
-    position: fixed;
-    z-index: 40;
-    right: 0;
-    bottom: calc(76px + env(safe-area-inset-bottom));
-    left: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 9px;
-    margin: 0;
-    padding: 9px 16px 11px;
-    border: 1px solid #d5e4d7;
-    border-right: 0;
-    border-left: 0;
-    border-radius: 0;
-    background: rgba(252, 254, 249, 0.97);
-    box-shadow: 0 -8px 22px rgba(21, 66, 40, 0.09);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-  .settings-detail-main #preferences .settings-save-bar .button {
-    min-width: 0;
-    min-height: 48px;
-    padding: 10px 13px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-  .settings-detail-main #preferences .settings-save-bar .primary {
-    width: 100%;
-  }
   .settings-detail-main .settings-timezone-row > button,
   .settings-detail-main .settings-search-row > button {
     min-width: 78px;
@@ -513,13 +427,6 @@
   .settings-detail-main .settings-card .form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .settings-detail-main #preferences .settings-save-bar {
-    padding-inline: 10px;
-  }
-  .settings-detail-main #preferences .settings-save-bar .button {
-    padding-inline: 9px;
-    font-size: 12px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .settings-detail-main .settings-back {
@@ -527,18 +434,12 @@
   }
 }
 @media (forced-colors: active) {
-  .settings-detail-main .settings-save-bar,
   .settings-detail-main .settings-card,
   .settings-detail-main .settings-toggle-row,
   .settings-detail-main input,
   .settings-detail-main select {
     border: 1px solid CanvasText;
     forced-color-adjust: auto;
-  }
-}
-@media print {
-  .settings-detail-main .settings-save-bar {
-    position: static !important;
   }
 }
 
@@ -661,9 +562,6 @@
 }
 .settings-detail-main #reading-preferences .settings-reading-intro h3 {
   margin: 0 0 5px;
-}
-.settings-detail-main #reading-preferences #preferences .settings-save-bar {
-  margin-top: 14px;
 }
 .settings-detail-main #backup-panel.settings-backup-card {
   max-width: 760px;

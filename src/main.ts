@@ -13,7 +13,6 @@ import { namesView, mountNames } from "./learning/names.ts";
 import { learningView, mountLearning } from "./learning/view.ts";
 import { inMuslimLand } from "./core/muslim-lands.ts";
 import { mosqueForm, mountMosque } from "./ui/mosque.ts";
-import { mountShareApp } from "./ui/share-app.ts";
 import { recoveryPanel, mountRecovery } from "./ui/recovery.ts";
 import { methodDescription } from "./core/methods.ts";
 import "./style.css";
@@ -43,7 +42,7 @@ import { TravelController, readTravel, saveTravel } from "./core/travel.ts";
 import type { TravelStatus } from "./core/travel.ts";
 import { mountRecords } from "./planner/record-view.ts";
 import { libraryView } from "./library/view.ts";
-import { CATEGORIES, offerHalal } from "./library/categories.ts";
+import { CATEGORIES, halalHome, offerHalal } from "./library/categories.ts";
 import { readLibraryState } from "./library/state.ts";
 
 import { mountPwa, startPwa } from "./pwa.ts";
@@ -51,7 +50,15 @@ import { arrive, holding, leave, mountPlaces } from "./ui/places.ts";
 import { LISTEN_TRIGGERS } from "./audio/triggers.ts";
 import { liveCompassPanel, qiblaHelpView } from "./ui/compass.ts";
 import { mountAppearance } from "./ui/appearance.ts";
-import { addDays, dateKey, friendlyDate, validDate } from "./core/dates.ts";
+import {
+  addDays,
+  dateKey,
+  formatTime,
+  friendlyDate,
+  readClock,
+  setClock,
+  validDate,
+} from "./core/dates.ts";
 import {
   defaults,
   readSettings,
@@ -205,13 +212,13 @@ function travelDetail(): string {
   if (settings.mode === "published")
     return "Travel updates are paused. Your imported timetable keeps its own location.";
   if (route() === "settings")
-    return "Travel updates pause here so your edits stay safe. Save preferences and return to Today to refresh.";
+    return "Travel updates pause here so your edits stay safe. Return to Today to refresh.";
   if (travelDraft.active)
     return "Travel updates pause while you use this form. Your selected location stays in use. Change page to resume location checks.";
   const stamp = travelStatus.checkedAt
     ? L(
-        ` Last checked ${new Intl.DateTimeFormat(locale(), { timeZone: active().location.timeZone, hour: "2-digit", minute: "2-digit" }).format(travelStatus.checkedAt)} (${active().location.timeZone}).`,
-        ` সর্বশেষ যাচাই ${new Intl.DateTimeFormat(locale(), { timeZone: active().location.timeZone, hour: "2-digit", minute: "2-digit" }).format(travelStatus.checkedAt)} (${active().location.timeZone})।`,
+        ` Last checked ${formatTime(new Date(travelStatus.checkedAt), active().location.timeZone)} (${active().location.timeZone}).`,
+        ` সর্বশেষ যাচাই ${formatTime(new Date(travelStatus.checkedAt), active().location.timeZone)} (${active().location.timeZone})।`,
       )
     : "";
   return travelStatus.detail + stamp;
@@ -319,6 +326,9 @@ function render() {
   importGeneration++;
   const s = active(),
     view = route();
+  // From the home page straight to the camera, but not again on the way back.
+  const scan = view === "halal" && routePath() === "halal/scan";
+  if (scan) history.replaceState(history.state, "", "#halal");
   place.location = s.location;
   try {
     place.maghrib =
@@ -438,6 +448,7 @@ function render() {
                                       locationConfirmed,
                                       readLibraryState(storage).state
                                         .readingPlace,
+                                      halalHome(),
                                     );
   } catch (error) {
     content = `<section class="card empty"><h2>These times are unavailable</h2><p>${esc(error instanceof Error ? error.message : "Review your settings.")}</p><a href="#settings">Review preferences</a></section>`;
@@ -489,7 +500,10 @@ function render() {
   if (view === "settings" && root.querySelector("#city-search"))
     disposeView = mountPlaceSearch(
       root.querySelector("#preferences")!,
-      setFields,
+      (place) => {
+        setFields(place);
+        keepPreferences();
+      },
       () => {
         locationRevision++;
         invalidateLocation();
@@ -499,8 +513,6 @@ function render() {
     const disposeSearch = disposeView;
     const recovery = root.querySelector<HTMLElement>("#backup-panel");
     const disposeRecovery = recovery ? mountRecovery(recovery) : () => {};
-    const shareApp = root.querySelector<HTMLElement>("#share-app");
-    if (shareApp) mountShareApp(shareApp);
     const disposeMosque = root.querySelector("#mosque-form")
       ? mountMosque(
           root,
@@ -585,7 +597,7 @@ function render() {
     const host = root.querySelector<HTMLElement>("#halal-app")!;
     void import("./halal/view.ts")
       .then(({ mountHalal }) => {
-        if (host.isConnected) disposeView = mountHalal(host, inner ?? "");
+        if (host.isConnected) disposeView = mountHalal(host, inner ?? "", scan);
       })
       .catch(() => (host.textContent = couldNotOpen()));
   }
@@ -703,6 +715,11 @@ function render() {
       const { mountCompanion } = await import("./companion/index.ts");
       return (host) => mountCompanion(host, routePath() || "today", today);
     });
+  if (view === "settings")
+    later(
+      "#share-app",
+      async () => (await import("./ui/share-app.ts")).mountShareApp,
+    );
   if (view === "dates")
     later("#converter-app", async () => {
       const { mountConverter } = await import("./planner/conversion-view.ts");
@@ -767,6 +784,9 @@ function keepPhone(page: HTMLElement, panel: HTMLElement | null = null) {
 }
 /** The times may have moved on while the app was away. */
 function awake() {
+  // Other pages may hold something half written.
+  if (readClock() && ["today", "timetable", "ramadan"].includes(route()))
+    return safeRender();
   if (native) keepPhone(root);
   else if (locationConfirmed) refreshReminders(active(), table, storage, true);
 }
@@ -793,6 +813,22 @@ function refreshSettingsDraft(
     settingsFormSnapshot(form) !== form.dataset.initialSnapshot,
   );
 }
+function keepPreferences(
+  form = root.querySelector<HTMLFormElement>("#preferences"),
+) {
+  if (form?.hasAttribute("data-unsaved") && form.checkValidity())
+    form.requestSubmit();
+}
+let savedTimer = 0;
+/** A word at the edge of the screen that leaves by itself. */
+function saySaved() {
+  const text = L("Saved", "সংরক্ষিত");
+  message(text);
+  clearTimeout(savedTimer);
+  savedTimer = window.setTimeout(() => {
+    if (notice === text) message("");
+  }, 2200);
+}
 function bind() {
   const preferences = document.querySelector<HTMLFormElement>("#preferences");
   if (preferences) {
@@ -808,9 +844,11 @@ function bind() {
     preferences.addEventListener("input", () =>
       refreshSettingsDraft(preferences),
     );
-    preferences.addEventListener("change", () =>
-      refreshSettingsDraft(preferences),
-    );
+    // Every finished change is kept at once; there is nothing to press.
+    preferences.addEventListener("change", () => {
+      refreshSettingsDraft(preferences);
+      keepPreferences(preferences);
+    });
   }
   document
     .querySelector<HTMLSelectElement>("#method")
@@ -868,9 +906,7 @@ function bind() {
         (form.querySelector("#timezone") as HTMLInputElement).value =
           suggestTimeZone(lat, lon);
         refreshSettingsDraft();
-        message(
-          "Timezone estimated from an offline map. Check it for your location before saving.",
-        );
+        keepPreferences(form);
       } catch (e) {
         if (form.isConnected && revision === locationRevision)
           message((e as Error).message);
@@ -936,12 +972,7 @@ function bind() {
               return;
             }
             setFields(candidate);
-            message(
-              L(
-                `City found: ${name}. Save preferences to confirm.`,
-                `শহর পাওয়া গেছে: ${name}। নিশ্চিত করতে সংরক্ষণ করুন।`,
-              ),
-            );
+            keepPreferences(form);
           } catch (e) {
             if (current()) message((e as Error).message);
           } finally {
@@ -969,14 +1000,14 @@ function bind() {
         const data = new FormData(form);
         const section = form.dataset.section;
         if (section === "language") {
-          notice =
-            setLanguage(String(data.get("language"))) ??
-            L(
-              "Language saved on this device.",
-              "ভাষা এই ডিভাইসে সংরক্ষিত হয়েছে।",
-            );
+          setClock(String(data.get("clock")));
+          const problem = setLanguage(String(data.get("language")));
+          const field = document.activeElement?.id;
           form.removeAttribute("data-unsaved");
           safeRender();
+          document.getElementById(field || "language")?.focus();
+          if (problem) message(problem);
+          else saySaved();
           return;
         }
         if (section !== "location" && section !== "prayer")
@@ -990,6 +1021,7 @@ function bind() {
           );
         const next = applySettingsEdit(settings, section, data, table);
         const wasTravel = travelEnabled;
+        const wasShown = `${locationConfirmed} ${settings.mode}`;
         if (section === "location" && next.mode === "calculated")
           travelEnabled = data.get("travel-enabled") === "on";
         travel.setEnabled(travelEnabled);
@@ -1001,18 +1033,20 @@ function bind() {
         const travelWarning =
           section === "location" ? saveTravel(storage, travelEnabled) : null;
         if (section === "location") travelStorageWarning = travelWarning ?? "";
-        notice =
-          [settingsWarning, travelWarning].filter(Boolean).join(" ") ||
-          L(
-            "Preferences saved on this device.",
-            "পছন্দ এই ডিভাইসে সংরক্ষিত হয়েছে।",
-          );
         form.removeAttribute("data-unsaved");
-        if (travelEnabled && !wasTravel && settings.mode === "calculated") {
+        form.dataset.initialSnapshot = settingsFormSnapshot(form);
+        // Checked as soon as the settings are left.
+        if (travelEnabled && !wasTravel && settings.mode === "calculated")
           explicitTravelPending = true;
-          location.hash = "#today";
-        }
-        safeRender();
+        if (
+          travelWarning ||
+          `${locationConfirmed} ${settings.mode}` !== wasShown
+        )
+          safeRender();
+        else awake();
+        const warnings = [settingsWarning, travelWarning].filter(Boolean);
+        if (warnings.length) message(warnings.join(" "));
+        else saySaved();
       } catch (error) {
         message((error as Error).message);
       }
@@ -1079,12 +1113,6 @@ function tick(allowRender = true) {
     }
   }
 }
-root.addEventListener("click", (event) => {
-  if ((event.target as Element).closest("[data-discard-settings]"))
-    root
-      .querySelectorAll("form[data-unsaved]")
-      .forEach((form) => form.removeAttribute("data-unsaved"));
-});
 window.addEventListener("hashchange", () => {
   const targetPath = routePath() || "today";
   if (
@@ -1115,8 +1143,8 @@ window.addEventListener("hashchange", () => {
   leave(renderedPath);
   safeRender();
   arrive();
-  void travel.refresh(explicitTravelPending);
-  explicitTravelPending = false;
+  void travel.refresh(explicitTravelPending && route() !== "settings");
+  if (route() !== "settings") explicitTravelPending = false;
   document
     .querySelector<HTMLHeadingElement>("h1")
     ?.focus({ preventScroll: true });

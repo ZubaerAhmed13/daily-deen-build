@@ -5,8 +5,8 @@ import { answerOn } from "../library/share-verse.ts";
 /** The address that public/app-qr.svg holds. Both change together. */
 export const APP_ADDRESS = "https://islamic-companion-beta.vercel.app/";
 
-export const shareAppPanel = () =>
-  `<section class="card share-app" id="share-app">
+const panel = () =>
+  `<section class="card share-app">
     <img src="./app-qr.svg" width="260" height="260" alt="${L("QR code that opens Daily Deen", "ডেইলি দ্বীন খোলার কিউআর কোড")}">
     <p>${L("Scan with a phone camera", "ফোনের ক্যামেরা দিয়ে স্ক্যান করুন")}</p>
     <p class="share-app-link" data-no-translate>${APP_ADDRESS.replace(/^https:\/\/|\/$/g, "")}</p>
@@ -16,9 +16,10 @@ export const shareAppPanel = () =>
     </div>
   </section>`;
 
-export function mountShareApp(panel: HTMLElement): void {
-  const share = panel.querySelector<HTMLElement>("[data-app-share]")!;
-  const copy = panel.querySelector<HTMLElement>("[data-app-copy]")!;
+export function mountShareApp(host: HTMLElement): () => void {
+  host.innerHTML = panel();
+  const share = host.querySelector<HTMLElement>("[data-app-share]")!;
+  const copy = host.querySelector<HTMLElement>("[data-app-copy]")!;
   // Without a share sheet, copying is all there is.
   share.hidden = !navigator.share;
   share.addEventListener("click", () => {
@@ -35,4 +36,5 @@ export function mountShareApp(panel: HTMLElement): void {
       () => answerOn(copy, L("Could not copy", "কপি করা যায়নি")),
     );
   });
+  return () => {};
 }

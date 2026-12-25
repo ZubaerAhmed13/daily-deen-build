@@ -858,18 +858,10 @@ body {
 }
 
 /* ---------- 10. Glass surfaces that float ---------- */
-#app#app :is(.settings-save-bar) {
-  background: var(--e-glass);
-  backdrop-filter: var(--e-blur);
-  -webkit-backdrop-filter: var(--e-blur);
-  border: 1px solid var(--e-glass-edge);
-  outline: 1px solid var(--e-sep);
-  box-shadow: var(--e-shadow-float);
-}
 
 /* ---------- 11. Accessibility preferences ---------- */
 @media (prefers-reduced-transparency: reduce) {
-  #app#app :is(.topbar, .sidebar, .settings-save-bar) {
+  #app#app :is(.topbar, .sidebar) {
     background: var(--e-surface) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -880,7 +872,7 @@ body {
     --e-sep: color-mix(in srgb, var(--e-ink) 45%, transparent);
     --e-muted: var(--e-ink);
   }
-  #app#app :is(.topbar, .sidebar, .settings-save-bar) {
+  #app#app :is(.topbar, .sidebar) {
     background: var(--e-surface) !important;
     backdrop-filter: none !important;
   }

@@ -1,4 +1,4 @@
-import { addDays, dateKey, formatTime } from "../core/dates.ts";
+import { addDays, bareTime, clock12, dateKey } from "../core/dates.ts";
 import { ANNOUNCED_KEY, MONTHS, MOON_KEY, myCalendar } from "../core/hijri.ts";
 import { getLanguage, L, locale } from "../core/language.ts";
 import { getSchedule } from "../core/prayers.ts";
@@ -50,7 +50,7 @@ export function planDay(
   return {
     h,
     at: times.map((at) => at?.getTime() ?? 0),
-    t: times.map((at) => (at ? formatTime(at, zone) : "–")),
+    t: times.map((at) => (at ? bareTime(at, zone) : "–")),
   };
 }
 
@@ -76,6 +76,7 @@ const daysTag = (settings: Settings, table: Timetable | null, now: Date) =>
     settings.mode === "published" ? table : null,
     dateKey(now, settings.location.timeZone),
     getLanguage(),
+    clock12(),
     [MOON_KEY, ANNOUNCED_KEY, RAMADAN_KEY].map((key) =>
       localStorage.getItem(key),
     ),

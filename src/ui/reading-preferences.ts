@@ -10,7 +10,7 @@ import {
   validateRepeat,
 } from "../audio/catalog.ts";
 import { settingsFormSnapshot } from "./settings-navigation.ts";
-import { esc, icon } from "./shared.ts";
+import { esc } from "./shared.ts";
 import {
   bindReaderOptions,
   paintReaderOptions,
@@ -56,10 +56,6 @@ export function mountReadingPreferences(
       </select>
       
     </fieldset>
-    <div class="form-actions settings-save-bar" role="group" aria-label="${L("Save settings", "সেটিংস সংরক্ষণ")}">
-      <button type="submit" class="button primary"${warning ? " disabled" : ""}>${icon("check")} ${L("Save preferences", "পছন্দ সংরক্ষণ করুন")}</button>
-      <a href="#settings" class="button secondary" data-discard-settings>${L("Cancel", "বাতিল")}</a>
-    </div>
     <p class="small" id="reading-preferences-status" role="status" aria-live="polite"></p>
   </form>
   <section class="card spaced reading-options" id="quran-options"><h3>${L("Qur’an page", "কুরআনের পাতা")}</h3>${readerOptions()}<p class="small" id="quran-options-status" role="status"></p></section>
@@ -118,7 +114,10 @@ export function mountReadingPreferences(
       settingsFormSnapshot(form) !== form.dataset.initialSnapshot,
     );
   form.addEventListener("input", updateDraft);
-  form.addEventListener("change", updateDraft);
+  form.addEventListener("change", () => {
+    updateDraft();
+    if (form.hasAttribute("data-unsaved")) form.requestSubmit();
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (warning) return;
@@ -168,10 +167,7 @@ export function mountReadingPreferences(
         form.removeAttribute("data-unsaved");
       } else form.setAttribute("data-unsaved", "");
       feedback.textContent = persisted
-        ? L(
-            "Listening preferences saved on this device.",
-            "তিলাওয়াতের পছন্দ এই ডিভাইসে সংরক্ষিত হয়েছে।",
-          )
+        ? L("Saved", "সংরক্ষিত")
         : (saveWarning ??
           L(
             "Changes work for this session, but could not be verified as saved on this device.",

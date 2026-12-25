@@ -116,24 +116,17 @@
   margin-top: 8px;
 }
 
-#app
-  #preferences.settings-location-form
-  :is(.settings-inline-details, .settings-data-notes) {
+#app #preferences.settings-location-form :is(.settings-inline-details) {
   margin-block: 3px 0;
   background: transparent;
 }
 
 #app
   #preferences.settings-location-form
-  :is(.settings-inline-details, .settings-data-notes)
+  :is(.settings-inline-details)
   > summary {
   min-height: 44px;
   color: var(--look-primary);
-}
-
-#app #preferences.settings-location-form .settings-data-notes p {
-  background: var(--look-tint);
-  color: var(--look-muted);
 }
 
 #app #preferences.settings-location-form .settings-toggle-row {
@@ -538,19 +531,6 @@
     .settings-card
     :is(input, select, summary, button, a) {
     scroll-margin-bottom: calc(155px + env(safe-area-inset-bottom));
-  }
-
-  #app #preferences.settings-location-form .settings-save-bar {
-    padding-block: 7px;
-    box-shadow: 0 -4px 16px #13291a12;
-  }
-  #app #preferences.settings-location-form .settings-save-bar .primary > svg {
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
   }
 
   #app .today-main .today-hero {

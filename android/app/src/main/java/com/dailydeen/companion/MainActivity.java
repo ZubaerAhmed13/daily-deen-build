@@ -440,10 +440,12 @@ public class MainActivity extends Activity {
             }
             chosen = callback;
             // Phones label saved files differently, so none is greyed out.
+            String[] kinds = params.getAcceptTypes();
+            boolean picture = kinds.length == 1 && "image/*".equals(kinds[0]);
             Intent pick =
                     new Intent(Intent.ACTION_GET_CONTENT)
                             .addCategory(Intent.CATEGORY_OPENABLE)
-                            .setType("*/*");
+                            .setType(picture ? "image/*" : "*/*");
             try {
                 startActivityForResult(pick, CHOOSE_FILE);
             } catch (ActivityNotFoundException nobody) {

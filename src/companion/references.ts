@@ -103,8 +103,8 @@ export async function mountReferences(host: HTMLElement): Promise<void> {
     card(
       L("Prayer times, dates & places", "সালাতের সময়, তারিখ ও স্থান"),
       text(
-        `Moon dates and the 99 names: ${out("https://aladhan.com", "AlAdhan")}. Places: ${out("https://www.geonames.org", "GeoNames")} and ${out("https://photon.komoot.io", "Photon")} (OpenStreetMap).`,
-        `চাঁদের তারিখ ও ৯৯ নাম: ${out("https://aladhan.com", "AlAdhan")}। স্থান: ${out("https://www.geonames.org", "GeoNames")} ও ${out("https://photon.komoot.io", "Photon")} (OpenStreetMap)।`,
+        `Moon dates and the 99 names: ${out("https://aladhan.com", "AlAdhan")}. Places: ${out("https://www.geonames.org", "GeoNames")} (${out("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}, <a href="./places/NOTICE.txt">notice</a>) and ${out("https://photon.komoot.io", "Photon")} (© ${out("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")}).`,
+        `চাঁদের তারিখ ও ৯৯ নাম: ${out("https://aladhan.com", "AlAdhan")}। স্থান: ${out("https://www.geonames.org", "GeoNames")} (${out("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}, <a href="./places/NOTICE.txt">স্বীকৃতি</a>) ও ${out("https://photon.komoot.io", "Photon")} (© ${out("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")})।`,
       ),
     ),
     card(

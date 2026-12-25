@@ -22,6 +22,7 @@
     "@zxing/library": "0.23.0",
     "adhan": "4.4.6",
     "magvar": "2.2.0",
+    "tesseract.js": "^7.0.0",
     "tz-lookup": "6.1.25"
   },
   "devDependencies": {

@@ -2,6 +2,7 @@ import type { EventId, Schedule, Settings, Timetable } from "../core/types.ts";
 import { LABELS, METHODS } from "../core/types.ts";
 import {
   dateKey,
+  bareTime,
   formatTime,
   friendlyDate,
   monthDates,
@@ -29,6 +30,14 @@ const REST_TITLES: Record<Rest, [string, string]> = {
   zenith: ["The sun is at its highest", "সূর্য ঠিক মাথার উপরে"],
   sunset: ["The sun is setting", "সূর্য ডুবছে"],
 };
+/** A large time with a small AM or PM. */
+const large = (at: Date | null, zone: string) =>
+  formatTime(at, zone).replace(/\u00a0(.+)/, " <small>$1</small>");
+/** 1:46–6:24 AM: AM or PM once, unless it changes on the way. */
+export function timeRange(from: Date, to: Date, zone: string): string {
+  const [a, b] = [formatTime(from, zone), formatTime(to, zone)];
+  return `${a.slice(-2) === b.slice(-2) ? bareTime(from, zone) : a}–${b}`;
+}
 /** What the user can do right now, with a ring that runs down to its end. */
 function heroNow(
   span: Span,
@@ -41,7 +50,10 @@ function heroNow(
   const time = (at: Date) => formatTime(at, s.location.timeZone);
   const until = (at: Date) => L(`until ${time(at)}`, `${time(at)} পর্যন্ত`);
   const ends = (at: Date) =>
-    L(`<small>until</small> ${time(at)}`, `${time(at)} <small>পর্যন্ত</small>`);
+    L(
+      `<small>until</small> ${bareTime(at, s.location.timeZone)}`,
+      `${bareTime(at, s.location.timeZone)} <small>পর্যন্ত</small>`,
+    );
   let eyebrow: string,
     title: string,
     big: string,
@@ -80,7 +92,7 @@ function heroNow(
   } else {
     eyebrow = L("Your next prayer", "পরবর্তী সালাত");
     title = next ? LABELS[next.id] : "";
-    big = next?.at ? time(next.at) : "";
+    big = next?.at ? large(next.at, s.location.timeZone) : "";
     if (next?.at) to = next.at;
     note = L(`Duha prayer ${until(span.to)}`, `চাশতের সালাত ${until(span.to)}`);
   }
@@ -93,6 +105,7 @@ export function todayView(
   now: Date,
   confirmed = true,
   readingPlace: string | null = null,
+  halal = "",
 ): string {
   let day = null,
     next = null,
@@ -120,7 +133,7 @@ export function todayView(
         : next?.id === e.id && next.date === date
           ? "next"
           : "";
-    return `<div class="prayer-row ${state === "now" ? "is-now" : state === "next" ? "upcoming" : ""}" data-prayer-row${state === "now" ? ' aria-current="time"' : ""}>${confirmed ? `<button type="button" class="prayer-check" data-record="${e.id}" aria-pressed="false">${icon("check")}</button>` : `<span class="prayer-check" aria-hidden="true"></span>`}<div class="prayer-name"><strong>${LABELS[e.id]}</strong><span lang="ar" dir="rtl">${arabic[e.id]}</span></div>${state ? `<span class="next-label">${state === "now" ? L("Now", "এখন") : L("Next", "এরপর")}</span>` : ""}<time>${formatTime(e.at, zone)}</time></div>`;
+    return `<div class="prayer-row ${state === "now" ? "is-now" : state === "next" ? "upcoming" : ""}" data-prayer-row${state === "now" ? ' aria-current="time"' : ""}>${confirmed ? `<button type="button" class="prayer-check" data-record="${e.id}" aria-pressed="false">${icon("check")}</button>` : `<span class="prayer-check" aria-hidden="true"></span>`}<div class="prayer-name"><strong>${LABELS[e.id]}</strong><span lang="ar" dir="rtl">${arabic[e.id]}</span></div>${state ? `<span class="next-label">${state === "now" ? L("Now", "এখন") : L("Next", "এরপর")}</span>` : ""}<time>${large(e.at, zone)}</time></div>`;
   };
   const events = day?.events.filter((e) => e.isPrayer) ?? [];
   const night = nightTimes(date, s, table);
@@ -129,7 +142,7 @@ export function todayView(
   return `${confirmed ? "" : locationSetup()}<section class="hero today-hero" data-sky="${day ? skyPhase(now, day.events) : "day"}" data-state="${span?.kind ?? "none"}" data-change="${span?.to.getTime() ?? ""}">${
     span
       ? heroNow(span, next, s, confirmed, spans, table)
-      : `<div class="hero-content"><span class="eyebrow light">${L("Your next prayer", "পরবর্তী সালাত")}</span><h2>${next ? LABELS[next.id] : "Times unavailable"}</h2>${next ? `<div class="hero-time">${formatTime(next.at, zone)}</div><p><span id="countdown"></span></p>` : `<p><a href="#settings/prayer">${L("Check your prayer settings", "সালাতের সেটিংস দেখুন")}</a></p>`}</div>`
+      : `<div class="hero-content"><span class="eyebrow light">${L("Your next prayer", "পরবর্তী সালাত")}</span><h2>${next ? LABELS[next.id] : "Times unavailable"}</h2>${next ? `<div class="hero-time">${large(next.at, zone)}</div><p><span id="countdown"></span></p>` : `<p><a href="#settings/prayer">${L("Check your prayer settings", "সালাতের সেটিংস দেখুন")}</a></p>`}</div>`
   }</section>
  <div class="today-essentials"><section class="card prayer-card"><div class="section-head today-prayer-heading"><h2>${L("Today’s prayers", "আজকের সালাত")}</h2><a class="button secondary compact" href="#timetable">${icon("calendar")}${L("Timetable", "সময়সূচি")}</a></div>
  ${
@@ -138,12 +151,12 @@ export function todayView(
          .map(row)
          .join(
            "",
-         )}${night ? `<div class="night-row">${icon("star")}<span><strong>${L("Tahajjud", "তাহাজ্জুদ")}</strong> <small>${L("last third of night", "রাতের শেষ ভাগ")}</small></span><time>${formatTime(night.lastThird, zone)}–${formatTime(night.end, zone)}</time></div>` : ""}</div>`
+         )}${night ? `<div class="night-row">${icon("star")}<span><strong>${L("Tahajjud", "তাহাজ্জুদ")}</strong> <small>${L("last third of night", "রাতের শেষ ভাগ")}</small></span><time>${timeRange(night.lastThird, night.end, zone)}</time></div>` : ""}</div>`
      : s.mode === "calculated"
        ? `<div class="empty"><h3>Times unavailable for this date.</h3><p>${esc(error)}</p></div>`
        : '<div class="empty"><h3>No published times for this date.</h3><a class="button secondary" href="#settings/prayer">Review source</a></div>'
  }${missing ? '<p class="notice">Some solar events are unavailable at this location and date. Follow your community’s high-latitude guidance or import its timetable; unavailable times are not estimated.</p>' : ""}${confirmed ? `<div class="prayer-foot"><a href="#tracker/${esc(date)}"><span><span id="record-summary"></span><span class="sr-only"> · ${L("Prayer history", "সালাতের হিসাব")}</span></span>${icon("chevron-right")}</a></div><p id="record-status" role="status" aria-live="polite" class="small"></p>` : ""}</section>
- </div><nav class="quick" aria-label="${L("Daily shortcuts", "দৈনন্দিন শর্টকাট")}">${[
+ ${halal}</div><nav class="quick" aria-label="${L("Daily shortcuts", "দৈনন্দিন শর্টকাট")}">${[
    [
      readingPlace ? `quran/${readingPlace.replace(":", "/")}` : "quran",
      readingPlace
@@ -175,7 +188,7 @@ export function timetableView(
       } catch {
         /* Keep the remaining month accessible. */
       }
-      return `<tr class="${d === date ? "selected-date" : ""}"><th scope="row">${Number(d.slice(8)).toLocaleString(locale())}</th>${day ? day.events.map((e) => `<td>${formatTime(e.at, s.location.timeZone)}</td>`).join("") : `<td colspan="6">${s.mode === "published" ? "No published times" : "Unavailable — check location and community guidance"}</td>`}</tr>`;
+      return `<tr class="${d === date ? "selected-date" : ""}"><th scope="row">${Number(d.slice(8)).toLocaleString(locale())}</th>${day ? day.events.map((e) => `<td>${bareTime(e.at, s.location.timeZone)}</td>`).join("") : `<td colspan="6">${s.mode === "published" ? "No published times" : "Unavailable — check location and community guidance"}</td>`}</tr>`;
     })
     .join(
       "",

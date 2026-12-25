@@ -405,6 +405,42 @@ await part("the halal check", async () => {
         !document.querySelector(".halal-camera") && location.hash === "#halal",
     ),
   );
+  // The words on a packet, read by the phone itself from a drawn picture.
+  await page.evaluate(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const context = canvas.getContext("2d");
+      const draw = () => {
+        context.fillStyle = "#f4f1ea";
+        context.fillRect(0, 0, 1080, 1920);
+        context.fillStyle = "#222";
+        context.font = "36px sans-serif";
+        [
+          "Zutaten: Glukosesirup, Zucker, Schweine-",
+          "gelatine, Wasser, Aroma, Farbstoff:",
+          "echtes Karmin, Salz, Citronensäure.",
+        ].forEach((line, i) => context.fillText(line, 130, 640 + i * 54));
+      };
+      draw();
+      setInterval(draw, 200);
+      return canvas.captureStream(10);
+    };
+  });
+  await page.click("#halal-photo");
+  await wait(1500);
+  picture("photo-camera");
+  await page.click("[data-shutter]");
+  await page.waitForSelector(".halal-sheet:not([hidden])", { timeout: 120000 });
+  await wait(600);
+  picture("photo-read");
+  check(
+    "the ingredients are read from a photo",
+    /Schweinegelatine/.test(await page.textContent(".halal-sheet")),
+  );
+  await page.click("[data-close]");
+  await wait(1200);
   // A few real products, looked up the way an owner would.
   for (const code of [
     "4001686301265",
@@ -455,6 +491,26 @@ await part("sharing", async () => {
   await page.evaluate(() =>
     document.querySelectorAll("audio").forEach((audio) => audio.pause()),
   );
+  // The clock follows the phone, also when it is changed later.
+  for (const [setting, shape] of [
+    ["12", /[AP]M/],
+    ["24", /^\d\d:\d\d$/],
+  ]) {
+    shell(`settings put system time_12_24 ${setting}`);
+    home();
+    await wait(1500);
+    start();
+    await wait(2500);
+    await page.evaluate(() => (location.hash = "today"));
+    await wait(1500);
+    const text = await page.textContent(".prayer-row time");
+    check(
+      `the times follow the phone's ${setting}-hour clock`,
+      shape.test(text.trim()),
+      text,
+    );
+    picture(`clock-${setting}`);
+  }
   await page.evaluate(() => (location.hash = "settings/share"));
   await page.click("[data-app-share]");
   await wait(3000);

@@ -169,23 +169,6 @@
 .settings-main #preferences .small {
   line-height: 1.55;
 }
-.settings-main #preferences .settings-data-notes {
-  margin: 12px 0 18px;
-  padding: 9px 12px;
-  border: 1px solid #e1e9de;
-  border-radius: 12px;
-  background: #f8faf6;
-}
-.settings-main #preferences .settings-data-notes summary {
-  padding-block: 4px;
-  color: #3c614c;
-  font-weight: 650;
-  cursor: pointer;
-}
-.settings-main #preferences .settings-data-notes .small {
-  margin: 12px 0 2px;
-  font-size: 13px;
-}
 .settings-main #preferences label {
   font-weight: 650;
 }

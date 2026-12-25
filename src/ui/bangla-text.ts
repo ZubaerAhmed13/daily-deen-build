@@ -497,7 +497,7 @@ No reading place saved yet.|এখনো পড়ার স্থান সং�
 Source URL|উৎসের লিংক
 Keep at least one date.|অন্তত একটি তারিখ রাখুন।
 Saved location in use. Return to Today to check your location.|সংরক্ষিত অবস্থান ব্যবহার হচ্ছে। অবস্থান যাচাই করতে আজ পাতায় ফিরুন।
-Travel updates pause here so your edits stay safe. Save preferences and return to Today to refresh.|আপনার সম্পাদনা সুরক্ষিত রাখতে এখানে অবস্থান পরীক্ষা থেমে থাকে। পছন্দ সংরক্ষণ করে আজ পাতায় ফিরুন।
+Travel updates pause here so your edits stay safe. Return to Today to refresh.|আপনার সম্পাদনা সুরক্ষিত রাখতে এখানে অবস্থান পরীক্ষা থেমে থাকে। পছন্দ সংরক্ষণ করে আজ পাতায় ফিরুন।
 Travel updates are paused. Your imported timetable keeps its own location.|অবস্থান পরীক্ষা থেমে আছে। মসজিদের সময়সূচি তার নিজের অবস্থান রাখে।
 Travel mode is off. Your saved location stays selected.|অবস্থান পরীক্ষা বন্ধ। সংরক্ষিত অবস্থানই ব্যবহার হচ্ছে।
 Checking your location… Saved location remains in use until a fresh reading arrives.|আপনার অবস্থান যাচাই হচ্ছে… নতুন তথ্য না আসা পর্যন্ত সংরক্ষিত অবস্থান ব্যবহৃত হবে।

@@ -90,6 +90,12 @@ const DETAIL: Record<string, [string, string]> = {
   timetable: ["See your monthly times", "মাসের সময়সূচি দেখুন"],
 };
 
+/** Under the prayers of the day, where food has to be checked. */
+export const halalHome = () =>
+  halalHere
+    ? `<section class="card halal-home"><a href="#halal"><span class="tile-icon">${icon("scan-barcode")}</span><span><strong>${L("Halal check", "হালাল যাচাই")}</strong><small>${L(...DETAIL.halal)}</small></span></a><a class="button primary" href="#halal/scan" aria-label="${L("Scan a barcode", "বারকোড স্ক্যান করুন")}">${L("Scan", "স্ক্যান")}</a></section>`
+    : "";
+
 /** Search results: one row for each tool that fits the words. */
 export function categoryGrid(query: string): string {
   return `<nav class="rows" aria-label="${L("Worship categories", "ইবাদতের বিভাগ")}">${searchCategories(

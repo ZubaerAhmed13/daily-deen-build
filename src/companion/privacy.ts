@@ -31,6 +31,13 @@ export function mountPrivacy(host: HTMLElement, signal: AbortSignal): void {
         ),
       ),
       row(
+        L("Checking for a new city", "নতুন শহর খোঁজা"),
+        L(
+          "If you allowed location, the app looks whether you are in a new city when you open it. To name the city, coordinates go to Photon (OpenStreetMap). Without internet your saved city stays, and an imported timetable keeps its place. You can turn this off in Settings, under Location.",
+          "অবস্থানের অনুমতি দিলে অ্যাপ খোলার সময় দেখে আপনি নতুন শহরে আছেন কি না। শহরের নাম জানতে স্থানাঙ্ক Photon-এ (OpenStreetMap) যায়। ইন্টারনেট না থাকলে সংরক্ষিত শহরই থাকে, আর আমদানি করা সময়সূচির স্থান বদলায় না। সেটিংসের অবস্থান পাতায় এটি বন্ধ করা যায়।",
+        ),
+      ),
+      row(
         L(
           "Following Saudi Arabia’s moon dates",
           "সৌদি আরবের চাঁদের তারিখ অনুসরণ",
@@ -50,8 +57,8 @@ export function mountPrivacy(host: HTMLElement, signal: AbortSignal): void {
       row(
         L("Checking a product", "কোনো পণ্য যাচাই"),
         L(
-          "The number of the barcode goes to Open Food Facts. The camera picture stays on your phone and is not kept.",
-          "শুধু বারকোডের নম্বর Open Food Facts-এ যায়। ক্যামেরার ছবি আপনার ফোনেই থাকে, সংরক্ষণ হয় না।",
+          "The number of the barcode goes to Open Food Facts. Camera pictures are read on your phone and not kept. The recent list stays on this device.",
+          "শুধু বারকোডের নম্বর Open Food Facts-এ যায়। ক্যামেরার ছবি আপনার ফোনেই পড়া হয়, সংরক্ষণ হয় না। সাম্প্রতিক তালিকা এই ডিভাইসেই থাকে।",
         ),
       ),
       row(
@@ -91,11 +98,10 @@ export function mountPrivacy(host: HTMLElement, signal: AbortSignal): void {
         ),
       ),
     ].join("")}</dl></section>
-  <section class="card pv-card"><h2>${L("Delete or move your data", "তথ্য মুছুন বা সরান")}</h2>
-    <p>${L("Clear this site’s data in your browser settings, or uninstall the app, to remove everything. Turn prayer notifications off first.", "সব মুছতে ব্রাউজারের সেটিংসে এই সাইটের তথ্য মুছুন বা অ্যাপ আনইনস্টল করুন; আগে সালাতের নোটিফিকেশন বন্ধ করুন।")}</p>
-    <p><a class="button secondary" href="#settings/data">${L("Move to a new phone", "নতুন ফোনে নিন")}</a></p></section>
+  <section class="card pv-card"><h2>${L("Delete your data", "তথ্য মুছুন")}</h2>
+    <p>${L("Clear this site’s data in your browser settings, or uninstall the app, to remove everything. Turn prayer notifications off first.", "সব মুছতে ব্রাউজারের সেটিংসে এই সাইটের তথ্য মুছুন বা অ্যাপ আনইনস্টল করুন; আগে সালাতের নোটিফিকেশন বন্ধ করুন।")}</p></section>
   <section class="card pv-card" id="problem-card"></section>
-  <p class="small gl-foot">${L("Last changed 24 December 2026.", "সর্বশেষ পরিবর্তন ২৪ ডিসেম্বর ২০২৬।")}</p>`;
+  <p class="small gl-foot">${L("Last changed 25 December 2026.", "সর্বশেষ পরিবর্তন ২৫ ডিসেম্বর ২০২৬।")}</p>`;
   const card = host.querySelector<HTMLElement>("#problem-card")!;
   const paint = () => {
     const problems = readProblems(localStorage);

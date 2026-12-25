@@ -1,4 +1,5 @@
 import { validateRecent } from "../library/recent.ts";
+import { CLOCK_KEY } from "./dates.ts";
 import { validateDhikrDays } from "./dhikr-day.ts";
 import { HADITH_SAVED_KEY } from "../hadith/saved.ts";
 import { validateSettings, SETTINGS_KEY, TABLE_KEY } from "./settings.ts";
@@ -40,6 +41,7 @@ export const BACKUP_KEYS = [
   "islamic-companion.quran-recent.v1",
   "islamic-companion.dhikr-days.v1",
   "islamic-companion.school.v1",
+  CLOCK_KEY,
 ] as const;
 export type BackupKey = (typeof BACKUP_KEYS)[number];
 export interface PersonalBackup {
@@ -103,6 +105,8 @@ export function checkStoredValue(key: string, raw: string) {
   } else if (key === "islamic-companion.school.v1") {
     if (!["hanafi", "shafii", "maliki", "hanbali"].includes(raw))
       throw Error("Invalid prayer school.");
+  } else if (key === CLOCK_KEY) {
+    if (raw !== "12" && raw !== "24") throw Error("Invalid clock.");
   } else if (key === TRAVEL_KEY) {
     if (raw !== "true" && raw !== "false")
       throw Error("Invalid location preference.");

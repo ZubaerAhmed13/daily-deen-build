@@ -325,9 +325,6 @@
 #app#app .ad-tabs a:not([aria-current]) {
   background: color-mix(in srgb, var(--e-surface) 45%, transparent);
 }
-#app#app .settings-save-bar.form-actions {
-  flex-wrap: nowrap;
-}
 #app#app .qibla-more {
   justify-content: center;
   margin-top: 12px;

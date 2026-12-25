@@ -75,8 +75,7 @@ export function mountPlaceSearch(
           cancel();
           changed();
           select(p);
-          status.textContent =
-            "Location selected. Check the timezone and save preferences to apply it.";
+          status.textContent = "";
         }),
       );
   }

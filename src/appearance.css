@@ -214,7 +214,6 @@
     .prayer-sound-card,
     .offline-panel,
     .update-banner,
-    .settings-save-bar,
     .settings-nav-dialog
   ),
 :root[data-companion-theme]:not([data-companion-theme="jade"])
@@ -400,7 +399,6 @@
     .notice,
     .settings-toggle-row,
     .settings-inline-details,
-    .settings-data-notes,
     .today-solar-disclosure,
     .sunrise-row,
     .solar-panel,

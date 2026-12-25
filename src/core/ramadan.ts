@@ -271,8 +271,8 @@ export function ramadanCsv(
     ...rows.map((r) => [
       r.day,
       r.date,
-      formatTime(r.sehri, r.timeZone),
-      formatTime(r.iftar, r.timeZone),
+      formatTime(r.sehri, r.timeZone, false),
+      formatTime(r.iftar, r.timeZone, false),
       r.sehri ? dateKey(r.sehri, r.timeZone) : "",
       r.iftar ? dateKey(r.iftar, r.timeZone) : "",
       r.timeZone,

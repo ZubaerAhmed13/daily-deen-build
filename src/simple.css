@@ -1494,3 +1494,118 @@
 #app#app .location-setup + :is(section, form, div) {
   margin-top: 14px;
 }
+
+/* ---------- 12- or 24-hour clock ---------- */
+#app#app .prayer-row time {
+  white-space: nowrap;
+}
+#app#app .prayer-row time small {
+  font-size: 12px;
+  font-weight: 600;
+}
+/* No room for both beside a longer time on the smallest phones. */
+@media (max-width: 359px) {
+  #app#app .today-hero .hero-time:has(small) {
+    font-size: 36px;
+    gap: 6px;
+  }
+  #app#app .prayer-row:has(time small):has(.next-label) [lang="ar"] {
+    display: none;
+  }
+}
+
+/* ---------- Settings keep themselves ---------- */
+#app#app .settings-detail-main > #status.has-notice {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: calc(max(env(safe-area-inset-bottom), 0px) + 104px);
+  left: 16px;
+  width: fit-content;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--e-ink);
+  color: var(--e-surface);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 28%);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Halal check on the home page ---------- */
+#app#app .today-main .halal-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 14px 16px;
+}
+#app#app .halal-home a:first-child {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .halal-home .tile-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: 15px;
+}
+#app#app .halal-home .tile-icon svg {
+  width: 25px;
+  height: 25px;
+}
+#app#app .halal-home :is(strong, small) {
+  display: block;
+}
+#app#app .halal-home strong {
+  font-size: 1.05rem;
+}
+#app#app .halal-home small {
+  margin-top: 2px;
+  color: var(--e-muted);
+  font-size: 0.9rem;
+}
+#app#app .halal-home .button {
+  min-height: 48px;
+  margin: 0;
+  padding-inline: 22px;
+}
+
+/* ---------- A word from the maker ---------- */
+#app#app .made-by {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 26px 0 0;
+  padding: 22px 18px;
+  text-align: center;
+}
+#app#app .made-by svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  color: var(--e-accent);
+}
+#app#app .made-by p {
+  margin: 0;
+  color: var(--e-muted);
+  font-size: 0.95rem;
+}
+#app#app .made-by strong {
+  color: var(--e-ink);
+}
+#app#app .made-by p + p {
+  color: var(--e-ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+}

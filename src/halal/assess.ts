@@ -7,6 +7,8 @@ export interface Finding {
   reason: Reason;
   /** The words on the packet, or the E-number and its name. */
   name: string;
+  /** The words that were read, in plain letters, to point at them. */
+  word?: string;
 }
 /**
  * “clear” only says that nothing haram was found in what is written. It never
@@ -248,11 +250,11 @@ export function readIngredients(written: string): Reading {
   const findings: Finding[] = [];
   const codes = new Set<string>();
   const seen = new Set<string>();
-  const add = (reason: Reason, name: string) => {
+  const add = (reason: Reason, name: string, word: string) => {
     const key = `${reason}:${plain(name)}`;
     if (seen.has(key)) return;
     seen.add(key);
-    findings.push({ level: LEVEL[reason], reason, name });
+    findings.push({ level: LEVEL[reason], reason, name, word });
   };
   for (const found of text.matchAll(
     /\be[ -]?(\d{3,4})[ ]?([a-j]?)\b(?:\s?\(?[ivx]+\)?)?/g,
@@ -266,7 +268,7 @@ export function readIngredients(written: string): Reading {
     if (["fat", "lecithin", "meat"].includes(item.reason) && PLANT.test(own))
       continue;
     if (item.reason === "gelatine" && FISH.test(own)) continue;
-    add(item.reason, `${item.code} · ${item.name}`);
+    add(item.reason, `${item.code} · ${item.name}`, found[0]);
   }
   for (const { reason, find, unless, code } of RULES)
     for (const found of text.matchAll(find)) {
@@ -294,8 +296,8 @@ export function readIngredients(written: string): Reading {
           )
         )
           continue;
-        add(reason, `${item.code} · ${item.name}`);
-      } else add(reason, wordAt(written, found[0]) ?? found[0]);
+        add(reason, `${item.code} · ${item.name}`, found[0]);
+      } else add(reason, wordAt(written, found[0]) ?? found[0], found[0]);
     }
   // Pork gelatine is told once, as pork.
   const pork = findings.some(({ reason }) => reason === "pork");
@@ -433,3 +435,68 @@ export function assessText(text: string): Result {
   const { findings } = readIngredients(text);
   return { verdict: decide(findings, false, true), findings: sorted(findings) };
 }
+
+/** The list cut where a finding stands, so the page can point at it. */
+export function marked(
+  text: string,
+  findings: Finding[],
+): { text: string; level: Level | null }[] {
+  const levels = new Map<string, Level>();
+  for (const { word = "", level } of findings)
+    // An E-number is one piece; of several words each long one counts.
+    for (const part of /^e[ -]?\d/.test(word)
+      ? [word.replace(/[^a-z\d]/g, "")]
+      : word.split(/[^\p{L}]+/u).filter((one) => one.length > 2))
+      levels.set(part, level);
+  const parts: { text: string; level: Level | null }[] = [];
+  for (const part of text.split(/(\bE[ -]?\d{3,4}[a-j]?\b|[\p{L}\p{M}]+)/iu)) {
+    const level = levels.get(plain(part).replace(/[ -]/g, "")) ?? null;
+    const last = parts.at(-1);
+    if (last && last.level === level) last.text += part;
+    else if (part) parts.push({ text: part, level });
+  }
+  return parts;
+}
+
+/** Words that must not be missed because one letter was read wrongly. */
+const KEY =
+  "gelatine schweinefleisch schweinegelatine schweinefett schweineschmalz schweineschwarte karmin carmine cochenille schellack shellac alkohol alcohol ethanol weinbrand branntwein diglyceride diglyceriden diglycerides glycerin glycerine cystein cysteine pancetta prosciutto saindoux porcine rinderfett".split(
+    " ",
+  );
+function oneOff(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let start = 0;
+  while (start < a.length && a[start] === b[start]) start++;
+  let end = 0;
+  while (
+    end < Math.min(a.length, b.length) - start &&
+    a.at(-1 - end) === b.at(-1 - end)
+  )
+    end++;
+  return Math.max(a.length, b.length) - start - end <= 1;
+}
+const HEADINGS =
+  "zutaten ingredients ingredient ingredienser ingredienti ingredientes ingredienten icindekiler skladniki inhaltsstoffe".split(
+    " ",
+  );
+/** Whether a list of contents was photographed at all, or something else. */
+export const isList = (text: string) =>
+  plain(text)
+    .split(/[^\p{L}\d]+/u)
+    .some(
+      (word) =>
+        word.length > 5 && HEADINGS.some((heading) => oneOff(word, heading)),
+    );
+/** Text from a photo: lines joined and single wrong letters put right. */
+export const mend = (text: string) =>
+  text
+    .replace(/(\p{L})[-¬]\s*\n\s*(\p{Ll})/gu, "$1$2")
+    .replace(/\s+/g, " ")
+    .replace(/[\p{L}\p{M}\d|]{6,}/gu, (word) => {
+      const letters = plain(word);
+      if (KEY.includes(letters)) return word;
+      // “rn” and “m” look alike.
+      const other = letters.replace(/rn/g, "m");
+      return KEY.find((key) => key === other || oneOff(letters, key)) ?? word;
+    })
+    .trim();

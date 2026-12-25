@@ -4,6 +4,7 @@ import {
   REMINDERS_KEY,
 } from "./consent.ts";
 import { L, getLanguage, locale } from "../core/language.ts";
+import { formatTime } from "../core/dates.ts";
 import { reminderOverview } from "./overview.ts";
 import type { ReminderOverview } from "./overview.ts";
 import { LABELS, METHODS } from "../core/types.ts";
@@ -235,11 +236,10 @@ function paintOverview(saved: Saved | null) {
         : L("Off", "বন্ধ");
   const displayZone = current.confirmed ? overview.timeZone : "UTC";
   const date = (at: number) =>
-    new Intl.DateTimeFormat(locale(), {
+    `${new Intl.DateTimeFormat(locale(), {
       timeZone: displayZone,
       dateStyle: "medium",
-      timeStyle: "short",
-    }).format(at);
+    }).format(at)}, ${formatTime(new Date(at), displayZone)}`;
   const prayer = (id: ReminderPrayer) =>
     L(
       LABELS[id],

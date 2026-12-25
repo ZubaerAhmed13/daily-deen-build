@@ -15,6 +15,7 @@ import android.os.PowerManager;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.provider.Settings;
+import android.text.format.DateFormat;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import java.io.IOException;
@@ -40,7 +41,8 @@ final class Bridge {
     @JavascriptInterface
     public String info(String adhan) throws JSONException {
         return new JSONObject()
-                .put("version", 2)
+                .put("version", 3)
+                .put("clock24", DateFormat.is24HourFormat(app))
                 .put("tag", MainActivity.prefs(app).getString("tag", ""))
                 .put("sdk", Build.VERSION.SDK_INT)
                 .put("notifications", app.getSystemService(NotificationManager.class).areNotificationsEnabled())

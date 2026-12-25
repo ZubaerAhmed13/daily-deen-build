@@ -464,10 +464,6 @@ body.recitation-open #app#app main {
   padding-bottom: var(--recitation-space, 180px);
 }
 /* Save stays reachable: with the player open it stands at the end of the form. */
-body.recitation-open #app#app .settings-save-bar.form-actions {
-  position: static;
-  margin-top: 12px;
-}
 @media (min-width: 900px) {
   .ap {
     right: 24px;
