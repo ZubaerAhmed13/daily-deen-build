@@ -9,32 +9,37 @@ mkdirSync("result", { recursive: true });
 const worker = await createWorker(["deu", "eng"], 1, { langPath: "bench/lang", gzip: true });
 const out = [];
 const norm = (t) => new Set(t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/\p{L}{5,}/gu) ?? []);
-for (const code of codes) {
-  const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,lang,ingredients_text,image_ingredients_url`, { headers: UA });
-  const p = (await r.json().catch(() => ({}))).product;
-  await new Promise((s) => setTimeout(s, 1500));
-  if (!p?.image_ingredients_url || !p.ingredients_text) { out.push({ code, skip: p ? "no photo" : r.status }); continue; }
-  const full = p.image_ingredients_url.replace(/\.400\.jpg$/, ".full.jpg");
-  const i = await fetch(full, { headers: UA });
-  if (!i.ok) { out.push({ code, skip: i.status }); continue; }
-  const bytes = Buffer.from(await i.arrayBuffer());
-  const meta = await sharp(bytes).metadata();
-  const want = norm(p.ingredients_text), flags = (t) => [...new Set(readIngredients(t).findings.filter((f) => f.level !== "note").map((f) => f.reason))].sort().join();
-  const row = { code, name: p.product_name, lang: p.lang, size: `${meta.width}x${meta.height}`, truth: flags(p.ingredients_text) };
-  for (const [name, make] of Object.entries({
-    plain: () => sharp(bytes).rotate().resize({ width: 1600 }).png().toBuffer(),
-    grey: () => sharp(bytes).rotate().resize({ width: 2000 }).greyscale().normalise().png().toBuffer(),
-    clahe: () => sharp(bytes).rotate().resize({ width: 2000 }).greyscale().clahe({ width: 120, height: 120, maxSlope: 3 }).png().toBuffer(),
-  })) {
-    const t = Date.now();
-    const { data } = await worker.recognize(await make());
-    const got = norm(data.text);
-    const hit = [...want].filter((w) => got.has(w)).length;
-    row[name] = `${Math.round((100 * hit) / want.size)}% conf${Math.round(data.confidence)} ${Date.now() - t}ms [${flags(data.text)}]`;
-    if (name === "clahe") writeFileSync(`result/${code}.txt`, p.ingredients_text + "\n=====\n" + data.text);
-  }
-  out.push(row);
+const { mend, assessText } = await import("../src/halal/assess.ts");
+const list = [];
+for (const lang of ["de", "en", "de", "fr"]) {
+  const page = list.filter((p) => p.lang === lang).length ? 2 : 1;
+  const r = await fetch(`https://world.openfoodfacts.org/api/v2/search?languages_tags=en:${{ de: "german", en: "english", fr: "french" }[lang]}&states_tags=en:ingredients-completed,en:photos-validated&sort_by=unique_scans_n&page_size=40&page=${page}&fields=code,product_name,lang,ingredients_text,image_ingredients_url`, { headers: UA });
+  console.log(r.status);
+  list.push(...((await r.json().catch(() => ({}))).products ?? []));
+  await new Promise((s) => setTimeout(s, 7000));
 }
+const seen = new Set();
+for (const p of list) {
+  if (seen.has(p.code) || out.length >= 80 || !p.image_ingredients_url || !p.ingredients_text || !["de", "en"].includes(p.lang)) continue;
+  seen.add(p.code);
+  const i = await fetch(p.image_ingredients_url.replace(/\.400\.jpg$/, ".full.jpg"), { headers: UA });
+  if (!i.ok) continue;
+  const bytes = Buffer.from(await i.arrayBuffer());
+  const want = norm(p.ingredients_text);
+  const serious = (t) => [...new Set(assessText(t).findings.filter((f) => f.level !== "note").map((f) => f.reason))].sort();
+  const read = async (img) => { const { data } = await worker.recognize(await img.png().toBuffer()); return { text: mend(data.text), sure: data.confidence }; };
+  let best = await read(sharp(bytes).rotate().resize({ width: 1600 }));
+  if (best.sure < 88) { const b = await read(sharp(bytes).rotate().resize({ width: 1600 }).greyscale().normalise({ lower: 2, upper: 98 })); if (b.sure > best.sure) best = b; }
+  const got = norm(best.text), truth = serious(p.ingredients_text), found = serious(best.text);
+  const words = best.text.match(/\p{L}{4,}/gu)?.length ?? 0;
+  const shown = words >= 3 && best.sure >= (found.length ? 60 : 85);
+  out.push({ code: p.code, name: p.product_name, lang: p.lang, read: Math.round((100 * [...want].filter((w) => got.has(w)).length) / want.size), sure: best.sure, shown, truth: truth.join(), found: found.join(), falseCalm: shown && !found.length && truth.length > 0 });
+  writeFileSync(`result/${p.code}.txt`, p.ingredients_text + "\n=====\n" + best.text);
+  await new Promise((s) => setTimeout(s, 700));
+}
+const sum = { photos: out.length, shown: out.filter((o) => o.shown).length, falseCalm: out.filter((o) => o.falseCalm).length, clearShown: out.filter((o) => o.shown && !o.found).length, missedOne: out.filter((o) => o.shown && o.found && o.truth.split(",").some((t) => t && !o.found.split(",").includes(t))).length };
+console.log(sum);
+out.unshift(sum);
 await worker.terminate();
 writeFileSync("result/bench.json", JSON.stringify(out, null, 1));
 console.log(out);

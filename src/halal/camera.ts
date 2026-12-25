@@ -51,11 +51,65 @@ export class CameraError extends Error {
   }
 }
 
+export type Mode = "barcode" | "label";
+/** What the sheet over the camera shows, and where “Details” leads. */
+export interface Answer {
+  html: string;
+  tone: string;
+  details?: () => void;
+}
+export interface Work {
+  /** Called at once with a card to wait behind, then with the answer. */
+  code(ean: string, show: (answer: Answer) => void): Promise<void>;
+  label(
+    picture: HTMLCanvasElement,
+    progress: (done: number) => void,
+  ): Promise<Answer>;
+}
+
+/** The framed part with a margin, so no word at its edge is cut in two. */
+function framed(video: HTMLVideoElement, frame: Element): HTMLCanvasElement {
+  const box = video.getBoundingClientRect();
+  const aim = frame.getBoundingClientRect();
+  const { videoWidth, videoHeight } = video;
+  const scale = Math.max(box.width / videoWidth, box.height / videoHeight);
+  const across = (x: number) =>
+    (x - box.left - (box.width - videoWidth * scale) / 2) / scale;
+  const down = (y: number) =>
+    (y - box.top - (box.height - videoHeight * scale) / 2) / scale;
+  const [more, extra] = [aim.width * 0.08, aim.height * 0.05];
+  const left = Math.max(0, across(aim.left - more));
+  const top = Math.max(0, down(aim.top - extra));
+  const width = Math.min(videoWidth, across(aim.right + more)) - left;
+  const height = Math.min(videoHeight, down(aim.bottom + extra)) - top;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.min(2000, Math.max(1600, Math.round(width)));
+  canvas.height = Math.round((canvas.width * height) / width);
+  canvas
+    .getContext("2d", { willReadFrequently: true })!
+    .drawImage(
+      video,
+      left,
+      top,
+      width,
+      height,
+      0,
+      0,
+      canvas.width,
+      canvas.height,
+    );
+  return canvas;
+}
+
 /**
  * Asks for the camera now, and only now: nothing before this touches it. The
  * pictures are read on the phone and never kept or sent.
  */
-export async function scan(signal: AbortSignal): Promise<string | null> {
+export async function openCamera(
+  signal: AbortSignal,
+  first: Mode,
+  work: Work,
+): Promise<void> {
   if (!navigator.mediaDevices?.getUserMedia) throw new CameraError("missing");
   let stream: MediaStream;
   try {
@@ -63,8 +117,8 @@ export async function scan(signal: AbortSignal): Promise<string | null> {
       audio: false,
       video: {
         facingMode: { ideal: "environment" },
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
+        width: { ideal: 1920 },
+        height: { ideal: 1080 },
       },
     });
   } catch (error) {
@@ -76,10 +130,7 @@ export async function scan(signal: AbortSignal): Promise<string | null> {
     );
   }
   const stop = () => stream.getTracks().forEach((track) => track.stop());
-  if (signal.aborted) {
-    stop();
-    return null;
-  }
+  if (signal.aborted) return stop();
   const [track] = stream.getVideoTracks();
   const able = (track.getCapabilities?.() ?? {}) as {
     torch?: boolean;
@@ -94,10 +145,25 @@ export async function scan(signal: AbortSignal): Promise<string | null> {
 
   const dialog = document.createElement("dialog");
   dialog.className = "halal-camera";
-  dialog.setAttribute("aria-label", L("Scan a barcode", "বারকোড স্ক্যান"));
-  dialog.innerHTML = `<video muted playsinline></video><div class="halal-aim" aria-hidden="true"></div><p>${L("Hold the barcode in the frame", "বারকোডটি ফ্রেমের মধ্যে ধরুন")}</p><div class="halal-camera-actions">${able.torch ? `<button type="button" class="button secondary" data-torch aria-pressed="false">${icon("flashlight")}<span>${L("Light", "আলো")}</span></button>` : ""}<button type="button" class="button secondary" data-close>${icon("x")}<span>${L("Close", "বন্ধ করুন")}</span></button></div>`;
+  dialog.setAttribute("aria-label", L("Scanner", "স্ক্যানার"));
+  const round = (name: string, glyph: string, label: string, more = "") =>
+    `<button type="button" class="halal-round" data-${name} aria-label="${label}"${more}>${icon(glyph)}</button>`;
+  dialog.innerHTML = `<video muted playsinline></video>
+    <div class="halal-aim" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <p class="halal-tip" role="status"></p>
+    <div class="halal-top">${round("close", "x", L("Close", "বন্ধ করুন"))}${able.torch ? round("torch", "flashlight", L("Light", "আলো"), ' aria-pressed="false"') : ""}</div>
+    <div class="halal-bottom"><button type="button" class="halal-shutter" data-shutter aria-label="${L("Read the ingredients", "উপাদান পড়ুন")}"><span></span></button>
+    <div class="halal-modes" role="group" aria-label="${L("What to scan", "কী স্ক্যান করবেন")}"><button type="button" data-mode="barcode">${icon("scan-barcode")}<span>${L("Barcode", "বারকোড")}</span></button><button type="button" data-mode="label">${icon("scan-text")}<span>${L("Ingredients", "উপাদান")}</span></button></div></div>
+    <section class="halal-sheet" aria-live="polite" hidden><div data-answer></div><div class="halal-sheet-actions"><button type="button" class="button secondary" data-next></button><button type="button" class="button primary" data-details>${L("Details", "বিস্তারিত")}${icon("chevron-right")}</button></div></section>`;
   document.querySelector("#app")!.append(dialog);
-  const video = dialog.querySelector("video")!;
+  const part = <T extends HTMLElement>(selector: string) =>
+    dialog.querySelector<T>(selector)!;
+  const video = part<HTMLVideoElement>("video");
+  const aim = part(".halal-aim");
+  const tip = part(".halal-tip");
+  const sheet = part(".halal-sheet");
+  const next = part("[data-next]");
+  const details = part("[data-details]");
   video.srcObject = stream;
   dialog.showModal();
   void video.play().catch(() => {});
@@ -107,10 +173,19 @@ export async function scan(signal: AbortSignal): Promise<string | null> {
   return new Promise((resolve) => {
     let over = false,
       timer = 0,
-      last = "";
-    const finish = (code: string | null, byBack = false) => {
+      mode = first,
+      /** Counts every new start, so a late answer finds nobody waiting. */
+      turn = 0,
+      last = "",
+      /** The code just answered; it may still be in front of the camera. */
+      done = "",
+      rested = 0,
+      read: Read | null = null,
+      then: (() => void) | undefined;
+    const finish = (after?: () => void, byBack = false) => {
       if (over) return;
       over = true;
+      turn++;
       clearTimeout(timer);
       removeEventListener("popstate", back);
       document.removeEventListener("visibilitychange", away);
@@ -119,51 +194,141 @@ export async function scan(signal: AbortSignal): Promise<string | null> {
       video.srcObject = null;
       dialog.close();
       dialog.remove();
-      if (byBack || signal.aborted) resolve(code);
+      const end = () => {
+        after?.();
+        resolve();
+      };
+      if (byBack || signal.aborted) end();
       else {
-        addEventListener("popstate", () => resolve(code), { once: true });
+        addEventListener("popstate", end, { once: true });
         history.back();
       }
     };
-    const back = () => finish(null, true);
-    const away = () => document.hidden && finish(null);
-    const gone = () => finish(null);
+    const back = () => finish(undefined, true);
+    const away = () => document.hidden && finish();
+    const gone = () => finish();
     addEventListener("popstate", back);
     document.addEventListener("visibilitychange", away);
     signal.addEventListener("abort", gone);
-    track.addEventListener("ended", () => finish(null));
+    track.addEventListener("ended", () => finish());
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
-      finish(null);
+      finish();
     });
-    dialog
-      .querySelector("[data-close]")!
-      .addEventListener("click", () => finish(null));
+
+    const say = (text: string) => {
+      if (tip.textContent !== text) tip.textContent = text;
+    };
+    /** Back to aiming, for the first packet or the next one. */
+    const aimAgain = () => {
+      turn++;
+      last = "";
+      rested = performance.now();
+      dialog.dataset.state = "aim";
+      dialog.dataset.mode = mode;
+      dialog.style.removeProperty("--done");
+      delete dialog.dataset.tone;
+      sheet.hidden = true;
+      then = undefined;
+      dialog
+        .querySelectorAll("[data-mode]")
+        .forEach((button) =>
+          button.setAttribute(
+            "aria-pressed",
+            String(button.getAttribute("data-mode") === mode),
+          ),
+        );
+      say(
+        mode === "barcode"
+          ? L("Point at the barcode", "বারকোডের দিকে ধরুন")
+          : L(
+              "Fill the frame with the ingredients",
+              "উপাদানের লেখায় ফ্রেম ভরুন",
+            ),
+      );
+      if (mode === "label")
+        void import("./label.ts")
+          .then(({ prepare }) => prepare())
+          .catch(() => {});
+      clearTimeout(timer);
+      if (mode === "barcode") void look();
+    };
+    const show = (answer: Answer) => {
+      dialog.dataset.state = "answer";
+      dialog.dataset.tone = answer.tone;
+      part("[data-answer]").innerHTML = answer.html;
+      const photo = sheet.querySelector("img");
+      photo?.addEventListener("load", () => photo.classList.add("is-whole"));
+      photo?.addEventListener("error", () => photo.remove());
+      next.innerHTML =
+        mode === "barcode"
+          ? `${icon("scan-barcode")}${L("Scan next", "আরেকটি")}`
+          : `${icon("camera")}${L("Take again", "আবার তুলুন")}`;
+      then = answer.details;
+      details.hidden = !then;
+      sheet.hidden = false;
+      say("");
+      next.focus({ preventScroll: true });
+    };
+    async function look() {
+      const own = turn;
+      try {
+        read ??= await reader();
+      } catch {
+        return finish();
+      }
+      if (own !== turn) return;
+      const code =
+        video.readyState >= 2 ? await read(video).catch(() => null) : null;
+      if (own !== turn) return;
+      if (code && code === done && performance.now() - rested < 2500) {
+        // Time to take the last packet away.
+      } else if (code && code === last) {
+        // Seen twice, so a smudge is not taken for another product.
+        navigator.vibrate?.(50);
+        done = code;
+        dialog.dataset.state = "found";
+        await work.code(code, (answer) => {
+          if (own === turn) show(answer);
+        });
+        return;
+      } else if (code) last = code;
+      timer = window.setTimeout(look, 90);
+    }
+    async function shoot() {
+      if (dialog.dataset.state !== "aim" || video.readyState < 2) return;
+      const own = ++turn;
+      const picture = framed(video, aim);
+      navigator.vibrate?.(30);
+      video.pause();
+      dialog.dataset.state = "reading";
+      say(L("Reading…", "পড়া হচ্ছে…"));
+      const answer = await work.label(picture, (part) =>
+        dialog.style.setProperty("--done", String(part)),
+      );
+      if (over) return;
+      if (own !== turn) return;
+      show(answer);
+    }
+    part("[data-close]").addEventListener("click", () => finish());
+    part("[data-shutter]").addEventListener("click", () => void shoot());
+    next.addEventListener("click", () => {
+      void video.play().catch(() => {});
+      aimAgain();
+    });
+    details.addEventListener("click", () => finish(then));
+    for (const button of dialog.querySelectorAll<HTMLElement>("[data-mode]"))
+      button.addEventListener("click", () => {
+        mode = button.dataset.mode as Mode;
+        void video.play().catch(() => {});
+        aimAgain();
+      });
     const torch = dialog.querySelector("[data-torch]");
     torch?.addEventListener("click", () => {
       const on = torch.getAttribute("aria-pressed") !== "true";
       torch.setAttribute("aria-pressed", String(on));
       void adjust({ torch: on });
     });
-    void reader().then(
-      (read) => {
-        const look = async () => {
-          if (over) return;
-          const code =
-            video.readyState >= 2 ? await read(video).catch(() => null) : null;
-          if (over) return;
-          // Seen twice, so a smudge is not taken for another product.
-          if (code && code === last) {
-            navigator.vibrate?.(50);
-            finish(code);
-            return;
-          }
-          if (code) last = code;
-          timer = window.setTimeout(look, 90);
-        };
-        void look();
-      },
-      () => finish(null),
-    );
+    aimAgain();
   });
 }

@@ -1,13 +1,15 @@
-import { L } from "../core/language.ts";
+import { L, locale } from "../core/language.ts";
 import { ask, native } from "../native/bridge.ts";
 import { esc } from "../ui/shared.ts";
 import { additive } from "./additives.ts";
 import type { Reason } from "./additives.ts";
-import { assessProduct, assessText } from "./assess.ts";
+import { assessProduct, assessText, marked } from "./assess.ts";
 import type { Finding, Product, Result, Verdict } from "./assess.ts";
-import { CameraError, scan } from "./camera.ts";
+import { CameraError, openCamera } from "./camera.ts";
+import type { Answer, Mode, Work } from "./camera.ts";
 import { icon } from "./icons.ts";
 import { barcode, fetchProduct, productPage } from "./product.ts";
+import { clearRecent, keepRecent, readRecent } from "./recent.ts";
 import "./halal.css";
 
 const WHY = (): Record<Reason, string> => ({
@@ -69,15 +71,39 @@ const lines = (findings: Finding[]) => {
         .join("")}</ul>`
     : "";
 };
-function card(result: Result, product: Product | null): string {
-  const [glyph, title, hint] = HEAD()[result.verdict];
+const face = (product: Product) =>
+  `<div class="halal-product" data-no-translate><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}</span><p>${product.brand ? `<small>${esc(product.brand)}</small>` : ""}<strong>${esc(product.name)}</strong></p></div>`;
+const banner = (verdict: Verdict, tag = "h2") => {
+  const [glyph, title] = HEAD()[verdict];
+  return `<div class="halal-verdict">${icon(glyph)}<${tag}${tag === "h2" ? ' tabindex="-1"' : ""}>${title}</${tag}></div>`;
+};
+/** The list from the packet, with the words that matter in colour. */
+const list = (text: string, findings: Finding[], language = "") =>
+  `<div class="halal-list"><h3>${L("Ingredients", "উপাদান")}</h3><p data-no-translate${language ? ` lang="${esc(language)}"` : ""}>${marked(
+    text.replace(/_/g, ""),
+    findings,
+  )
+    .map(({ text: part, level }) =>
+      level ? `<mark data-level="${level}">${esc(part)}</mark>` : esc(part),
+    )
+    .join("")}</p></div>`;
+function card(
+  result: Result,
+  product: Product | null,
+  photographed = "",
+): string {
+  const hint = photographed
+    ? L(
+        "Compare the text with the packet.",
+        "লেখাটি প্যাকেটের সঙ্গে মিলিয়ে নিন।",
+      )
+    : HEAD()[result.verdict][2];
+  const text = product?.ingredients || photographed;
   return `<section class="card halal-result" data-verdict="${result.verdict}">${
-    product
-      ? `<div class="halal-product" data-no-translate><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="84" height="84" decoding="async" referrerpolicy="no-referrer">` : ""}</span><p>${product.brand ? `<small>${esc(product.brand)}</small>` : ""}<strong>${esc(product.name)}</strong></p></div>`
-      : ""
-  }<div class="halal-verdict">${icon(glyph)}<h2 tabindex="-1">${title}</h2></div>${hint ? `<p>${hint}</p>` : ""}${lines(result.findings)}${
-    product?.ingredients
-      ? `<details><summary>${L("Ingredients", "উপাদান")}</summary><p data-no-translate lang="${esc(product.language)}">${esc(product.ingredients.replace(/_/g, ""))}</p></details>`
+    product ? face(product) : ""
+  }${banner(result.verdict)}${hint ? `<p>${hint}</p>` : ""}${lines(result.findings)}${text ? list(text, result.findings, product?.language) : ""}${
+    photographed
+      ? `<button type="button" class="button secondary" data-edit>${L("Correct the text", "লেখা ঠিক করুন")}</button>`
       : ""
   }${
     product
@@ -85,6 +111,24 @@ function card(result: Result, product: Product | null): string {
       : ""
   }</section>`;
 }
+/** The short answer over the camera. */
+const brief = (result: Result, product: Product | null): string =>
+  `${product ? face(product) : ""}${banner(result.verdict, "strong")}${
+    result.findings.length
+      ? `<ul class="halal-chips" data-no-translate>${result.findings
+          .slice(0, 3)
+          .map(
+            ({ level, name }) => `<li data-level="${level}">${esc(name)}</li>`,
+          )
+          .join(
+            "",
+          )}${result.findings.length > 3 ? `<li>+${(result.findings.length - 3).toLocaleString(locale())}</li>` : ""}</ul>`
+      : HEAD()[result.verdict][2]
+        ? `<p>${HEAD()[result.verdict][2]}</p>`
+        : ""
+  }`;
+const short = (glyph: string, title: string, text: string) =>
+  `<div class="halal-verdict">${icon(glyph)}<strong>${title}</strong></div><p>${text}</p>`;
 const message = (glyph: string, title: string, text: string, extra = "") =>
   `<section class="card halal-result" data-verdict="unknown"><div class="halal-verdict">${icon(glyph)}<h2 tabindex="-1">${title}</h2></div><p>${text}</p>${extra}</section>`;
 
@@ -92,60 +136,126 @@ const message = (glyph: string, title: string, text: string, extra = "") =>
 const cameraHere = () =>
   !native || (JSON.parse(native.info("")).version ?? 1) >= 2;
 
+/** A packet in the corners of a viewfinder. */
+const PICTURE = `<svg class="halal-art" viewBox="0 0 220 132" aria-hidden="true"><g class="halal-packet"><rect x="62" y="16" width="96" height="100" rx="12"/><path d="M62 38h96" /><circle cx="110" cy="58" r="11"/><path d="M106 58l3 3 6-6"/></g><g class="halal-bars">${[
+  76, 80, 86, 91, 95, 101, 105, 111, 115, 120, 126, 130, 135, 141,
+]
+  .map(
+    (x, i) =>
+      `<rect x="${x}" y="80" width="${i % 3 ? 2 : 3.4}" height="24" rx=".6"/>`,
+  )
+  .join(
+    "",
+  )}</g><path class="halal-corners" d="M38 30V16a10 10 0 0 1 10-10h14M158 6h14a10 10 0 0 1 10 10v14M182 102v14a10 10 0 0 1-10 10h-14M62 126H48a10 10 0 0 1-10-10v-14"/><path class="halal-beam" d="M46 92h128"/></svg>`;
+
 export function mountHalal(host: HTMLElement, wanted: string): () => void {
   const life = new AbortController();
   const { signal } = life;
   const code = barcode(wanted);
-  host.innerHTML = `<div id="halal-answer" aria-live="polite"></div><section class="card halal-ask">${
-    cameraHere()
-      ? `<button type="button" class="button primary halal-scan" id="halal-scan">${icon("scan-barcode")}<span>${L("Scan a barcode", "বারকোড স্ক্যান করুন")}</span></button><p class="halal-or"><span>${L("or", "অথবা")}</span></p>`
+  const camera = cameraHere();
+  host.innerHTML = `<div id="halal-answer" aria-live="polite"></div>${
+    camera
+      ? `<section class="halal-hero"${code ? " data-small" : ""}>${PICTURE}<div class="halal-hero-actions"><button type="button" class="halal-scan" id="halal-scan">${icon("scan-barcode")}<span>${L("Scan a barcode", "বারকোড স্ক্যান করুন")}</span></button><button type="button" class="halal-scan is-second" id="halal-photo">${icon("scan-text")}<span>${L("Photo of the ingredients", "উপাদানের ছবি তুলুন")}</span></button></div></section>`
       : ""
-  }<form id="halal-form"><label for="halal-text">${L("Barcode, E-number or ingredients", "বারকোড, ই-নম্বর বা উপাদান")}</label><textarea id="halal-text" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="E471"></textarea><button class="button secondary">${icon("search")}<span>${L("Check", "দেখুন")}</span></button></form></section>`;
+  }<form id="halal-form" class="halal-ask"><label class="sr-only" for="halal-text">${L("Barcode, E-number or ingredients", "বারকোড, ই-নম্বর বা উপাদান")}</label><span class="halal-field">${icon("search")}<textarea id="halal-text" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L("Number or ingredient", "নম্বর বা উপাদান")}"></textarea></span><button class="button primary">${L("Check", "দেখুন")}</button></form><section id="halal-recent"></section>`;
   const answer = host.querySelector<HTMLElement>("#halal-answer")!;
   const field = host.querySelector<HTMLTextAreaElement>("#halal-text")!;
+  const recent = host.querySelector<HTMLElement>("#halal-recent")!;
 
+  const watchPhotos = (inside: HTMLElement) => {
+    // A picture appears once it is whole; without one the drawing stays.
+    for (const photo of inside.querySelectorAll("img")) {
+      if (photo.complete && photo.naturalWidth) photo.classList.add("is-whole");
+      photo.addEventListener("load", () => photo.classList.add("is-whole"));
+      photo.addEventListener("error", () => photo.remove());
+    }
+  };
+  function paintRecent(all = false) {
+    const products = readRecent(localStorage).filter(
+      (product) => product.code !== code,
+    );
+    recent.hidden = !products.length;
+    const shown = all ? products : products.slice(0, 5);
+    recent.innerHTML = `<div class="halal-recent-head"><h2>${L("Recent", "সাম্প্রতিক")}</h2><button type="button" class="button secondary compact" data-clear>${L("Clear", "মুছুন")}</button></div><nav class="halal-rows" aria-label="${L("Recent", "সাম্প্রতিক")}">${shown
+      .map((product) => {
+        const { verdict } = assessProduct(product);
+        const [glyph, title] = HEAD()[verdict];
+        return `<a href="#halal/${product.code}" data-verdict="${verdict}"><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span><span><strong data-no-translate>${esc(product.name)}</strong><small>${icon(glyph)}${title}</small></span>${icon("chevron-right")}</a>`;
+      })
+      .join(
+        "",
+      )}</nav>${shown.length < products.length ? `<button type="button" class="button secondary" data-all>${L("Show all", "সব দেখুন")}</button>` : ""}`;
+    watchPhotos(recent);
+    recent
+      .querySelector("[data-all]")
+      ?.addEventListener("click", () => paintRecent(true));
+    recent.querySelector("[data-clear]")!.addEventListener("click", () => {
+      clearRecent(localStorage);
+      paintRecent();
+    });
+  }
   const show = (html: string, focus = true) => {
     answer.innerHTML = html;
-    // A picture appears once it is whole; without one the drawing stays.
-    const photo = answer.querySelector("img");
-    photo?.addEventListener("load", () => photo.classList.add("is-whole"));
-    photo?.addEventListener("error", () => photo.remove());
+    watchPhotos(answer);
+    host.querySelector(".halal-hero")?.toggleAttribute("data-small", true);
     if (focus)
       answer.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
     if (focus) answer.scrollIntoView({ block: "nearest" });
   };
+  /** From the open database, or from the last time without internet. */
+  async function find(ean: string): Promise<Product | null> {
+    try {
+      const product = await fetchProduct(ean, signal);
+      if (product) {
+        keepRecent(localStorage, product);
+        if (!signal.aborted) paintRecent();
+      }
+      return product;
+    } catch (error) {
+      const known = readRecent(localStorage).find((one) => one.code === ean);
+      if (known && !signal.aborted) return known;
+      throw error;
+    }
+  }
+  const NOT_YET = (): [string, string, string] => [
+    "package-search",
+    L("Not in the list yet", "তালিকায় এখনো নেই"),
+    camera
+      ? L(
+          "Take a photo of the ingredients instead.",
+          "এর বদলে উপাদানের ছবি তুলুন।",
+        )
+      : L(
+          "Type the ingredients from the packet below.",
+          "প্যাকেটের উপাদানগুলো নিচে লিখুন।",
+        ),
+  ];
+  const NO_ANSWER = (): [string, string, string] => [
+    "wifi-off",
+    navigator.onLine
+      ? L("Could not look it up", "খোঁজা যায়নি")
+      : L("No internet", "ইন্টারনেট নেই"),
+    L(
+      "E-numbers and ingredients can still be checked below.",
+      "ই-নম্বর ও উপাদান নিচে দেখা যাবে।",
+    ),
+  ];
   async function look(ean: string) {
     show(
-      `<section class="card halal-result is-loading" role="status"><p>${L("Looking it up…", "খোঁজা হচ্ছে…")}</p></section>`,
+      `<section class="card halal-result is-loading" role="status"><div class="halal-product"><span class="halal-photo"></span><p><i></i><i></i></p></div><span class="sr-only">${L("Looking it up…", "খোঁজা হচ্ছে…")}</span></section>`,
       false,
     );
     try {
-      const product = await fetchProduct(ean, signal);
+      const product = await find(ean);
       if (signal.aborted) return;
       show(
-        product
-          ? card(assessProduct(product), product)
-          : message(
-              "package-search",
-              L("Not in the list yet", "তালিকায় এখনো নেই"),
-              L(
-                "Type the ingredients from the packet below.",
-                "প্যাকেটের উপাদানগুলো নিচে লিখুন।",
-              ),
-            ),
+        product ? card(assessProduct(product), product) : message(...NOT_YET()),
       );
     } catch {
       if (signal.aborted) return;
       show(
         message(
-          "wifi-off",
-          navigator.onLine
-            ? L("Could not look it up", "খোঁজা যায়নি")
-            : L("No internet", "ইন্টারনেট নেই"),
-          L(
-            "E-numbers and ingredients can still be checked below.",
-            "ই-নম্বর ও উপাদান নিচে দেখা যাবে।",
-          ),
+          ...NO_ANSWER(),
           `<button type="button" class="button secondary" data-again>${icon("refresh-cw")}<span>${L("Try again", "আবার চেষ্টা করুন")}</span></button>`,
         ),
       );
@@ -207,39 +317,117 @@ export function mountHalal(host: HTMLElement, wanted: string): () => void {
     event.preventDefault();
     field.form!.requestSubmit();
   });
-  const button = host.querySelector<HTMLButtonElement>("#halal-scan");
-  button?.addEventListener("click", () => {
-    button.disabled = true;
-    scan(signal)
-      .then((ean) => {
-        if (ean) open(ean);
-      })
-      .catch((error) => {
-        const blocked =
-          error instanceof CameraError && error.problem === "blocked";
-        show(
-          message(
-            "camera-off",
-            blocked
-              ? L("Camera not allowed", "ক্যামেরার অনুমতি নেই")
-              : L("No camera found", "ক্যামেরা পাওয়া যায়নি"),
-            L(
-              "Type the number under the barcode instead.",
-              "বারকোডের নিচের নম্বরটি লিখুন।",
-            ),
-            blocked && native
-              ? `<button type="button" class="button secondary" data-allow>${icon("settings")}<span>${L("Phone settings", "ফোনের সেটিংস")}</span></button>`
-              : "",
-          ),
-        );
-        answer
-          .querySelector("[data-allow]")
-          ?.addEventListener("click", () => ask("settings", { page: "app" }));
-      })
-      .finally(() => {
-        button.disabled = false;
+  const work: Work = {
+    async code(ean, tell) {
+      tell({
+        tone: "",
+        html: `<div class="is-loading"><div class="halal-product"><span class="halal-photo"></span><p><i></i><i></i></p></div></div><span class="sr-only">${L("Looking it up…", "খোঁজা হচ্ছে…")}</span>`,
       });
-  });
+      try {
+        const product = await find(ean);
+        const result = product && assessProduct(product);
+        tell(
+          product && result
+            ? {
+                tone: result.verdict,
+                html: brief(result, product),
+                details: () => open(ean),
+              }
+            : { tone: "unknown", html: short(...NOT_YET()) },
+        );
+      } catch {
+        tell({ tone: "unknown", html: short(...NO_ANSWER()) });
+      }
+    },
+    async label(picture, progress): Promise<Answer> {
+      const unclear = {
+        tone: "unknown",
+        html: short(
+          "scan-text",
+          L("Could not read it well", "ঠিকমতো পড়া যায়নি"),
+          L(
+            "Hold it flat, close and in good light.",
+            "সমান করে, কাছে ও ভালো আলোতে ধরুন।",
+          ),
+        ),
+      };
+      try {
+        const { readLabel } = await import("./label.ts");
+        const { text, sure } = await readLabel(picture, progress);
+        const result = assessText(text);
+        const words = text.match(/\p{L}{4,}/gu)?.length ?? 0;
+        const found = result.findings.some(({ level }) => level !== "note");
+        // A poor photo may hide a word, so it never says that all is well.
+        if (words < 3 || sure < (found ? 60 : 85)) return unclear;
+        return {
+          tone: result.verdict,
+          html: brief(result, null),
+          details: () => {
+            show(card(result, null, text));
+            answer
+              .querySelector("[data-edit]")!
+              .addEventListener("click", () => {
+                field.value = text;
+                grow();
+                field.focus();
+              });
+          },
+        };
+      } catch {
+        return navigator.onLine
+          ? unclear
+          : {
+              tone: "unknown",
+              html: short(
+                "wifi-off",
+                L("No internet", "ইন্টারনেট নেই"),
+                L(
+                  "The first photo needs internet once.",
+                  "প্রথম ছবির জন্য একবার ইন্টারনেট লাগে।",
+                ),
+              ),
+            };
+      }
+    },
+  };
+  const grow = () => {
+    field.style.height = "auto";
+    field.style.height = `${Math.min(field.scrollHeight, 200)}px`;
+  };
+  field.addEventListener("input", grow);
+  const start = (button: HTMLButtonElement | null, mode: Mode) =>
+    button?.addEventListener("click", () => {
+      button.disabled = true;
+      openCamera(signal, mode, work)
+        .catch((error) => {
+          const blocked =
+            error instanceof CameraError && error.problem === "blocked";
+          show(
+            message(
+              "camera-off",
+              blocked
+                ? L("Camera not allowed", "ক্যামেরার অনুমতি নেই")
+                : L("No camera found", "ক্যামেরা পাওয়া যায়নি"),
+              L(
+                "Type the number under the barcode instead.",
+                "বারকোডের নিচের নম্বরটি লিখুন।",
+              ),
+              blocked && native
+                ? `<button type="button" class="button secondary" data-allow>${icon("settings")}<span>${L("Phone settings", "ফোনের সেটিংস")}</span></button>`
+                : "",
+            ),
+          );
+          answer
+            .querySelector("[data-allow]")
+            ?.addEventListener("click", () => ask("settings", { page: "app" }));
+        })
+        .finally(() => {
+          button.disabled = false;
+        });
+    });
+  start(host.querySelector<HTMLButtonElement>("#halal-scan"), "barcode");
+  start(host.querySelector<HTMLButtonElement>("#halal-photo"), "label");
+  paintRecent();
   if (code) void look(code);
   return () => life.abort();
 }
