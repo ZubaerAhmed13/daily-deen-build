@@ -1,0 +1,511 @@
+/* A quiet counter: the phrase, one ring of beads, and room for the thumb. */
+.dk {
+  --bead: #2f7d62;
+  --bead-light: #7fd0b0;
+  display: grid;
+  max-width: 560px;
+  min-height: calc(100dvh - 128px - env(safe-area-inset-bottom));
+  grid-template-rows: auto auto auto auto 1fr auto auto;
+  align-content: start;
+  gap: 12px;
+  margin: 0 auto;
+}
+.dk[data-bead-theme="obsidian"] {
+  --bead: #3a4149;
+  --bead-light: #9aa5b1;
+}
+.dk[data-bead-theme="pearl"] {
+  --bead: #a9a294;
+  --bead-light: #fffdf6;
+}
+.dk[data-bead-theme="amber"] {
+  --bead: #b97a0c;
+  --bead-light: #ffd873;
+}
+.dk[data-bead-theme="sandstone"] {
+  --bead: #a87b5a;
+  --bead-light: #f0d0b4;
+}
+.dk[data-bead-theme="wood"] {
+  --bead: #7b4a28;
+  --bead-light: #d39a6b;
+}
+#app#app .dk h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+.dk-head {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+#app#app .dk-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--e-sep);
+  border-radius: 50%;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  cursor: pointer;
+}
+.dk-icon svg {
+  width: 21px;
+  height: 21px;
+}
+#app#app .dk-phrase {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 18px 12px;
+  border: 1px solid var(--e-sep);
+  border-radius: 20px;
+  background: var(--e-surface);
+  box-shadow: var(--e-shadow);
+  color: var(--e-ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+#app#app .dk-phrase:disabled {
+  opacity: 1;
+  cursor: default;
+}
+#app#app .dk-phrase:disabled .dk-change {
+  display: none;
+}
+.dk-arabic {
+  font-family: "Amiri Quran", serif;
+  font-size: 32px;
+  line-height: 1.75;
+}
+.dk-arabic.is-long {
+  font-size: 21px;
+  line-height: 1.9;
+}
+.dk-latin {
+  color: var(--e-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.dk-meaning {
+  color: var(--e-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dk-arabic.is-long ~ :is(.dk-latin, .dk-meaning) {
+  font-size: 13px;
+}
+.dk-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 5px 10px 5px 14px;
+  border-radius: 14px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.dk-change svg {
+  width: 16px;
+  height: 16px;
+}
+#app#app .dk-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app#app .dk-steps[hidden] {
+  display: none;
+}
+.dk-steps li {
+  padding: 8px 4px;
+  border-top: 4px solid var(--e-sep-strong);
+  color: var(--e-muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.dk-steps li[data-done],
+.dk-steps li[aria-current] {
+  border-color: var(--e-accent);
+  color: var(--e-ink);
+}
+.dk-steps li[aria-current] {
+  font-weight: 700;
+}
+#app#app .dk-tap {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 300px;
+  margin: 0;
+  padding: 6px;
+  place-items: center;
+  border: 0;
+  border-radius: 32px;
+  background: none;
+  color: var(--e-ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dk-tap:focus-visible {
+  outline: 3px solid var(--e-accent);
+  outline-offset: -3px;
+}
+#app#app .dk-tap svg {
+  width: min(100%, 340px, 46dvh);
+  height: auto;
+  min-width: 270px;
+  aspect-ratio: 1;
+  grid-area: 1 / 1;
+  overflow: visible;
+}
+.dk-tap circle {
+  fill: var(--e-fill-strong);
+  stroke: var(--e-sep-strong);
+  transition:
+    fill 200ms var(--e-ease),
+    r 200ms var(--e-ease);
+}
+.dk-tap circle.is-on {
+  fill: var(--bead);
+  stroke: var(--bead-light);
+}
+.dk-tap circle.is-last {
+  stroke-width: 3;
+}
+.dk-number {
+  display: grid;
+  width: 188px;
+  height: 188px;
+  place-content: center;
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  background: var(--e-surface);
+  box-shadow: var(--e-shadow);
+  text-align: center;
+}
+.dk-number strong {
+  font-size: 76px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.dk-number strong[data-wide] {
+  font-size: 50px;
+}
+.dk-number span {
+  min-height: 1.4em;
+  color: var(--e-muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.dk-number #dhikr-loop {
+  color: var(--e-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dk-tap.is-tapped .dk-number {
+  animation: dk-press 180ms var(--e-ease);
+}
+@keyframes dk-press {
+  40% {
+    transform: scale(0.965);
+  }
+}
+.dk-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+}
+#app#app .dk-foot button {
+  display: grid;
+  min-width: 76px;
+  min-height: 56px;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  padding: 6px 14px;
+  border: 1px solid var(--e-sep);
+  border-radius: 18px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#app#app .dk-foot button:disabled {
+  color: var(--e-muted);
+  cursor: default;
+}
+.dk-foot button:disabled svg {
+  opacity: 0.45;
+}
+.dk-foot svg {
+  width: 20px;
+  height: 20px;
+}
+#app#app .dk-foot p {
+  display: grid;
+  margin: 0;
+  justify-items: center;
+  color: var(--e-muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.dk-foot strong {
+  color: var(--e-ink);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+#app#app .dk-status {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+}
+
+/* Sheets */
+.dk-sheet {
+  width: min(100%, 560px);
+  max-width: none;
+  max-height: 84dvh;
+  margin: auto auto 0;
+  padding: 0 18px calc(22px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--e-surface);
+  color: var(--e-ink);
+}
+.dk-sheet[open] {
+  animation: dk-rise 240ms var(--e-ease);
+}
+@keyframes dk-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.dk-sheet::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.dk-sheet-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 10px;
+  background: var(--e-surface);
+}
+#app#app .dk-sheet h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.dk-list {
+  display: grid;
+  gap: 8px;
+}
+#app#app .dk-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--e-sep);
+  border-radius: 16px;
+  background: var(--e-fill);
+  color: var(--e-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+#app#app .dk-list button[aria-pressed="true"] {
+  border-color: var(--e-accent);
+  background: var(--e-tint);
+}
+.dk-list [lang="ar"] {
+  overflow: hidden;
+  grid-column: 1 / -1;
+  font-family: "Amiri Quran", serif;
+  font-size: 21px;
+  line-height: 1.8;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dk-list strong {
+  font-size: 15px;
+}
+.dk-list small {
+  color: var(--e-muted);
+}
+.dk-sheet > form,
+.dk-sheet fieldset,
+.dk-week {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+.dk-sheet legend,
+#app#app .dk-sheet h3,
+.dk-sheet > form > label {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+#app#app .dk-switch:not([hidden]) {
+  margin: 0;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--e-sep);
+  font-weight: 600;
+}
+.dk-switch[hidden] {
+  display: none;
+}
+#app#app .dk-switch input {
+  position: relative;
+  width: 50px;
+  min-width: 50px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--e-ink) 48%, var(--e-surface)) none;
+  cursor: pointer;
+}
+#app#app .dk-switch input::before {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--e-surface);
+  content: "";
+  transition: translate 180ms var(--e-ease);
+}
+#app#app .dk-switch input::after {
+  content: none;
+}
+#app#app .dk-switch input:checked {
+  background: var(--e-accent) none;
+}
+#app#app .dk-switch input:checked::before {
+  translate: 20px 0;
+}
+.dk-themes {
+  display: flex;
+  gap: 10px;
+}
+#app#app .dk-themes button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--e-surface);
+  border-radius: 50%;
+  outline: 2px solid transparent;
+  background: radial-gradient(circle at 32% 28%, var(--light), var(--deep) 62%);
+  cursor: pointer;
+}
+#app#app .dk-themes button[aria-pressed="true"] {
+  outline-color: var(--e-accent);
+}
+.dk-themes [data-bead-choice="obsidian"] {
+  --deep: #3a4149;
+  --light: #9aa5b1;
+}
+.dk-themes [data-bead-choice="pearl"] {
+  --deep: #a9a294;
+  --light: #fffdf6;
+}
+.dk-themes [data-bead-choice="emerald"] {
+  --deep: #2f7d62;
+  --light: #7fd0b0;
+}
+.dk-themes [data-bead-choice="amber"] {
+  --deep: #b97a0c;
+  --light: #ffd873;
+}
+.dk-themes [data-bead-choice="sandstone"] {
+  --deep: #a87b5a;
+  --light: #f0d0b4;
+}
+.dk-themes [data-bead-choice="wood"] {
+  --deep: #7b4a28;
+  --light: #d39a6b;
+}
+#app#app .dk-week ol {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  min-height: 96px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dk-week li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.dk-week li i {
+  width: 18px;
+  border-radius: 6px;
+  background: var(--e-accent);
+}
+.dk-week li span {
+  color: var(--e-muted);
+}
+.dk-ask {
+  margin-bottom: auto;
+  width: min(calc(100% - 40px), 380px);
+  padding: 24px;
+  border-radius: 24px;
+  text-align: center;
+}
+.dk-ask-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+@media (min-width: 900px) {
+  .dk-sheet {
+    margin-bottom: auto;
+    border-radius: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk *,
+  .dk-sheet[open] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

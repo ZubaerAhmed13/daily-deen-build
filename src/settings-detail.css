@@ -1,0 +1,684 @@
+/* Modern Settings subpages: focused hierarchy, compact form groups, and safe save controls. */
+.settings-detail-main {
+  width: 100%;
+  max-width: 1100px;
+  padding-top: 29px;
+  padding-bottom: 38px;
+}
+.settings-detail-main > footer {
+  display: none;
+}
+.settings-detail-main .settings-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 6px;
+  padding: 8px 12px;
+  border: 1px solid #d7e4d7;
+  border-radius: 99px;
+  background: #f2f8f0;
+  color: #285e42;
+  font-size: 13px;
+  font-weight: 720;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+.settings-detail-main .settings-back:is(:hover, :focus-visible) {
+  border-color: #99baa3;
+  background: #e8f2e7;
+}
+.settings-detail-main .settings-page-heading {
+  margin: 2px 0 19px;
+}
+.settings-detail-main .settings-page-heading h1 {
+  margin: 0 0 6px;
+  color: #173e2d;
+  font-family: inherit;
+  font-size: clamp(26px, 3.6vw, 36px);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.settings-detail-main .settings-page-heading p {
+  max-width: 67ch;
+  margin: 0;
+  color: #637769;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.settings-detail-main .settings-detail-form {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+  max-width: 1020px;
+  min-width: 0;
+}
+.settings-detail-main .settings-prayer-form > fieldset {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+.settings-detail-main .settings-prayer-form .settings-adjustments-card,
+.settings-detail-main .settings-prayer-form .settings-save-bar {
+  grid-column: 1 / -1;
+}
+.settings-detail-main .settings-location-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.settings-detail-main .settings-location-form .settings-travel-card,
+.settings-detail-main .settings-location-form .settings-save-bar {
+  grid-column: 1 / -1;
+}
+.settings-detail-main #preferences .card,
+.settings-detail-main .card,
+.settings-detail-main
+  :is(#reminders-panel, #pwa-panel, #reading-preferences)
+  .card {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 20px 21px;
+  border: 1px solid #dce8dc;
+  border-radius: 19px;
+  background: #fffefa;
+  box-shadow: 0 3px 16px rgba(17, 55, 31, 0.045);
+}
+.settings-detail-main
+  :is(#reminders-panel, #pwa-panel, #reading-preferences)
+  .card
+  + .card {
+  margin-top: 13px;
+}
+.settings-detail-main .settings-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+.settings-detail-main .settings-card-icon {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: #e9f3e9;
+  color: #226546;
+}
+.settings-detail-main .settings-card-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.1;
+}
+.settings-detail-main .settings-card-heading h2 {
+  margin: 0 0 4px;
+  color: #1a4330;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+}
+.settings-detail-main .settings-card-heading p {
+  margin: 0;
+  color: #687e6e;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.settings-detail-main .settings-card > fieldset,
+.settings-detail-main .settings-card > fieldset > .settings-form-field {
+  min-width: 0;
+}
+.settings-detail-main
+  #preferences
+  label:not(.settings-toggle-row):not(.check-label) {
+  display: block;
+  margin: 13px 0 6px;
+  color: #31523d;
+  font-size: 13px;
+  font-weight: 690;
+  line-height: 1.35;
+}
+.settings-detail-main #preferences select,
+.settings-detail-main
+  #preferences
+  input:not([type="checkbox"]):not([type="hidden"]) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 47px;
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #cddfce;
+  border-radius: 12px;
+  background: #fcfdf9;
+  color: #1b4932;
+  font-size: 16px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(20, 60, 37, 0.015);
+}
+.settings-detail-main #preferences :is(select, input):disabled {
+  color: #53645a;
+  background: #f2f5ef;
+  opacity: 0.7;
+}
+.settings-detail-main #preferences :is(input, select):focus-visible {
+  border-color: #397e57;
+  outline: 3px solid rgba(57, 126, 87, 0.2);
+  outline-offset: 1px;
+}
+.settings-detail-main #preferences .small,
+.settings-detail-main .settings-card .small {
+  color: #526458;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.settings-detail-main .settings-card .settings-help-text {
+  margin: 6px 0 0;
+}
+.settings-detail-main .settings-form-grid,
+.settings-detail-main .settings-card .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.settings-detail-main .settings-card .form-grid > div,
+.settings-detail-main .settings-form-grid > div {
+  min-width: 0;
+}
+.settings-detail-main #preferences .settings-inline-details {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+.settings-detail-main #preferences .settings-inline-details > summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 42px;
+  padding: 11px 9px 8px 2px;
+  color: #2c6c48;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.settings-detail-main #preferences .settings-inline-details[open] {
+  width: 100%;
+}
+.settings-detail-main
+  #preferences
+  .settings-inline-details[open]
+  > :not(summary) {
+  margin-top: 7px;
+}
+.settings-detail-main #preferences .settings-data-notes {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.settings-detail-main #preferences .settings-data-notes > summary {
+  padding: 10px 8px 8px 2px;
+  min-height: 43px;
+  color: #587663;
+  font-size: 12px;
+  font-weight: 630;
+}
+.settings-detail-main #preferences .settings-data-notes .small {
+  margin: 5px 0 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #f4f8f2;
+}
+.settings-detail-main .settings-search-row,
+.settings-detail-main .settings-timezone-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.settings-detail-main .settings-search-row > input,
+.settings-detail-main .settings-timezone-row > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.settings-detail-main .settings-search-row > button,
+.settings-detail-main .settings-timezone-row > button {
+  flex: none;
+  min-width: 88px;
+  min-height: 47px;
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.settings-detail-main .settings-timezone-row > .text-button {
+  border: 1px solid #d6e3d6;
+  background: #eff5ed;
+  text-decoration: none;
+}
+.settings-detail-main #city-search-status {
+  min-height: 0;
+  margin: 8px 0 0;
+}
+.settings-detail-main #city-results {
+  margin: 8px 0 0;
+}
+.settings-detail-main .settings-location-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 14px;
+  margin-top: 14px;
+}
+.settings-detail-main .settings-location-quick #detect-location {
+  min-height: 46px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #eaf4e9;
+  color: #205a3e;
+  font-size: 13px;
+}
+.settings-detail-main .settings-location-quick #detect-location svg {
+  width: 18px;
+  height: 18px;
+}
+.settings-detail-main .settings-adjustments-card {
+  padding-block: 9px;
+}
+.settings-detail-main
+  #preferences
+  .settings-adjustments-card
+  details.settings-adjustments {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.settings-detail-main #preferences .settings-adjustments > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  gap: 14px;
+  color: #24553a;
+  font-size: 15px;
+  font-weight: 740;
+  cursor: pointer;
+  list-style: revert;
+}
+.settings-detail-main .settings-adjustments > summary .small {
+  font-size: 12px;
+  font-weight: 520;
+}
+.settings-detail-main .settings-adjustments > p {
+  margin-top: 5px;
+}
+.settings-detail-main .settings-adjustments .form-grid {
+  margin-top: 12px;
+}
+.settings-detail-main #preferences .settings-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 7px;
+  color: #216543;
+  font-size: 13px;
+  font-weight: 730;
+  text-decoration: none;
+}
+.settings-detail-main .settings-inline-link span {
+  font-size: 19px;
+}
+.settings-detail-main .settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 72px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e0eade;
+  border-radius: 14px;
+  background: #f5faf4;
+  cursor: pointer;
+}
+.settings-detail-main .settings-toggle-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.settings-detail-main .settings-toggle-copy strong {
+  color: #254a34;
+  font-size: 14px;
+  font-weight: 740;
+  line-height: 1.35;
+}
+.settings-detail-main .settings-toggle-copy span {
+  color: #647968;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.settings-detail-main #preferences input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #28714c;
+  cursor: pointer;
+}
+.settings-detail-main .settings-travel-card #travel-status:empty {
+  display: none;
+}
+.settings-detail-main #preferences .settings-save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e2ebe1;
+}
+.settings-detail-main #preferences .settings-save-bar .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin: 0;
+  padding: 9px 17px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.settings-detail-main #preferences .settings-save-bar .button svg {
+  width: 32px;
+  height: 32px;
+}
+.settings-detail-main #preferences .settings-save-bar .secondary {
+  background: #f4f8f2;
+  color: #335a41;
+}
+.settings-detail-main #preferences.card.settings-language-form {
+  max-width: 560px;
+}
+.settings-detail-main :is(#reminders-panel, #pwa-panel, #reading-preferences) {
+  width: min(100%, 1020px);
+}
+.settings-detail-main .notice {
+  max-width: 100%;
+  border-radius: 13px;
+}
+.settings-detail-main
+  :is(.settings-back, .settings-inline-link, summary, button, a):focus-visible {
+  outline: 3px solid #246d49;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+  .settings-detail-main .settings-location-form,
+  .settings-detail-main .settings-prayer-form > fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-detail-main .settings-card {
+    width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  main.settings-detail-main {
+    padding: 14px 16px calc(206px + env(safe-area-inset-bottom));
+  }
+  .settings-detail-main .settings-back {
+    margin-bottom: 8px;
+  }
+  .settings-detail-main .settings-page-heading {
+    margin: 0 0 15px;
+  }
+  .settings-detail-main .settings-page-heading h1 {
+    font-size: 29px;
+  }
+  .settings-detail-main .settings-page-heading p {
+    font-size: 13px;
+  }
+  .settings-detail-main .settings-detail-form,
+  .settings-detail-main .settings-prayer-form > fieldset {
+    gap: 12px;
+  }
+  .settings-detail-main #preferences .card,
+  .settings-detail-main .card {
+    padding: 17px 16px;
+    border-radius: 17px;
+  }
+  .settings-detail-main .settings-card-heading {
+    margin-bottom: 13px;
+  }
+  .settings-detail-main .settings-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-detail-main .settings-card .form-grid {
+    gap: 8px;
+  }
+  .settings-detail-main #preferences .settings-save-bar {
+    position: fixed;
+    z-index: 40;
+    right: 0;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+    margin: 0;
+    padding: 9px 16px 11px;
+    border: 1px solid #d5e4d7;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    background: rgba(252, 254, 249, 0.97);
+    box-shadow: 0 -8px 22px rgba(21, 66, 40, 0.09);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .settings-detail-main #preferences .settings-save-bar .button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 13px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .settings-detail-main #preferences .settings-save-bar .primary {
+    width: 100%;
+  }
+  .settings-detail-main .settings-timezone-row > button,
+  .settings-detail-main .settings-search-row > button {
+    min-width: 78px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 359px) {
+  main.settings-detail-main {
+    padding-inline: 12px;
+  }
+  .settings-detail-main .settings-card .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-detail-main #preferences .settings-save-bar {
+    padding-inline: 10px;
+  }
+  .settings-detail-main #preferences .settings-save-bar .button {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-detail-main .settings-back {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .settings-detail-main .settings-save-bar,
+  .settings-detail-main .settings-card,
+  .settings-detail-main .settings-toggle-row,
+  .settings-detail-main input,
+  .settings-detail-main select {
+    border: 1px solid CanvasText;
+    forced-color-adjust: auto;
+  }
+}
+@media print {
+  .settings-detail-main .settings-save-bar {
+    position: static !important;
+  }
+}
+
+/* Shared detail forms: reminders, mosque, reading and backup. */
+.settings-detail-main
+  :is(
+    #reminders-panel,
+    #reading-preferences,
+    #pwa-panel,
+    #backup-panel,
+    #mosque-form
+  ) {
+  min-width: 0;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #pwa-panel, #backup-panel)
+  .card {
+  max-width: 100%;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #backup-panel)
+  :is(h2, h3) {
+  color: #1b4532;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #backup-panel)
+  :is(input:not([type="checkbox"]), select) {
+  box-sizing: border-box;
+  min-height: 46px;
+  border: 1px solid #cddfce;
+  border-radius: 12px;
+  background: #fcfdf9;
+  font-size: 16px;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #backup-panel)
+  :is(label, legend) {
+  color: #31523d;
+  font-weight: 680;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #backup-panel)
+  .small {
+  color: #526458;
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #backup-panel)
+  .form-actions {
+  gap: 9px;
+}
+.settings-detail-main
+  :is(#reminders-panel, #reading-preferences, #backup-panel)
+  .form-actions
+  .button {
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.settings-detail-main #reminders-panel .section-head {
+  margin-bottom: 13px;
+}
+.settings-detail-main #reminders-panel .section-head h2 {
+  font-size: 17px;
+}
+.settings-detail-main #reminders-panel .reminder-prayers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 10px 0 14px;
+}
+.settings-detail-main #reminders-panel .reminder-prayers legend {
+  width: 100%;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+.settings-detail-main #reminders-panel .reminder-prayers .check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #dae8d9;
+  border-radius: 12px;
+  background: #f2f8f0;
+  font-size: 13px;
+}
+.settings-detail-main #reminders-panel .reminder-prayers input {
+  width: 19px;
+  height: 19px;
+  accent-color: #286d4b;
+}
+.settings-detail-main #reminders-panel .reminder-custom-leads {
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid #dae7da;
+  border-radius: 14px;
+  background: #f6faf5;
+}
+.settings-detail-main #reminders-panel .reminder-custom-leads summary {
+  min-height: 39px;
+  font-size: 13px;
+  font-weight: 720;
+  cursor: pointer;
+}
+.settings-detail-main #reminders-panel .reminder-lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.settings-detail-main #reading-preferences .settings-reading-intro {
+  margin-bottom: 9px;
+}
+.settings-detail-main #reading-preferences .settings-reading-intro h3 {
+  margin: 0 0 5px;
+}
+.settings-detail-main #reading-preferences #preferences .settings-save-bar {
+  margin-top: 14px;
+}
+.settings-detail-main #backup-panel.settings-backup-card {
+  max-width: 760px;
+}
+.settings-detail-main #backup-panel > h2 {
+  margin: 0 0 8px;
+}
+@media (max-width: 700px) {
+  .settings-detail-main :is(#reminders-panel, #reading-preferences) .card {
+    padding: 17px 16px;
+  }
+  .settings-detail-main #reminders-panel .reminder-prayers {
+    gap: 7px;
+  }
+  .settings-detail-main #reminders-panel .reminder-prayers .check-label {
+    padding: 7px 9px;
+  }
+}

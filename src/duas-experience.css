@@ -1,0 +1,521 @@
+/* Duas: purpose-led, restrained and easy to browse without long scrolling. */
+.dua-hub {
+  --dua-ink: #183e34;
+  --dua-line: #d9e5dc;
+  --dua-teal: #0c756f;
+  width: min(100%, 980px);
+  min-width: 0;
+  padding-bottom: 42px;
+  color: var(--dua-ink);
+}
+.dua-hub * {
+  box-sizing: border-box;
+}
+.dua-hub-heading {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 18px;
+  padding: clamp(19px, 3vw, 28px);
+  border: 1px solid #bfddd2;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(251, 219, 157, 0.35),
+      transparent 43%
+    ),
+    linear-gradient(115deg, #eaf5ed 0%, #f8faf5 65%, #f1f8f5 100%);
+}
+.dua-hub-heading .eyebrow {
+  display: block;
+  color: #4c7e66;
+  font-weight: 720;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.dua-hub-heading h2 {
+  margin: 7px 0 9px;
+  font-family: var(--font-ui);
+  font-size: clamp(24px, 3vw, 33px);
+  line-height: 1.16;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  color: #173e31;
+}
+.dua-hub-heading p {
+  margin: 0;
+  max-width: 620px;
+  color: #526e5e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.dua-search-wrap {
+  margin-bottom: 14px;
+}
+.dua-search-wrap > label {
+  display: block;
+  margin-bottom: 7px;
+  color: #2a5743;
+  font-size: 13px;
+  font-weight: 670;
+}
+.dua-search-field {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  gap: 10px;
+  border: 1px solid #cbded0;
+  border-radius: 13px;
+  padding: 0 12px;
+  background: #fffefa;
+  box-shadow: 0 2px 10px rgba(28, 73, 46, 0.04);
+}
+.dua-search-field:focus-within {
+  border-color: #218268;
+  box-shadow: 0 0 0 3px rgba(27, 131, 99, 0.13);
+}
+.dua-search-field input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 2px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #173e34;
+  font-size: 15px;
+}
+.dua-search-field input::placeholder {
+  color: #798b80;
+}
+.dua-search-field button {
+  min-height: 40px;
+  color: #0e6c58;
+  font-weight: 690;
+}
+.dua-hub [hidden] {
+  display: none !important;
+}
+.dua-quick-topics {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  margin-bottom: 9px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.dua-quick-topics button {
+  flex: 0 0 auto;
+  min-height: 41px;
+  border: 1px solid #d8e6db;
+  border-radius: 100px;
+  padding: 9px 15px;
+  background: #fffefa;
+  color: #305743;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 680;
+  scroll-snap-align: start;
+}
+.dua-quick-topics button[aria-pressed="true"] {
+  border-color: #146a52;
+  background: #155d49;
+  color: #fffefa;
+}
+.dua-quick-topics button:hover:not([aria-pressed="true"]) {
+  background: #f0f6ef;
+}
+.dua-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid #e1e8de;
+  border-radius: 15px;
+  background: #fafbf6;
+}
+.dua-filters > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #415c4d;
+  font-size: 12px;
+  font-weight: 670;
+}
+.dua-filters select {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 29px 8px 11px;
+  border: 1px solid #cbdccf;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #244c3a;
+  font-size: 13px;
+}
+.dua-filters label.check-label {
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dua-filters .check-label input {
+  width: 19px;
+  height: 19px;
+  accent-color: #12674f;
+}
+.dua-count {
+  margin: 12px 0 10px;
+  font-size: 12px;
+  color: #62766c;
+}
+.dua-storage-status {
+  color: #905039;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dua-storage-status:empty {
+  display: none;
+}
+.dua-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  align-items: start;
+}
+.dua-entry {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #d9e5db;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 3px 14px rgba(17, 65, 42, 0.04);
+  overflow: hidden;
+}
+.dua-entry-shell {
+  position: relative;
+  min-width: 0;
+}
+.dua-entry-shell:has(> .dua-entry[open]) {
+  grid-column: 1 / -1;
+}
+/* Leaves room in the header for the Listen button that sits over it. */
+.dua-entry-quran > summary {
+  padding-right: 128px;
+}
+.dua-entry-shell > .dua-quick-play {
+  position: absolute;
+  top: 27px;
+  right: 61px;
+}
+.dua-entry[open] {
+  grid-column: 1 / -1;
+  border-color: #b8d7c8;
+  box-shadow: 0 7px 24px rgba(18, 67, 48, 0.07);
+}
+.dua-entry > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 93px;
+  padding: 15px 17px;
+  list-style: none;
+  cursor: pointer;
+}
+.dua-entry > summary::-webkit-details-marker {
+  display: none;
+}
+.dua-entry > summary:hover {
+  background: #f6faf5;
+}
+.dua-entry-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.dua-entry-topic {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 100px;
+  background: #e8f4ee;
+  color: #26664c;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.dua-entry-sunnah .dua-entry-topic {
+  background: #f3ebfa;
+  color: #65418c;
+}
+.dua-entry-heading strong {
+  color: #193f31;
+  font-size: 15px;
+  font-weight: 720;
+  line-height: 1.35;
+}
+.dua-entry-heading small {
+  color: #647a6c;
+  font-size: 12px;
+}
+.dua-quick-play {
+  flex: 0 0 auto;
+  min-width: 59px;
+  min-height: 39px;
+  padding: 8px 10px;
+  border: 1px solid #b9d7ca;
+  border-radius: 11px;
+  background: #e9f6ed;
+  color: #185943;
+  font-size: 12px;
+  font-weight: 720;
+  cursor: pointer;
+}
+.dua-quick-play:hover {
+  border-color: #80b49b;
+  background: #d9eee0;
+}
+@media (max-width: 390px) {
+  .dua-entry-quran > summary {
+    gap: 7px;
+  }
+  .dua-entry-quran .dua-entry-toggle {
+    display: none;
+  }
+  .dua-quick-play {
+    min-width: 52px;
+    padding-inline: 7px;
+  }
+  .dua-entry-quran > summary {
+    padding-right: 82px;
+  }
+  .dua-entry-shell > .dua-quick-play {
+    right: 17px;
+  }
+}
+.dua-entry-toggle {
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d0dfd1;
+  background: #f1f7ef;
+  color: #24644a;
+}
+.dua-entry-toggle::after {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+}
+.dua-entry[open] .dua-entry-toggle::after {
+  content: "−";
+}
+.dua-entry-body {
+  min-width: 0;
+  padding: 3px 17px 17px;
+  border-top: 1px solid #e7eee7;
+}
+.dua-entry-body .verse-card {
+  margin: 12px 0;
+  border: 1px solid #e2e9df;
+  border-radius: 13px;
+  background: #fffefa;
+}
+.dua-entry-body .verse-card .quran-arabic {
+  overflow-wrap: anywhere;
+}
+.dua-source-note {
+  color: #64796b;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.dua-context-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #176d5d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 670;
+  font-size: 12px;
+}
+.dua-sunnah-arabic {
+  margin: 14px 0;
+  padding: 16px 12px;
+  border: 1px solid #ddebe1;
+  border-radius: 12px;
+  background: #f8fcf8;
+  color: #144b3a;
+  font-family: "Amiri Quran", "Amiri", serif;
+  font-size: clamp(24px, 3.5vw, 31px);
+  line-height: 2.05;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.dua-sunnah-translation {
+  margin: 13px 0 0;
+  color: #315345;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.dua-sunnah-translation strong {
+  display: block;
+  color: #567565;
+  font-size: 12px;
+}
+.dua-sunnah-translation p {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+.dua-sunnah-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 17px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid #e5ebe3;
+}
+.dua-sunnah-actions .button {
+  min-height: 43px;
+  border-radius: 11px;
+  border: 1px solid #c9dbcc;
+  background: #eef7ef;
+  color: #245d46;
+}
+.dua-sunnah-actions [aria-pressed="true"] {
+  border-color: #177453;
+  background: #155d47;
+  color: #fffefa;
+}
+.dua-more {
+  display: block;
+  width: min(100%, 290px);
+  min-height: 46px;
+  margin: 15px auto 17px;
+  border: 1px solid #b9d7c7;
+  border-radius: 12px;
+  background: #edf7f0;
+  color: #1e6248;
+  font-size: 13px;
+}
+.dua-empty {
+  grid-column: 1 / -1;
+  border: 1px dashed #c9dfd0;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  color: #42664f;
+  background: #f9fcf8;
+}
+.dua-empty h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.dua-empty p {
+  margin: 0;
+  font-size: 12px;
+}
+.dua-reading-note {
+  margin: 21px 0;
+  padding: 0 16px;
+  border: 1px solid #e2e8df;
+  border-radius: 14px;
+  background: #fffefa;
+}
+.dua-reading-note summary {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  color: #2a634d;
+  font-weight: 670;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dua-reading-note p {
+  color: #61766b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.dua-hub :is(button, input, select, a, summary):focus-visible {
+  outline: 3px solid #ad7029;
+  outline-offset: 2px;
+}
+.dua-hub .library-sources {
+  margin-top: 12px;
+}
+@media (max-width: 660px) {
+  .dua-hub-heading {
+    padding: 18px;
+    border-radius: 17px;
+  }
+  .dua-hub-heading h2 {
+    font-size: 26px;
+  }
+  .dua-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+  .dua-filters .check-label {
+    grid-column: 1/-1;
+    min-height: 30px;
+  }
+  .dua-list {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .dua-entry > summary {
+    min-height: 81px;
+    padding: 13px 14px;
+  }
+  .dua-entry-body {
+    padding: 2px 13px 14px;
+  }
+  .dua-sunnah-arabic {
+    font-size: 24px;
+  }
+}
+@media (max-width: 350px) {
+  .dua-filters {
+    grid-template-columns: 1fr;
+  }
+  .dua-entry-heading strong {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dua-hub * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .dua-entry,
+  .dua-quick-topics button,
+  .dua-search-field,
+  .dua-filters {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .dua-quick-topics button[aria-pressed="true"],
+  .dua-sunnah-actions button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

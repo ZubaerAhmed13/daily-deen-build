@@ -1,0 +1,613 @@
+/* Location keeps the search, device fix and selected place easy to scan. */
+:root[data-companion-theme]
+  #app
+  .settings-detail-main:has(#preferences.settings-location-form)
+  > .settings-back {
+  padding-inline: 2px 12px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--look-primary);
+}
+
+#app
+  .settings-detail-main:has(#preferences.settings-location-form)
+  > .settings-page-heading {
+  margin-block: 2px 16px;
+  padding: 2px 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#app #preferences.settings-location-form > .card {
+  padding: clamp(14px, 2.4vw, 22px);
+  border-color: color-mix(in srgb, var(--look-line) 60%, var(--look-paper));
+  background: var(--look-paper);
+  box-shadow: 0 3px 13px #17372b0a;
+}
+
+#app .settings-location-form .settings-card-heading {
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+#app .settings-location-form .settings-card-heading h2 {
+  margin: 0;
+  color: var(--look-ink);
+}
+
+#app .settings-location-form .settings-card-icon {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--look-tint);
+  color: var(--look-primary);
+}
+
+#app .settings-location-form .settings-card-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.settings-city-input {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-city-input > svg {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 12px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  color: var(--look-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+#app #preferences.settings-location-form #city-search {
+  padding-inline-start: 36px;
+}
+
+#app
+  #preferences.settings-location-form
+  :is(.settings-search-row, .settings-timezone-row)
+  > button {
+  min-width: 68px;
+  padding-inline: 10px;
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-primary);
+  box-shadow: none;
+}
+
+#app #preferences.settings-location-form .settings-timezone-row > button {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#app #preferences.settings-location-form #detect-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-primary);
+  box-shadow: none;
+  text-align: start;
+}
+
+#app #preferences.settings-location-form #detect-location > svg {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  box-shadow: none;
+}
+
+#app #preferences.settings-location-form .settings-location-quick {
+  gap: 3px 10px;
+  margin-top: 8px;
+}
+
+#app
+  #preferences.settings-location-form
+  :is(.settings-inline-details, .settings-data-notes) {
+  margin-block: 3px 0;
+  background: transparent;
+}
+
+#app
+  #preferences.settings-location-form
+  :is(.settings-inline-details, .settings-data-notes)
+  > summary {
+  min-height: 44px;
+  color: var(--look-primary);
+}
+
+#app #preferences.settings-location-form .settings-data-notes p {
+  background: var(--look-tint);
+  color: var(--look-muted);
+}
+
+#app #preferences.settings-location-form .settings-toggle-row {
+  min-height: 60px;
+  margin-top: 10px;
+  border-color: var(--look-line);
+  background: var(--look-tint);
+}
+
+#app #preferences.settings-location-form .settings-toggle-copy span {
+  color: var(--look-muted);
+}
+
+/* An agenda-style table keeps all four fasting values on one screen width. */
+#app #ramadan-app {
+  display: grid;
+  gap: 14px;
+}
+
+#app #ramadan-app > :is(.card, .ramadan-hero) {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 24px);
+  border-radius: 19px;
+}
+
+#app #ramadan-app > .card {
+  border-color: color-mix(in srgb, var(--look-line) 65%, var(--look-paper));
+  background: var(--look-paper);
+}
+
+#app #ramadan-app .ramadan-hero {
+  display: block;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse at 96% 8%, #ffffff1d, transparent 52%),
+    linear-gradient(125deg, var(--look-hero), var(--look-hero-edge));
+  color: #fffefa;
+}
+
+.ramadan-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ramadan-overview-copy {
+  min-width: 0;
+}
+
+#app #ramadan-app .ramadan-overview :is(h2, p, .eyebrow) {
+  margin: 0 0 5px;
+  color: #fffefa;
+}
+
+#app #ramadan-app .ramadan-overview h2 {
+  font-size: clamp(27px, 5.1vw, 42px);
+  line-height: 1.1;
+}
+
+#app #ramadan-app .ramadan-overview p {
+  font-size: 0.89rem;
+}
+
+#app #ramadan-app .calendar-status {
+  display: inline-block;
+  margin: 3px 0 0;
+  border: 1px solid #ffffff50;
+  background: #ffffff13;
+  color: #fffefa;
+  font-size: 0.75rem;
+  white-space: normal;
+}
+
+.ramadan-moon {
+  display: grid;
+  flex: none;
+  width: clamp(46px, 9vw, 75px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #ffffff3d;
+  border-radius: 50%;
+  color: var(--look-highlight);
+}
+
+.ramadan-moon svg {
+  width: 53%;
+  height: 53%;
+}
+
+#app #ramadan-app #ramadan-countdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 12px;
+  margin: 13px 0 0;
+  padding: 9px 11px;
+  border: 1px solid #ffffff42;
+  border-radius: 12px;
+  background: #00000022;
+  color: #fffefa;
+}
+
+#app #ramadan-app #ramadan-next-detail {
+  grid-column: 1;
+  color: #fffefa;
+  font-size: 0.77rem;
+}
+
+#ramadan-next-detail:empty {
+  display: none;
+}
+
+#ramadan-next-time {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: clamp(1.2rem, 4vw, 1.7rem);
+  font-weight: 690;
+  font-variant-numeric: tabular-nums;
+}
+
+.ramadan-calendar-heading h2 {
+  margin: 0 0 3px;
+  color: var(--look-ink);
+  font-size: clamp(1.22rem, 3.4vw, 1.65rem);
+}
+
+.ramadan-calendar-heading p {
+  margin: 0;
+  color: var(--look-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.ramadan-calendar .ramadan-disclosure {
+  margin: 8px 0;
+}
+
+#app #ramadan-app .ramadan-disclosure > summary {
+  min-height: 44px;
+  padding: 11px 0;
+  color: var(--look-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ramadan-year-form label,
+.ramadan-community-fields label {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 0.83rem;
+}
+
+.ramadan-year-form > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#ramadan-year {
+  width: 7ch;
+  min-height: 44px;
+  margin: 0;
+}
+
+.ramadan-year-form p:empty {
+  display: none;
+}
+
+#ramadan-app .form-actions {
+  margin-block: 9px 12px;
+}
+
+#ramadan-app .form-actions .button,
+.ramadan-year-form .button {
+  min-height: 44px;
+  padding: 7px 12px;
+}
+
+#ramadan-app .form-actions .button > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.ramadan-times {
+  border: 1px solid var(--look-line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+#app #ramadan-app .ramadan-times table {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: var(--look-paper);
+  color: var(--look-ink);
+  table-layout: fixed;
+  white-space: normal;
+  font-size: clamp(0.76rem, 3.1vw, 0.95rem);
+}
+
+#app #ramadan-app .ramadan-times :is(th, td) {
+  padding: 9px clamp(4px, 1.35vw, 12px);
+  border-color: color-mix(in srgb, var(--look-line) 55%, var(--look-paper));
+  background: transparent;
+  color: inherit;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+#app #ramadan-app .ramadan-times thead {
+  background: var(--look-tint);
+  color: var(--look-ink);
+}
+
+.ramadan-times thead th {
+  border-top: 0;
+  font-size: clamp(0.75rem, 2.8vw, 0.82rem);
+  font-weight: 720;
+}
+
+.ramadan-times thead th:first-child {
+  width: 30%;
+}
+
+.ramadan-times thead th:last-child {
+  width: 25%;
+}
+
+#app #ramadan-app .ramadan-times tbody tr.selected-date {
+  background: var(--look-tint);
+  color: var(--look-ink);
+  box-shadow: inset 3px 0 var(--look-primary);
+}
+
+.ramadan-times tbody th time {
+  display: block;
+  font-weight: 690;
+}
+
+#app #ramadan-app .ramadan-times :is(small, caption) {
+  color: var(--look-muted);
+}
+
+.ramadan-times caption {
+  caption-side: bottom;
+  padding: 8px;
+  background: var(--look-tint);
+  font-size: 0.75rem;
+}
+
+.ramadan-times small {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.ramadan-calendar-note {
+  margin: 8px 0 0;
+}
+
+.ramadan-community-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 10px;
+}
+
+.ramadan-community-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Today's heading, date picker and timetable read as one compact toolbar. */
+#app .today-main .today-prayer-heading {
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+#app .today-main .today-prayer-heading h2 {
+  margin: 0 0 4px;
+}
+
+#app .today-main .today-prayer-heading .date-caption {
+  margin: 0;
+  color: var(--look-muted);
+  font-size: 0.77rem;
+}
+
+#app .today-main .prayer-shortcuts {
+  flex: none;
+  margin: 0;
+}
+
+#app .today-main .prayer-shortcuts a.small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--look-line);
+  border-radius: 10px;
+  background: var(--look-tint);
+  color: var(--look-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#app .today-main .prayer-shortcuts a > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.today-date-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 7px;
+}
+
+#app .today-main .today-date-row .date-label {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  color: var(--look-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+#app .today-main .today-date-row #prayer-date {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+
+#app .today-main #reset-prayer-date {
+  min-height: 44px;
+  color: var(--look-primary);
+}
+
+#app .today-main .daily-more {
+  border-color: var(--look-line);
+  background: var(--look-paper);
+}
+
+#app .today-main .daily-featured .quran-arabic {
+  line-height: 1.85;
+}
+
+@media (max-width: 700px) {
+  #app .topbar {
+    gap: 10px;
+    padding: 7px 14px;
+  }
+
+  #app .topbar .location-chip {
+    min-width: 0;
+    max-width: 62%;
+    min-height: 44px;
+    box-shadow: none;
+  }
+
+  :root[data-companion-theme] #app .topbar .location-chip > svg {
+    color: var(--look-primary);
+  }
+
+  #app .topbar .location-chip > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #app .sidebar nav a > svg {
+    box-shadow: none;
+  }
+
+  :root[data-companion-theme] #app .sidebar nav a:not([aria-current]) > svg {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  #app .sidebar nav a[aria-current] {
+    box-shadow: none;
+  }
+
+  #app .settings-detail-main:has(.settings-location-form) {
+    padding-bottom: calc(153px + env(safe-area-inset-bottom));
+  }
+
+  /* With the player open, keep room for its measured height so it never covers Save. */
+
+  #app
+    #preferences.settings-location-form
+    .settings-card
+    :is(input, select, summary, button, a) {
+    scroll-margin-bottom: calc(155px + env(safe-area-inset-bottom));
+  }
+
+  #app #preferences.settings-location-form .settings-save-bar {
+    padding-block: 7px;
+    box-shadow: 0 -4px 16px #13291a12;
+  }
+  #app #preferences.settings-location-form .settings-save-bar .primary > svg {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #app .today-main .today-hero {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  #app #ramadan-app .ramadan-calendar {
+    padding-inline: 9px;
+  }
+
+  #app .today-main .prayer-shortcuts a.small {
+    padding-inline: 7px;
+  }
+
+  #app .today-main .today-date-row {
+    gap: 3px 5px;
+  }
+}
+
+@media print {
+  #app #ramadan-app {
+    --look-paper: #fff;
+    --look-ink: #111;
+    --look-muted: #333;
+    --look-tint: #f0f0f0;
+    --look-line: #aaa;
+    --look-primary: #111;
+  }
+
+  #app #ramadan-app :is(.ramadan-hero, .card, table, thead, caption) {
+    border-color: #aaa;
+    background: white;
+    box-shadow: none;
+    color: #111;
+  }
+
+  #app #ramadan-app .ramadan-overview :is(h2, p, .eyebrow),
+  #app #ramadan-app :is(.calendar-status, small, caption, h3, strong, p, a) {
+    color: #111;
+  }
+
+  #app #ramadan-app .ramadan-moon {
+    display: none;
+  }
+
+  #app #ramadan-app .ramadan-times {
+    overflow: visible;
+    border: 0;
+  }
+
+  #app #ramadan-app .ramadan-times :is(th, td) {
+    padding: 4px 6px;
+  }
+
+  #app #ramadan-app .ramadan-times tr {
+    break-inside: avoid;
+  }
+}

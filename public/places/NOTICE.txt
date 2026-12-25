@@ -1,0 +1,7 @@
+Worldwide city catalogue: GeoNames cities15000 snapshot retrieved 2026-10-21.
+Source: https://download.geonames.org/export/dump/cities15000.zip
+Regions: https://download.geonames.org/export/dump/admin1CodesASCII.txt
+Copyright GeoNames contributors; Creative Commons Attribution 4.0 International.
+https://www.geonames.org/ — https://creativecommons.org/licenses/by/4.0/
+Adaptation: selected columns retained as compact JSON, region codes expanded, rows sorted by population. Includes names and alternate names. Original archive SHA-256 is recorded in cities.json. Rebuild with scripts/build-places.py using these two inputs.
+The catalogue covers cities with population over 15,000 and capitals, not every settlement. GPS and manual coordinates support locations outside it. Data is supplied as is; check coordinates and timezone boundaries.

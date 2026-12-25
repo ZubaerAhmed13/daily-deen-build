@@ -1,0 +1,163 @@
+/* Qur'an listening: a warm reader, a compact transport and a verse-led full view. */
+.reader-follow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0;
+}
+.reader-follow-controls .small {
+  margin: 0;
+  color: #667365;
+}
+.reader-verses {
+  background: #fff6e3;
+  border-color: #e4dcc5;
+}
+.reader-verses .verse-card {
+  border-bottom-color: #e5dcc6;
+  background: #fff6e3;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.reader-verses .verse-card.is-current-recitation {
+  position: relative;
+  background: #d1e9ca;
+  box-shadow: inset 4px 0 #1b9a66;
+}
+.reader-verses .verse-card.is-current-recitation .verse-number {
+  color: #275c3e;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-verses .verse-card {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .reader-verses .verse-card.is-current-recitation {
+    outline: 3px solid Highlight;
+    forced-color-adjust: auto;
+  }
+}
+/* Calm Qur'an reader: scripture first, controls only when needed. */
+.reader-heading-compact.card {
+  padding: 18px 20px 14px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+}
+.reader-heading-compact .eyebrow {
+  font-size: 12px;
+}
+.reader-heading-compact h2 {
+  margin: 8px 0 2px;
+  font-size: clamp(23px, 4vw, 30px);
+}
+.reader-heading-compact h2 [lang="ar"] {
+  font-size: clamp(24px, 5vw, 32px);
+}
+.reader-heading-compact > p:not(#reader-place) {
+  margin: 2px 0 5px;
+  font-size: 13px;
+}
+.reader-heading-compact #reader-place {
+  margin: 3px 0;
+  font-size: 12px;
+}
+.reader-heading-compact .reader-main-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.reader-main-actions button {
+  min-height: 42px;
+}
+.reader-follow-controls {
+  margin: 7px 0 0;
+}
+.reader-follow-controls button {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.reader-more-options {
+  margin-top: 12px;
+  border-top: 1px solid #e4e5da;
+}
+.reader-more-options > summary {
+  padding: 12px 3px;
+  color: #385743;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.reader-more-options[open] > summary {
+  margin-bottom: 5px;
+}
+.reader-more-content {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.reader-more-content .reader-offline-actions {
+  margin: 0;
+  padding: 8px 0;
+  border-top: 0;
+}
+.reader-more-content .reader-preferences {
+  margin: 0;
+  gap: 12px;
+}
+.reader-range-label {
+  margin: 7px 2px 10px;
+  font-size: 12px;
+}
+.reader-study-bottom {
+  margin-top: 14px;
+}
+.reader-study-bottom .study-intro {
+  margin: 0;
+}
+.reader-verses .verse-card {
+  padding: 16px 18px 12px;
+  scroll-margin-top: 90px;
+}
+.reader-verses .quran-arabic {
+  margin: 7px 0 10px;
+  line-height: 2.05;
+}
+.reader-verses .study-verse-controls {
+  display: none;
+}
+.study-active .reader-verses .study-verse-controls,
+.reader-verses .study-verse-controls:has(.study-mark[aria-pressed="true"]) {
+  display: flex;
+}
+.reader-verses .verse-meaning p {
+  margin: 5px 0 12px;
+  line-height: 1.7;
+}
+
+/* Listening view: no false verse selection and no duplicate transport strip. */
+@media (max-width: 700px) {
+  .reader-heading-compact.card {
+    padding: 15px 14px 10px;
+  }
+  .reader-heading-compact h2 {
+    gap: 8px;
+  }
+  .reader-verses .verse-card {
+    padding: 12px 12px 10px;
+  }
+  .reader-verses .quran-arabic {
+    line-height: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-verses .verse-card {
+    transition: none;
+  }
+}

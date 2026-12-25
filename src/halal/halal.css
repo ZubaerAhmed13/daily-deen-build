@@ -1,0 +1,287 @@
+/* The halal check. */
+#app#app #halal-app {
+  --halal-haram: #b3261e;
+  --halal-doubt: #8a5300;
+  --halal-good: #1b6b3a;
+  display: grid;
+  gap: 14px;
+}
+:root[data-companion-tone="dark"] #app#app #halal-app {
+  --halal-haram: #ffb4ab;
+  --halal-doubt: #f5c06a;
+  --halal-good: #8fd8a6;
+}
+#app#app #halal-app .card {
+  margin: 0;
+}
+#app#app #halal-answer:empty {
+  display: none;
+}
+#app#app .halal-ask,
+#app#app .halal-ask form,
+#app#app .halal-result {
+  display: grid;
+  gap: 12px;
+}
+#app#app .halal-scan {
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+#app#app .halal-scan svg {
+  width: 26px;
+  height: 26px;
+}
+#app#app .halal-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--e-muted);
+}
+#app#app .halal-or::before,
+#app#app .halal-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--e-sep-strong);
+}
+#app#app .halal-ask label {
+  margin: 0;
+  font-weight: 600;
+}
+#app#app .halal-ask textarea {
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 14px 16px;
+  resize: vertical;
+  font: inherit;
+}
+#app#app .halal-ask form .button {
+  width: 100%;
+  margin: 0;
+}
+#app#app .halal-result {
+  --tone: var(--e-muted);
+}
+#app#app .halal-result[data-verdict="haram"] {
+  --tone: var(--halal-haram);
+}
+#app#app .halal-result[data-verdict="doubt"] {
+  --tone: var(--halal-doubt);
+}
+#app#app .halal-result[data-verdict="halal"] {
+  --tone: var(--halal-good);
+}
+#app#app .halal-result[data-verdict="clear"] {
+  --tone: var(--e-accent);
+}
+#app#app .halal-result :is(p, h2) {
+  margin: 0;
+}
+#app#app .halal-product {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+#app#app .halal-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border: 1px solid var(--e-sep);
+  border-radius: 18px;
+  background: var(--e-tint);
+}
+#app#app .halal-photo svg {
+  width: 30px;
+  height: 30px;
+}
+#app#app .halal-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#app#app .halal-photo img.is-whole {
+  opacity: 1;
+}
+#app#app .halal-product p {
+  display: grid;
+  gap: 2px;
+}
+#app#app .halal-product strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--e-ink);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#app#app .halal-product small {
+  color: var(--e-muted);
+}
+#app#app .halal-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--e-radius-sm);
+  background: color-mix(in srgb, var(--tone) 15%, var(--e-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+#app#app .halal-verdict svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--tone) !important;
+}
+#app#app .halal-verdict h2 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--e-ink);
+  outline: none;
+  overflow-wrap: anywhere;
+}
+#app#app .halal-findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app#app .halal-findings li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+}
+#app#app .halal-findings li + li {
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .halal-findings svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--e-muted);
+}
+#app#app .halal-findings [data-level="haram"] svg {
+  color: var(--halal-haram) !important;
+}
+#app#app .halal-findings [data-level="doubt"] svg {
+  color: var(--halal-doubt) !important;
+}
+#app#app .halal-findings strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#app#app .halal-findings small {
+  display: block;
+  color: var(--e-muted);
+}
+#app#app .halal-result details p {
+  padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+#app#app .halal-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  justify-self: start;
+}
+#app#app .halal-source svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The camera fills the screen; the buttons stay within reach of a thumb. */
+#app#app .halal-camera {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+#app#app .halal-camera video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#app#app .halal-aim {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: min(82vw, 380px);
+  aspect-ratio: 5 / 3;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 0 0 200vmax rgb(0 0 0 / 45%);
+}
+#app#app .halal-camera p {
+  position: absolute;
+  top: calc(max(env(safe-area-inset-top), 0px) + 28px);
+  right: 20px;
+  left: 20px;
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+#app#app .halal-camera-actions {
+  position: absolute;
+  right: 20px;
+  bottom: calc(max(env(safe-area-inset-bottom), 0px) + 28px);
+  left: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+#app#app .halal-camera-actions .button {
+  flex: 0 1 180px;
+  margin: 0;
+  background: #fff;
+  color: #14222d;
+}
+#app#app .halal-camera-actions [aria-pressed="true"] {
+  background: #ffe08a;
+}
+
+@keyframes halal-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app#app .halal-result {
+    animation: halal-arrive 0.28s var(--e-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app#app .halal-photo img {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+public/content/quran.json
+
+public/places/cities.json
+
+public/content/audio-timings.json
+.vercel/
+
+public/content/hadith/
+public/content/tafsir/
+public/content/en-rowwad.json

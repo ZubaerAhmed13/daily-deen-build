@@ -1,0 +1,106 @@
+/* The adhan page of the Android app. */
+#app#app .adhan-invite,
+#app#app .adhan-panel {
+  display: grid;
+  gap: 14px;
+}
+#app#app .adhan-panel + .adhan-panel {
+  margin-top: 14px;
+}
+#app#app :is(.adhan-invite, .adhan-panel) :is(h2, p) {
+  margin: 0;
+}
+#app#app .adhan-panel > p:empty {
+  display: none;
+}
+#app#app .adhan-invite {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  margin-block: 14px;
+}
+#app#app .adhan-invite > svg {
+  width: 26px;
+  height: 26px;
+  color: var(--e-accent);
+}
+#app#app .adhan-invite .adhan-actions {
+  grid-column: 1 / -1;
+}
+#app#app .adhan-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+#app#app .adhan-switch {
+  flex: none;
+  width: 56px;
+  min-width: 56px;
+  height: 34px;
+  min-height: 34px;
+  padding: 3px;
+  border: 0;
+  border-radius: 17px;
+  background: var(--e-sep-strong);
+  transition: background 0.2s;
+}
+#app#app .adhan-switch span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  transition: transform 0.2s;
+}
+#app#app .adhan-switch[aria-checked="true"] {
+  background: var(--e-accent);
+}
+#app#app .adhan-switch[aria-checked="true"] span {
+  transform: translateX(22px);
+}
+#app#app .adhan-prayers label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 6px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--e-ink);
+}
+#app#app .adhan-prayers label + label {
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .adhan-prayers select {
+  width: 100%;
+  margin: 0;
+}
+#app#app .adhan-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#app#app .adhan-actions .button {
+  width: 100%;
+  margin: 0;
+  padding-inline: 10px;
+}
+#app#app .adhan-problem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--e-radius-sm);
+  background: var(--e-tint);
+}
+#app#app .adhan-problem svg {
+  width: 20px;
+  height: 20px;
+}
+#app#app .adhan-panel .check-label {
+  justify-content: flex-start;
+  margin: 0;
+}

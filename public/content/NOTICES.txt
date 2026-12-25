@@ -1,0 +1,123 @@
+#
+#  Tanzil Quran Text (Uthmani, Version 1.1)
+#  Copyright (C) 2007-2026 Tanzil Project
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of the Quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil Project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This Quran text can be used in any website or application, 
+#    provided that its source (Tanzil Project) is clearly indicated, 
+#    and a link is made to tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+#
+
+Pickthall English translation of meanings, via Tanzil.net. The Tanzil translation repository permits non-commercial use only. Commercial use requires necessary translator/publisher permission. https://tanzil.net/trans/
+
+Arabic Uthmani 1.1: https://tanzil.net/
+Metadata: Tanzil Project, CC-BY.
+Amiri Quran: SIL Open Font License, see OFL.txt.
+
+Bengali meanings and complete explanatory footnotes:
+Bengali Translation - Abu Bakr Zakaria, QuranEnc.com, version1.1.1 (2021-05-22).
+Source: https://quranenc.com/en/browse/bengali_zakaria
+Version verification: https://quranenc.com/dashboard/
+Downloaded2026-10-22 from https://quranenc.com/downloads/sqlite/bengali_zakaria.zip
+All6236 translations and all footnotes are preserved without additions or deletions
+in bn-quran.bin; presentation may render HTML footnotes as plain text.
+Terms: https://quranenc.com/en/home/api/
+The publisher permits republication provided the content is unmodified, source,
+publisher, version and transcript information are retained, notes are reported to
+the source, updates follow new publisher versions, and inappropriate advertising
+is not included. This app includes no advertisements. Translation is a human
+interpretation of meanings, not a replacement for the Arabic Qur'an.
+
+Bengali interface font: Noto Sans Bengali, Google Fonts/Noto project.
+https://github.com/google/fonts/tree/main/ofl/notosansbengali
+SIL Open Font License1.1; full terms preserved in BENGALI-OFL.txt.
+
+Continuous recitation timing markers
+Source: MP3Quran v3 ayat_timing API, checked 2026-10-22. Numeric markers only; audio streams directly from the original provider. Reciter read IDs: Alafasy 123, Husary 118, Sudais 54, Abdul Basit Murattal 53. 455 complete chapter maps pass canonical ayah-count and monotonic-time validation. Husary chapter 1 is intentionally excluded because its source numbering differs. Minshawi Mujawwad read 113 has no aligned map in the published timing catalog. No markers are estimated.
+
+Hadith library (public/content/hadith):
+Translated Prophetic Hadiths - HadeethEnc.com
+English: version1.25.0 (2026-05-10 17:43:35), https://hadeethenc.com/en
+Bengali: version1.56.0 (2026-06-12 05:38:36), https://hadeethenc.com/bn
+Arabic grades and topics: version1.8.0, https://hadeethenc.com/ar
+Hadith texts, translations, explanations, lessons, gradings and references are
+reproduced exactly as published. HadeethEnc's own version notice is kept with each
+language in topics.json. One report HadeethEnc grades weak (no. 65065) is left out.
+Topic buttons may use a simpler name; the order of the entries is this app's own.
+Check for updates: https://hadeethenc.com/en/check/en/v1.25.0 and
+https://hadeethenc.com/en/check/bn/v1.56.0
+
+Clear modern English meanings and notes (en-rowwad.json):
+English Translation - Rowwad Translation Center, version 1.0.21, QuranEnc.com,
+https://quranenc.com/en/browse/english_rwwad
+Translated by the Rowwad Translation Center team, in cooperation with the Rabwah
+Da'wah Association and the Association for Serving Islamic Content in Languages.
+All 6236 meanings and all notes are kept exactly; short previews hide note numbers.
+
+Explanations (public/content/tafsir):
+English: Al-Mukhtasar, by the Tafsir Center for Quranic Studies (https://tafsir.net),
+from its tafsir-mcp-data set, licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Wording unchanged; split by surah.
+Bengali: Bengali Abridged Explanation of the Quran, by the Tafsir Center for Quranic
+Studies, via QuranEnc.com (bengali_mokhtasar), retrieved 2026-12-22. Unchanged.
+
+Hadith pronunciation (public/content/hadith/say-*.json):
+Worked out automatically by this app (scripts/restore-hadith-vowels.py and
+scripts/build-hadith-sounds.ts). HadeethEnc's own Arabic is shown unchanged. Vowels
+were looked up in classical Arabic editions that i-muslim (https://i-muslim.com/en/downloads)
+labels public domain, upstream fawazahmed0/hadith-api, via
+https://github.com/sabanterzini/nibras-packs. The pronunciation is a reading aid and is
+not part of, or checked by, HadeethEnc.
+
+Islamic dates:
+The moon's position and the first visible crescent are calculated on the device (Jean
+Meeus, Astronomical Algorithms; crescent rule by B. D. Yallop, 1997). Diyanet month
+starts were read from the AlAdhan API (https://aladhan.com) on 2026-12-23 and stored.
+Saudi dates use the Umm al-Qura calendar, updated from that API when online.
+
+Special-day pictures (public/days) and prayer-guide drawings:
+Original artwork made for this app. No people or places are photographed.
+
+Backup recitation source:
+https://everyayah.com serves the same single-ayah recordings when Al Quran Cloud does not
+answer. Streamed on request; nothing is bundled or changed.
+
+Icons: Lucide (https://lucide.dev), ISC License.
+
+88 further hadiths cited by the app (src/hadith/more-data.ts)
+Arabic text of the classical collections from hadith-api
+(https://github.com/fawazahmed0/hadith-api), released into the public domain
+(The Unlicense). Punctuation and letter forms are normalised; words are not
+changed. English and Bangla translations are this app's own and are marked as
+such where they are shown. They have not been reviewed by a scholar.
+
+Page, juz, hizb and ruku divisions and places of revelation:
+quran-meta 7.1.0, MIT License, Copyright (c) 2020 Quran-Center
+(https://github.com/quran-center/quran-meta).
+
+Gold and silver prices in the Zakat calculator (asked for only on request):
+Gold API (https://gold-api.com). Rates By Exchange Rate API
+(https://www.exchangerate-api.com).
+
+Duas and words of the prayer, spoken (audio/hisn): Hisn al-Muslim read by
+Hamad ad-Duraihim, published by IslamHouse.com (https://islamhouse.com), which
+permits republishing without changes when the source is named. The files are
+unchanged; the player starts after the spoken chapter title.
+
+The pictures on hadiths and duas were drawn for this app.

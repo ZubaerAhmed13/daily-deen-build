@@ -1,0 +1,596 @@
+/*
+ * Parts shared by several pages: the bar above an ayah, pictures, the mosque
+ * form and the page for moving to a new phone.
+ */
+
+/* ---------- The bar above an ayah ---------- */
+#app#app .ayah-bar {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 10px;
+  background: var(--e-tint);
+}
+#app#app .ayah-bar .verse-number {
+  display: grid;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--e-accent) 45%, transparent);
+  border-radius: 16px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+#app#app .ayah-bar .reading-marker {
+  color: var(--e-accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+#app#app .ayah-tools {
+  display: flex;
+  margin-left: auto;
+}
+#app#app#app .ayah-tools button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--e-accent);
+  cursor: pointer;
+}
+#app#app#app .ayah-tools button svg {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+}
+#app#app .ayah-tools [aria-pressed="true"] svg {
+  fill: currentColor;
+}
+#app#app#app .ayah-tools [aria-expanded="true"] {
+  background: var(--e-tint-strong);
+}
+@media (hover: hover) {
+  #app#app#app .ayah-tools button:hover {
+    background: var(--e-tint-strong);
+  }
+}
+#app#app .ayah-tools button > span {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#app#app#app .ayah-tools .speak-button {
+  display: none;
+}
+.has-arabic-voice #app#app#app .ayah-tools .speak-button {
+  display: grid;
+}
+#app#app .verse-actions.ayah-more {
+  margin: 0;
+  border-top: 1px solid var(--e-sep);
+  border-radius: 0;
+}
+#app#app .verse-actions.ayah-more[hidden] {
+  display: none;
+}
+@media (max-width: 359px) {
+  #app#app#app .ayah-tools button {
+    width: 42px;
+  }
+}
+/* The daily ayah and dua sit in a card of their own already. */
+#app#app#app .home-widgets .daily-cards > .daily-card {
+  overflow: clip;
+  padding: 16px 18px 18px;
+}
+#app#app#app .home-widgets .daily-card > .section-head {
+  margin: 0 0 12px;
+}
+#app#app .daily-card > .study-verse {
+  margin: 0 -18px -18px;
+  overflow: clip;
+  border-radius: 0 0 var(--e-radius) var(--e-radius);
+}
+#app#app :is(.daily-card, .dua-entry-body, #library-app) .verse-card {
+  overflow: clip;
+}
+#app#app .daily-card .verse-card .quran-arabic {
+  margin: 14px 18px 8px;
+  line-height: 2.1;
+}
+#app#app .daily-card .verse-card .say {
+  margin: 0 18px 8px;
+}
+#app#app .daily-card .verse-card .verse-meaning {
+  margin: 0 18px 16px;
+}
+#app#app .daily-card .verse-tafsir {
+  margin: 0 12px 12px;
+}
+#app#app .daily-card .verse-number {
+  border-radius: 16px;
+}
+
+/* ---------- The mosque's times ---------- */
+#app#app .mosque-form {
+  display: grid;
+  gap: 14px;
+}
+#app#app .mosque-form > .card {
+  margin: 0;
+}
+#app#app .mosque-form :is(label, .mosque-label) {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--e-ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+#app#app .mosque-form input {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: var(--e-radius-sm);
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font-size: 16px;
+}
+#app#app .mosque-span {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+@media (min-width: 560px) {
+  #app#app .mosque-span {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+#app#app .mosque-days {
+  display: flex;
+  gap: 6px;
+  margin: 0 -18px 12px;
+  padding: 0 18px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#app#app .mosque-days[hidden] {
+  display: none;
+}
+#app#app .mosque-days button {
+  display: grid;
+  min-width: 52px;
+  min-height: 58px;
+  margin: 0;
+  padding: 6px 4px;
+  flex: none;
+  place-content: center;
+  border: 1px solid var(--e-sep);
+  border-radius: 14px;
+  background: var(--e-fill);
+  color: var(--e-ink);
+  font: 700 17px/1.25 var(--font-ui);
+  text-align: center;
+  cursor: pointer;
+}
+#app#app .mosque-days small {
+  color: var(--e-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+#app#app .mosque-days [aria-pressed="true"] {
+  border-color: var(--e-accent);
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+#app#app .mosque-days [aria-pressed="true"] small {
+  color: inherit;
+}
+#app#app .mosque-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px minmax(104px, 128px) 46px;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .mosque-rows > div:first-child {
+  border-top: 0;
+}
+#app#app#app .mosque-form .mosque-rows label {
+  padding: 0;
+  margin: 0;
+  color: var(--e-ink);
+  font-size: 16px;
+}
+#app#app .mosque-rows input {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: center;
+}
+#app#app .mosque-rows input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+#app#app .mosque-rows input::-webkit-date-and-time-value {
+  text-align: center;
+}
+#app#app .mosque-rows button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  cursor: pointer;
+}
+#app#app .mosque-rows button svg {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+#app#app .mosque-form .mosque-note {
+  margin: 10px 0 0;
+}
+#app#app .mosque-form > .button {
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+}
+#app#app #mosque-status:empty {
+  display: none;
+}
+
+/* ---------- Moving to a new phone ---------- */
+#app#app .move-steps {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+#app#app .move-steps h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+#app#app .move-steps .button {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  justify-content: center;
+}
+@media (min-width: 640px) {
+  #app#app .move-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- References ---------- */
+#app#app .rf-card {
+  margin: 0 0 10px;
+  padding: 4px 18px;
+}
+#app#app .rf-card[open] {
+  padding-bottom: 18px;
+}
+#app#app .rf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+/* ---------- Pictures ---------- */
+#app#app .picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#app#app .picture-banner {
+  overflow: hidden;
+  aspect-ratio: 320 / 140;
+  background: var(--e-tint);
+}
+#app#app .picture-thumb {
+  display: block;
+  overflow: hidden;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--e-tint);
+}
+@media (min-width: 700px) {
+  #app#app .picture-banner {
+    aspect-ratio: 320 / 96;
+  }
+}
+#app#app#app .hl-reader > .hl-text {
+  overflow: clip;
+  padding: 20px;
+}
+#app#app .hl-text > .picture-banner {
+  margin: -20px -20px 0;
+  border-radius: var(--e-radius) var(--e-radius) 0 0;
+}
+#app#app .hl-text > .ayah-bar {
+  margin: 0 -20px 14px;
+  padding-left: 16px;
+}
+#app#app .daily-card > .picture-banner {
+  margin: 0 -18px;
+}
+#app#app .daily-card > .picture-banner + div {
+  padding-top: 14px;
+}
+#app#app .daily-card > .picture-banner + .study-verse {
+  padding-top: 0;
+}
+
+/* A hadith in a list: its picture, then the title over the grade. */
+#app#app .hl-row:has(> .picture-thumb) {
+  grid-template-columns: 60px minmax(0, 1fr);
+  column-gap: 13px;
+  align-items: start;
+}
+#app#app .hl-row > .picture-thumb {
+  grid-row: 1 / span 2;
+}
+#app#app#app .hl-tile {
+  overflow: hidden;
+  padding: 0 0 12px;
+}
+#app#app .hl-tile > .picture-thumb {
+  width: 100%;
+  height: auto;
+  margin-bottom: 9px;
+  border-radius: 0;
+  aspect-ratio: 320 / 150;
+}
+#app#app#app .hl-tile .picture {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#app#app .hl-tile > :is(strong, small) {
+  padding: 0 13px;
+}
+
+/* ---------- Duas ---------- */
+#app#app .dua-entry > summary {
+  min-height: 84px;
+  padding: 12px 14px;
+  gap: 12px;
+}
+#app#app .dua-entry-heading {
+  flex: 1;
+}
+#app#app .dua-entry-topic {
+  padding: 0;
+  background: none;
+  color: var(--e-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+#app#app .dua-entry-heading strong {
+  font-size: 16px;
+}
+#app#app .dua-entry[open] > summary .picture-thumb {
+  display: none;
+}
+#app#app .dua-entry-quran > summary {
+  padding-right: 106px;
+}
+#app#app .dua-entry-quran .dua-entry-toggle {
+  display: grid;
+  position: absolute;
+  top: 27px;
+  right: 14px;
+}
+#app#app .dua-entry-shell > .dua-quick-play {
+  top: 20px;
+  right: 52px;
+}
+#app#app .dua-entry-body {
+  padding: 0 0 16px;
+}
+#app#app#app .dua-entry-body .verse-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#app#app .dua-entry-body .verse-card + .verse-card {
+  margin-top: 10px;
+}
+#app#app
+  .dua-entry-body
+  :is(
+    .quran-arabic,
+    .say,
+    .verse-meaning,
+    .dua-sunnah-arabic,
+    .dua-sunnah-translation,
+    .dua-source-note
+  ) {
+  margin: 0 16px 10px;
+}
+#app#app .dua-entry-body :is(.quran-arabic, .dua-sunnah-arabic) {
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-top: 14px;
+  line-height: 2.1;
+}
+#app#app .dua-sunnah-translation {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#app#app#app .dua-entry-body .dua-hadith-link {
+  margin: 4px 16px 0;
+}
+#app#app .rf-card > summary {
+  font-size: 16.5px;
+}
+
+#app#app .ad-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 6px;
+}
+#app#app .ad-head h2 {
+  margin: 0;
+}
+
+/* ---------- Date converter ---------- */
+#app#app .converter label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+#app#app .converter :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+#app#app .converter .conversion-result {
+  margin: 0 0 18px;
+  text-align: center;
+}
+#app#app .cv-swap {
+  display: flex;
+  margin: 12px 0 4px;
+  justify-content: center;
+  gap: 0;
+  color: var(--e-accent);
+}
+#app#app .cv-swap svg {
+  width: 20px;
+  height: 20px;
+  margin: 0 -2px;
+}
+#app#app .cv-swap svg:first-child {
+  transform: rotate(180deg);
+}
+#app#app .cv-hijri {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr) 4.8rem;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#app#app .cv-hijri legend {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+#app#app #conversion-error:empty {
+  display: none;
+}
+
+/* ---------- Nothing touches or covers another button ---------- */
+#app#app .card + nav.rows {
+  margin-top: 14px;
+}
+/* The page passes behind the guide's buttons without showing through. */
+#app#app#app .g-turn {
+  z-index: 1;
+}
+#app#app .g-turn::before {
+  position: absolute;
+  z-index: -1;
+  inset: -12px -20px -90px;
+  background: linear-gradient(transparent, var(--e-bg) 14px);
+  content: "";
+  pointer-events: none;
+}
+#app#app .choice {
+  align-items: center;
+}
+@media (max-width: 374px) {
+  #app#app .mosque-rows > div {
+    grid-template-columns: minmax(0, 1fr) 40px 88px 40px;
+    gap: 3px;
+  }
+  #app#app#app .mosque-rows button {
+    width: 40px;
+  }
+  #app#app#app .mosque-rows input {
+    padding: 0;
+    font-size: 16px;
+  }
+}
+#app#app .verse-tafsir-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+/* ---------- Sharing the app ---------- */
+#app#app .share-app {
+  display: grid;
+  max-width: 440px;
+  padding: 24px 20px;
+  justify-items: center;
+  text-align: center;
+}
+/* Dark on white in every theme: many cameras cannot read it the other way. */
+#app#app .share-app img {
+  width: min(260px, 100%);
+  height: auto;
+  border: 1px solid var(--e-sep);
+  border-radius: 20px;
+  background: #fff;
+}
+#app#app .share-app p {
+  margin: 14px 0 0;
+}
+#app#app .share-app .share-app-link {
+  margin-top: 4px;
+  color: var(--e-ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#app#app .share-app-actions {
+  display: flex;
+  width: 100%;
+  margin-top: 20px;
+  gap: 10px;
+}
+#app#app .share-app-actions .button {
+  min-height: 50px;
+  margin: 0;
+  flex: 1;
+  justify-content: center;
+}
+#app#app .share-app-actions .button[hidden] {
+  display: none;
+}

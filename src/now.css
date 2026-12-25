@@ -1,0 +1,334 @@
+/* What is happening now: the current prayer, the Islamic date and special days.
+   It also holds one rule for the whole app: what can be pressed looks it. */
+
+/* ---------- Buttons ---------- */
+#app#app
+  :is(
+    .text-button,
+    main .text-button,
+    .button.secondary,
+    main .button.secondary
+  ) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 999px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(16 24 20 / 6%);
+}
+#app#app :is(.text-button, .button.secondary):hover {
+  background: var(--e-tint-strong);
+}
+#app#app :is(.text-button, .button) > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: currentColor;
+}
+#app#app :is(.text-button, .button):disabled {
+  border-color: transparent;
+  background: var(--e-fill);
+  box-shadow: none;
+  color: var(--e-muted);
+}
+#app#app .text-button.danger {
+  color: var(--look-danger, #a3302b);
+}
+#app#app .button.compact {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 14px;
+}
+#app#app .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* A short link to somewhere else, such as a source. */
+#app#app a.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 999px;
+  background: var(--e-surface);
+  color: var(--e-accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* ---------- Choices ---------- */
+#app#app .choice-list {
+  display: grid;
+  gap: 8px;
+}
+#app#app main .choice-list .choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: var(--e-radius-sm);
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#app#app .choice:has(input:checked) {
+  border-color: var(--e-accent);
+  background: var(--e-tint);
+}
+#app#app .choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--e-accent);
+}
+#app#app .choice:has(:focus-visible) {
+  outline: 3px solid var(--e-accent);
+  outline-offset: 2px;
+}
+#app#app .segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--e-radius-sm);
+  background: var(--e-fill-strong);
+}
+#app#app .segmented > :is(button, a) {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--e-radius-xs);
+  background: none;
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+#app#app .segmented > :is([aria-pressed="true"], [aria-current]) {
+  background: var(--e-surface);
+  box-shadow: var(--e-shadow);
+  color: var(--e-accent);
+}
+
+/* ---------- Top bar: Islamic date and today's special day ---------- */
+#app#app a.topbar-label {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  min-height: 44px;
+  align-content: center;
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app a.topbar-label > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#app#app a.topbar-label strong {
+  min-height: 22px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 22px;
+}
+#app#app a.topbar-label strong [lang="ar"] {
+  margin-inline-start: 4px;
+  color: var(--e-accent);
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-weight: 700;
+}
+#app#app a.topbar-label > span {
+  color: var(--e-muted);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 18px;
+}
+#app#app a.topbar-label > .is-special {
+  justify-self: start;
+  max-width: 100%;
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: var(--e-hero);
+  color: var(--e-highlight);
+  font-weight: 700;
+}
+#app#app .topbar {
+  gap: 10px;
+}
+#app#app .topbar .location-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* ---------- Today: now, next, and when not to pray ---------- */
+#app#app .today-hero .hero-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#app#app
+  .today-hero:not([data-state="open"], [data-state="none"])
+  .hero-state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#app#app .today-hero .hero-time small {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+#app#app .today-hero .hero-note {
+  max-width: 32ch;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#app#app .today-hero .hero-note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+#app#app .today-hero[data-state="rest"] {
+  background: linear-gradient(150deg, #7a2f1d -10%, #571d17 70%);
+}
+#app#app .today-hero[data-state="rest"] :is(.eyebrow, .prayer-ring b) {
+  color: #ffd9b0;
+}
+#app#app .today-hero[data-state="rest"] .prayer-ring circle + circle {
+  stroke: #ffc48a;
+}
+#app#app .rest-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  color: #b4532f;
+}
+:root[data-companion-tone="dark"] #app#app .rest-icon svg {
+  color: #f2a07c;
+}
+#app#app a.source-line {
+  display: block;
+  color: var(--e-muted);
+  text-underline-offset: 3px;
+}
+
+/* ---------- How the Arabic sounds ---------- */
+#app#app .say {
+  margin: 4px 0 10px;
+  color: var(--e-accent);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.6;
+  text-align: start;
+  direction: ltr;
+}
+#app#app .hl-line + .hl-line {
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .hl-line .hl-arabic {
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- Links that act as buttons, and folding rows ---------- */
+#app#app
+  main
+  :is(
+    .section-head > a:not(.button),
+    .dua-context-link,
+    .saved-links a,
+    .translation-notes > a,
+    .prayer-sound-card a
+  ) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 999px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+#app#app main :is(.settings-back, .library-breadcrumb) {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 36px;
+  margin: 0 0 8px;
+  padding: 5px 14px 5px 11px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 999px;
+  background: var(--e-surface);
+  color: var(--e-accent);
+  font-size: 14.5px;
+}
+#app#app
+  main
+  :is(.card, form, fieldset, .settings-card)
+  details:not(.dua-entry, .settings-adjustments)
+  > summary {
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--e-sep);
+  border-radius: var(--e-radius-sm);
+  background: var(--e-fill);
+}
+#app#app .segmented > :not([aria-pressed="true"], [aria-current]),
+#app#app .ad-tabs a:not([aria-current]) {
+  background: color-mix(in srgb, var(--e-surface) 45%, transparent);
+}
+#app#app .settings-save-bar.form-actions {
+  flex-wrap: nowrap;
+}
+#app#app .qibla-more {
+  justify-content: center;
+  margin-top: 12px;
+}

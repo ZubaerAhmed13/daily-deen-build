@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "source": {
+    "name": "FORMAT EXAMPLE ONLY — replace all times and source",
+    "url": "https://example.org/replace-with-original-source"
+  },
+  "location": {
+    "name": "Worms, Germany",
+    "latitude": 49.632,
+    "longitude": 8.359,
+    "timeZone": "Europe/Berlin"
+  },
+  "days": [
+    {
+      "date": "2026-10-21",
+      "fajr": "06:00",
+      "sunrise": "08:00",
+      "dhuhr": "13:00",
+      "asr": "16:00",
+      "maghrib": "18:30",
+      "isha": "20:00"
+    }
+  ]
+}

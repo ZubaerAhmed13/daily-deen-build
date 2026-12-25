@@ -1,0 +1,493 @@
+/* Zakat: one total, four short steps, and only the fields someone needs. */
+.zk,
+.zk form {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+#app#app .zk [hidden] {
+  display: none;
+}
+#app#app .zk .card {
+  margin: 0;
+  padding: 18px;
+  border-radius: 22px;
+}
+#app#app .zk .notice {
+  margin: 0;
+}
+
+/* ---------- The total ---------- */
+#app#app .zk-hero {
+  padding: 22px 20px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--e-hero-edge), var(--e-hero) 70%);
+  color: var(--e-highlight);
+}
+#app#app .zk-hero h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+#app#app .zk-hero > strong {
+  display: block;
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: clamp(34px, 11vw, 46px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#app#app .zk-hero > p {
+  margin: 8px 0 0;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+}
+#app#app .zk-hero > p:empty {
+  display: none;
+}
+.zk-meter {
+  margin-top: 14px;
+}
+.zk-meter > span {
+  display: block;
+  overflow: hidden;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 22%);
+}
+.zk-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--e-highlight);
+  transition: width 260ms var(--e-ease);
+}
+#app#app .zk-meter small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin-top: 7px;
+  color: inherit;
+  font-size: 13.5px;
+}
+
+/* ---------- Steps ---------- */
+.zk-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+#app#app .zk-step-head h2 {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+#app#app .zk-step-head b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--e-tint-strong);
+  color: var(--e-accent);
+  font-size: 15px;
+}
+#app#app main .zk-currency {
+  margin: 0;
+}
+#app#app .zk-currency select {
+  width: auto;
+  min-width: 88px;
+  min-height: 44px;
+  margin: 0;
+}
+.zk-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 8px;
+}
+#app#app .zk-chip {
+  display: flex;
+  min-width: 0;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 16px;
+  background: var(--e-surface);
+  box-shadow: none;
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+#app#app .zk-chip svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--e-accent);
+}
+#app#app .zk-chip[aria-pressed="true"] {
+  border-color: var(--e-accent);
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+#app#app main .zk .zk-chip[aria-pressed="true"] svg {
+  color: var(--e-on-accent);
+}
+#app#app main .zk-group {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#app#app main .zk-chips ~ .zk-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .zk-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+}
+#app#app .zk-group h3 svg {
+  width: 20px;
+  height: 20px;
+  color: var(--e-accent);
+}
+.zk-metal {
+  display: grid;
+  gap: 10px;
+}
+.zk-metal + .zk-metal {
+  padding-top: 14px;
+  border-top: 1px solid var(--e-sep);
+}
+.zk-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  align-items: start;
+  gap: 10px;
+}
+
+/* ---------- Fields ---------- */
+#app#app main .zk-field {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+#app#app .zk-name,
+#app#app .zk-segments legend {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--e-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.zk-box {
+  position: relative;
+  display: block;
+}
+#app#app main .zk .zk-field :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+#app#app main .zk-box input {
+  padding-inline-end: 62px;
+}
+#app#app main .zk-box:has(i:empty) input {
+  padding-inline-end: 14px;
+}
+#app#app .zk-box i {
+  position: absolute;
+  inset: 0 16px 0 auto;
+  display: flex;
+  align-items: center;
+  color: var(--e-muted);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  pointer-events: none;
+}
+#app#app :is(.zk-field small, .zk-hint) {
+  display: block;
+  margin: 6px 0 0;
+  color: var(--e-muted);
+  font-size: 13.5px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+#app#app .zk-hint {
+  margin: 0;
+}
+#app#app .zk-hint:empty {
+  display: none;
+}
+#app#app .zk-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--e-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+#app#app .zk-error:empty {
+  display: none;
+}
+#app#app main .zk-field input[aria-invalid="true"] {
+  outline: 2px solid #c0392b;
+  outline-offset: 0;
+}
+#app#app .zk-segments {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.zk-segments > div {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 15px;
+  background: var(--e-fill-strong);
+}
+#app#app main .zk-segments label {
+  position: relative;
+  display: block;
+  margin: 0;
+  cursor: pointer;
+}
+#app#app main .zk-segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#app#app .zk-segments label > span {
+  display: grid;
+  min-height: 44px;
+  padding: 4px 6px;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--e-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+#app#app .zk-segments input:checked + span {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+#app#app .zk-segments input:focus-visible + span {
+  outline: 3px solid var(--e-accent);
+  outline-offset: 2px;
+}
+#app#app .zk-price {
+  width: 100%;
+  margin: 0;
+}
+
+/* ---------- How it adds up ---------- */
+#app#app .zk-sum h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+#app#app .zk-sum dl {
+  margin: 0 0 14px;
+}
+#app#app .zk-sum dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--e-sep);
+}
+#app#app .zk-sum :is(dt, dd) {
+  margin: 0;
+  color: var(--e-ink);
+  font-size: 15px;
+  font-weight: 450;
+}
+#app#app .zk-sum dd {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+#app#app .zk-sum .is-total > * {
+  font-weight: 700;
+}
+.zk-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+#app#app .zk-actions .button {
+  margin: 0;
+  padding-inline: 10px;
+}
+#app#app .zk-sum .zk-hint:not(:empty) {
+  margin-bottom: 12px;
+}
+
+/* ---------- Below the sum ---------- */
+#app#app .zk-more {
+  padding-block: 4px;
+}
+#app#app main .zk .zk-more > summary {
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 650;
+}
+#app#app .zk-more[open] {
+  padding-bottom: 18px;
+}
+#app#app .zk-more > p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.zk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+#app#app .zk-list li {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: var(--e-tint);
+  font-size: 15px;
+}
+#app#app .zk-fitr {
+  margin: 0;
+}
+#app#app .zk-fitr strong {
+  font-size: 26px;
+}
+.zk-clear {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+/* ---------- The total in reach ---------- */
+#app#app .zk-mini {
+  position: fixed;
+  z-index: 25;
+  right: 0;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  left: 0;
+  display: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--e-hero);
+  box-shadow: var(--e-shadow-float);
+  color: var(--e-highlight);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+#app#app .zk-mini[data-ready] {
+  display: flex;
+}
+#app#app .zk-mini strong {
+  color: #fff;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+#app#app .zk-mini svg {
+  color: inherit;
+  width: 18px;
+  height: 18px;
+}
+#app#app .recitation-open .zk-mini,
+.recitation-open #app#app .zk-mini {
+  display: none;
+}
+@media (min-width: 701px) {
+  #app#app .zk {
+    max-width: 760px;
+  }
+  .zk-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #app#app .zk-mini {
+    bottom: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zk-meter i {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  #app#app
+    :is(.zk-chip[aria-pressed="true"], .zk-segments input:checked + span) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+@media print {
+  #app#app
+    .zk
+    :is(.zk-step, .zk-more, .zk-clear, .zk-mini, .zk-actions, .zk-price) {
+    display: none;
+  }
+  #app#app :is(.zk-hero, .zk-hero *, .zk-sum *) {
+    background: none;
+    color: #111;
+  }
+}

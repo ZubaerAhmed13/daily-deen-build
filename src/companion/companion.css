@@ -1,0 +1,571 @@
+/* Daily adhkar, goals, special days and privacy. */
+#companion-app {
+  display: grid;
+  gap: 14px;
+}
+#companion-app > * {
+  margin: 0;
+  min-width: 0;
+}
+#app#app #companion-app :is(ul, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app#app #companion-app .card {
+  margin: 0;
+}
+#app#app #companion-app .card > h2:first-child {
+  margin-block-start: 0;
+}
+#app#app #companion-app h2 {
+  margin: 0 0 8px;
+  color: var(--e-ink);
+  font-size: 19px;
+  line-height: 1.35;
+}
+#app#app #companion-app .card > p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+#app#app #companion-app .card > p.small {
+  font-size: 14px;
+}
+#app#app .gl-foot {
+  margin: 4px;
+  color: var(--e-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#app#app .gl-foot:empty {
+  display: none;
+}
+
+/* Four sets, one tap apart. */
+#app#app .ad-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--e-radius-sm);
+  background: var(--e-fill-strong);
+}
+#app#app .ad-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: var(--e-radius-xs);
+  color: var(--e-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+#app#app .ad-tabs a[aria-current] {
+  background: var(--e-surface);
+  box-shadow: var(--e-shadow);
+  color: var(--e-accent);
+}
+#app#app .ad-progress p {
+  margin: 6px 2px 0;
+  color: var(--e-muted);
+  font-size: 14px;
+}
+#app#app #companion-app progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--e-fill-strong);
+}
+#app#app #companion-app progress::-webkit-progress-bar {
+  background: var(--e-fill-strong);
+}
+#app#app #companion-app progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--e-accent);
+}
+#app#app #companion-app progress::-moz-progress-bar {
+  background: var(--e-accent);
+}
+#app#app .ad-list {
+  display: grid;
+  gap: 14px;
+}
+#app#app .ad-card {
+  scroll-margin-top: 76px;
+}
+#app#app .ad-card[data-done="true"] {
+  background: var(--e-tint);
+}
+#app#app #companion-app .ad-card .ad-arabic {
+  margin: 14px 0;
+  color: var(--e-ink);
+  font-family: "Amiri Quran", "Amiri", serif;
+  font-size: 26px;
+  line-height: 2.05;
+  text-align: right;
+}
+#app#app #companion-app .ad-card .ad-roman {
+  margin: 0 0 6px;
+  color: var(--e-muted);
+  font-style: italic;
+}
+#app#app #companion-app .ad-card .ad-meaning {
+  margin: 0;
+  color: var(--e-ink);
+}
+#app#app #companion-app .ad-card .ad-note {
+  margin: 12px 0 0;
+  color: var(--e-muted);
+  font-size: 14.5px;
+}
+#app#app .ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 16px;
+}
+#app#app .ad-actions .button {
+  width: auto;
+  min-height: 46px;
+  margin: 0;
+}
+#app#app .ad-actions .button svg {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#app#app .ad-actions .ad-count {
+  min-width: 132px;
+  justify-content: center;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+}
+#app#app .ad-actions .speak-button {
+  display: none;
+}
+.has-arabic-voice #app#app .ad-actions .speak-button {
+  display: inline-flex;
+}
+#app#app #companion-app .card > p.ad-source {
+  margin: 14px 0 0;
+}
+
+/* Goals */
+#app#app .gl-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+#app#app .gl-today {
+  display: grid;
+  gap: 3px;
+  margin: 16px 0 0;
+}
+#app#app .gl-today span,
+#app#app .gl-today small {
+  color: var(--e-muted);
+  font-size: 14px;
+}
+#app#app .gl-today strong {
+  color: var(--e-ink);
+  font-size: 18px;
+  line-height: 1.4;
+}
+#app#app #plan-form {
+  display: grid;
+  gap: 14px;
+}
+#app#app #plan-form .button {
+  width: 100%;
+  justify-content: center;
+}
+#app#app .gl-owed li {
+  display: grid;
+  grid-template-columns: 1fr 46px 56px 46px;
+  align-items: center;
+  min-height: 58px;
+  border-block-end: 1px solid var(--e-sep);
+  color: var(--e-ink);
+  font-size: 16.5px;
+}
+#app#app .gl-owed button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 22px;
+  line-height: 1;
+  touch-action: manipulation;
+}
+#app#app .gl-owed button:disabled {
+  background: var(--e-fill);
+  color: var(--e-muted);
+  opacity: 0.6;
+}
+#app#app .gl-owed output {
+  text-align: center;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#app#app .gl-days {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin-block-start: 16px;
+}
+#app#app .gl-days .button {
+  width: auto;
+  min-height: 48px;
+  margin: 0;
+}
+#app#app .gl-chart li {
+  display: grid;
+  gap: 5px;
+  padding: 11px 0;
+}
+#app#app .gl-chart li > span:first-child {
+  color: var(--e-ink);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+#app#app .gl-chart small {
+  color: var(--e-muted);
+  font-size: 13.5px;
+}
+#app#app .gl-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+#app#app .gl-bar i {
+  flex: 1 1 0;
+  background: var(--e-accent);
+}
+#app#app .gl-bar i[data-kind="prayed"] {
+  opacity: 0.72;
+}
+#app#app .gl-bar i[data-kind="made"] {
+  opacity: 0.45;
+}
+#app#app .gl-bar i[data-kind="excused"] {
+  background: var(--e-muted);
+  opacity: 0.5;
+}
+#app#app .gl-bar i[data-kind="empty"] {
+  background: var(--e-fill-strong);
+}
+
+/* Special days */
+#app#app #companion-app .card > p.dy-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+  color: var(--e-muted);
+  font-size: 14px;
+}
+#app#app #days-status {
+  flex-basis: 100%;
+}
+
+/* Privacy */
+#app#app .pv-card dl > div {
+  padding: 12px 0;
+  border-block-start: 1px solid var(--e-sep);
+}
+#app#app .pv-card dt {
+  color: var(--e-ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+#app#app .pv-card dd {
+  color: var(--e-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+#app#app .pv-card .button {
+  width: auto;
+}
+#app#app .pv-problems li {
+  padding: 10px 0;
+  border-block-start: 1px solid var(--e-sep);
+  color: var(--e-ink);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#app#app .pv-problems small {
+  display: block;
+  color: var(--e-muted);
+}
+
+/* Today: what fits this moment. */
+
+/* ---------- Special days: a picture for each ---------- */
+#app#app .dy-now,
+#app#app .dy-tonight {
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .dy-now {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+#app#app .dy-now > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+}
+#app#app .dy-now strong {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+#app#app .dy-now small {
+  color: var(--e-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+#app#app .dy-change {
+  padding: 9px 14px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 99px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+#app#app .dy-arabic {
+  color: var(--e-accent);
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+#app#app .dy-moon {
+  display: block;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+#app#app .dy-moon .dark {
+  fill: #18243a;
+}
+#app#app .dy-moon .lit {
+  fill: #f7ecce;
+}
+#app#app .dy-tonight {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+#app#app .dy-tonight .dy-moon {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 18px rgb(16 24 20 / 22%));
+}
+#app#app .dy-tonight .dy-arabic {
+  font-size: 30px;
+}
+#app#app #companion-app .dy-tonight :is(h2, p) {
+  margin: 0;
+}
+#app#app #companion-app #moon-shift {
+  margin-top: 22px;
+}
+#app#app .dy-months li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .dy-months li:first-child {
+  border: 0;
+}
+#app#app .dy-months [lang="ar"] {
+  order: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--e-accent);
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+}
+#app#app .dy-months time {
+  color: var(--e-muted);
+}
+#app#app .dy-list {
+  display: grid;
+  gap: 12px;
+}
+#app#app .dy-card,
+#app#app .dy-hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 148px;
+  overflow: hidden;
+  border-radius: var(--e-radius);
+  background: #14263a;
+  box-shadow: var(--e-shadow);
+  color: #fff;
+  text-decoration: none;
+}
+#app#app .dy-list li:first-child .dy-card {
+  min-height: 220px;
+}
+#app#app .dy-hero {
+  min-height: 290px;
+}
+#app#app :is(.dy-card, .dy-hero) img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#app#app :is(.dy-card, .dy-hero)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(5 12 22 / 88%),
+    rgb(5 12 22 / 62%) 45%,
+    rgb(5 12 22 / 0%) 88%
+  );
+}
+#app#app .dy-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 16px 18px;
+}
+#app#app .dy-copy strong,
+#app#app #companion-app .dy-hero h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+#app#app #companion-app .dy-hero h2 {
+  font-size: 30px;
+}
+#app#app .dy-copy :is(small, p) {
+  margin: 0;
+  color: rgb(255 255 255 / 92%);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#app#app .dy-copy .dy-when {
+  margin: 0 0 6px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 94%);
+  color: #12322a;
+  font-size: 13px;
+  font-weight: 700;
+}
+#app#app .dy-todo {
+  display: grid;
+}
+#app#app .dy-todo li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--e-sep);
+  color: var(--e-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+#app#app .dy-todo li:first-child {
+  border: 0;
+}
+#app#app .dy-todo svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--e-tint);
+  color: var(--e-accent);
+}
+#app#app .dy-note {
+  background: var(--e-tint);
+}
+#app#app .dy-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#app#app .dy-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+#app#app .dy-grid > * {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 46px;
+  border-radius: 12px;
+  color: var(--e-ink);
+  line-height: 1.15;
+  text-decoration: none;
+}
+#app#app .dy-grid i {
+  min-height: 24px;
+  color: var(--e-muted);
+  font-size: 13px;
+  font-style: normal;
+}
+#app#app .dy-grid b {
+  font-size: 16px;
+}
+#app#app .dy-grid small {
+  color: var(--e-muted);
+  font-size: 12px;
+}
+#app#app .dy-grid .is-special {
+  background: var(--e-tint-strong);
+  color: var(--e-ink);
+}
+#app#app .dy-grid .is-special small {
+  color: inherit;
+}
+#app#app .dy-grid [aria-current] {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+#app#app .dy-grid [aria-current] small {
+  color: inherit;
+}

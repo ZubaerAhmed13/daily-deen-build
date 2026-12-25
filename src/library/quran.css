@@ -1,0 +1,630 @@
+/*
+ * The Qur'an pages: last read, five ways to browse, the banner of a surah,
+ * a slim bar over every ayah and the Quick tools sheet. Colours come from the
+ * --e-* roles in elegance.css, so every theme works.
+ */
+
+/* ---------- Last read ---------- */
+#app#app .last-read {
+  margin: 0 0 18px;
+}
+#app#app .last-read h2 {
+  margin: 0 4px 10px;
+  font-size: 18px;
+}
+.last-cards {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scroll-padding: 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+#app#app .last-card {
+  display: grid;
+  min-width: 172px;
+  flex: none;
+  align-content: start;
+  gap: 2px;
+  padding: 14px 16px;
+  scroll-snap-align: start;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 18px;
+  background: var(--e-tint);
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .last-card strong {
+  font-size: 16px;
+}
+#app#app .last-card [lang="ar"] {
+  color: var(--e-accent);
+  font-family: "Amiri Quran", serif;
+  font-size: 24px;
+  line-height: 1.8;
+  text-align: start;
+}
+#app#app .last-card small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--e-muted);
+  font-size: 13px;
+}
+#app#app .last-card small svg {
+  width: 14px;
+  height: 14px;
+  color: var(--e-accent);
+}
+
+/* ---------- Surah, page, juz, hizb, ruku ---------- */
+#app#app .quran-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0 0 14px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--e-fill-strong);
+}
+#app#app .quran-tabs button {
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#app#app .quran-tabs button:is([aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+#app#app .surah-list .surah-link {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 66px;
+}
+#app#app .surah-list .surah-link [lang="ar"] {
+  max-width: 38vw;
+  overflow: hidden;
+  font-family: "Amiri Quran", serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.star-number {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+#app#app .star-number svg {
+  position: absolute;
+  inset: 0;
+  width: 44px;
+  height: 44px;
+  fill: var(--e-tint);
+  stroke: var(--e-accent);
+  stroke-width: 1.3;
+}
+#app#app .star-number b {
+  position: relative;
+  color: var(--e-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- The head of a surah ---------- */
+#app#app .surah-banner.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-bottom: 10px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    var(--e-tint-strong),
+    var(--e-tint) 55%,
+    var(--e-surface)
+  );
+}
+#app#app .surah-banner-text {
+  position: relative;
+  z-index: 1;
+  max-width: 54%;
+  min-height: 104px;
+}
+#app#app .surah-banner h2 {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#app#app .surah-banner h2 [lang="ar"] {
+  display: block;
+  color: var(--e-accent);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+}
+#app#app .surah-banner-text > p {
+  margin: 0;
+  font-size: 15px;
+}
+#app#app .surah-banner-text > p.small {
+  color: var(--e-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+#app#app .surah-banner .scene {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  width: min(48%, 230px);
+  height: auto;
+}
+.scene .sc-s {
+  fill: var(--e-surface);
+  opacity: 0.7;
+}
+.scene .sc-b {
+  fill: color-mix(in srgb, var(--e-accent) 30%, var(--e-surface));
+}
+.scene .sc-c {
+  fill: color-mix(in srgb, var(--e-accent) 46%, var(--e-surface));
+}
+.scene .sc-d {
+  fill: color-mix(in srgb, var(--e-accent) 14%, var(--e-surface));
+}
+.scene .sc-k {
+  fill: color-mix(in srgb, var(--e-accent) 78%, #000);
+}
+/* The Kaaba is dark in every theme. */
+.scene .sc-h {
+  fill: color-mix(in srgb, var(--e-hero) 45%, #120d08);
+}
+.scene .sc-a {
+  fill: none;
+  stroke: #c89b3c;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+.scene .sc-a:where([d$="z"]) {
+  fill: #c89b3c;
+  stroke: none;
+}
+#app#app .surah-banner-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+#app#app .surah-banner-actions .button {
+  flex: 1 1 0;
+  margin: 0;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+#app#app .surah-banner-actions [aria-pressed="true"] {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+
+/* ---------- The page ---------- */
+#app#app main .reader-verses {
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#app#app .reader-verses .study-verse {
+  margin: 0 0 12px;
+  overflow: clip;
+  border: 1px solid var(--e-sep);
+  border-radius: 18px;
+  background: var(--e-surface);
+}
+#app#app .reader-verses .verse-card {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#app#app .reader-verses .quran-arabic {
+  margin: 12px 14px 8px;
+  line-height: 2.1;
+}
+#app#app .reader-verses .say {
+  margin: 0 14px 8px;
+  font-size: calc(var(--meaning-size, 16px) - 1px);
+}
+#app#app .reader-verses .verse-meaning {
+  margin: 0 14px 14px;
+}
+#app#app .reader-verses .verse-meaning > p {
+  margin: 0 0 8px;
+  font-size: var(--meaning-size, 16px);
+  line-height: 1.65;
+}
+#app#app .reader-verses .verse-tafsir {
+  margin: 0 8px 10px;
+}
+#app#app .reader-verses .verse-tafsir-body p:not(.small) {
+  font-size: calc(var(--meaning-size, 16px) - 0.5px);
+}
+#app#app .reader-verses .verse-card.is-current-recitation {
+  background: var(--e-tint);
+  box-shadow: none;
+}
+#app#app .reader-verses .study-verse:has(> .is-current-recitation) {
+  border-color: var(--e-accent);
+  box-shadow: 0 0 0 1px var(--e-accent);
+}
+#app#app .hide-arabic .reader-verses .quran-arabic,
+#app#app .hide-sound .reader-verses .say {
+  display: none;
+}
+#app#app main .reader-verses > .basmala {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 12px 0 14px;
+  color: var(--e-accent);
+  font-family: "Amiri Quran", serif;
+  font-size: clamp(24px, calc(var(--arabic-size, 34px) * 0.9), 42px);
+  line-height: 2;
+  text-align: center;
+}
+#app#app main .reader-verses > .surah-break {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 0;
+  padding: 10px 16px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 16px;
+  background: var(--e-tint-strong);
+  font-size: 17px;
+}
+#app#app .reader-verses > .surah-break:first-child {
+  margin-top: 0;
+}
+#app#app .surah-break [lang="ar"] {
+  font-family: "Amiri Quran", serif;
+  font-size: 22px;
+}
+
+/* ---------- Quick tools ---------- */
+#app#app .quran-tools-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--e-tint-strong);
+  color: var(--e-accent);
+  cursor: pointer;
+}
+#app#app .quran-tools-button svg {
+  width: 22px;
+  height: 22px;
+}
+.quran-tools {
+  width: min(100%, 560px);
+  max-width: none;
+  max-height: 86dvh;
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--e-surface);
+  color: var(--e-ink);
+}
+.quran-tools[open] {
+  animation: qt-rise 240ms var(--e-ease);
+}
+@keyframes qt-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.quran-tools::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.qt-head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: grid;
+  min-height: 60px;
+  align-items: center;
+  border-bottom: 1px solid var(--e-sep);
+  background: var(--e-surface);
+}
+#app#app .qt-head h2 {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 19px;
+  text-align: center;
+}
+#app#app .qt-close {
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  grid-area: 1 / 1;
+  margin: 0 0 0 8px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--e-fill);
+  color: var(--e-ink);
+  cursor: pointer;
+}
+.qt-body {
+  display: grid;
+  gap: 20px;
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+}
+#app#app .qt-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#app#app :is(.qt-group > legend, .qt-title, .qt-group > label:not(.qt-switch)) {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--e-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+#app#app .qt-jump:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+#app#app .qt-body .qt-jump > * {
+  margin: 0;
+}
+#app#app .qt-jump select {
+  min-width: 0;
+  flex: 1;
+}
+#app#app .qt-jump input {
+  width: 72px;
+  flex: none;
+  text-align: center;
+}
+#app#app .qt-group > p.small {
+  margin: 6px 2px 0;
+}
+#app#app .qt-group > p.small:empty {
+  display: none;
+}
+#app#app .qt-group > .qt-switch {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  border-bottom: 1px solid var(--e-sep);
+  font-size: 16px;
+  font-weight: 600;
+}
+#app#app .qt-switch input {
+  position: relative;
+  width: 50px;
+  min-width: 50px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--e-ink) 48%, var(--e-surface)) none;
+  cursor: pointer;
+}
+#app#app .qt-switch input::before {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--e-surface);
+  content: "";
+  transition: translate 180ms var(--e-ease);
+}
+#app#app .qt-switch input::after {
+  content: none;
+}
+#app#app .qt-switch input:checked {
+  background: var(--e-accent) none;
+}
+#app#app .qt-switch input:checked::before {
+  translate: 20px 0;
+}
+#app#app .qt-slider {
+  padding: 10px 0 6px;
+  border-bottom: 1px solid var(--e-sep);
+}
+#app#app .qt-slider label {
+  display: block;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.qt-slider > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#app#app .qt-slider output {
+  min-width: 28px;
+  color: var(--e-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+#app#app .qt-slider input {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+#app#app .qt-slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--e-accent) var(--at, 50%),
+    var(--e-sep-strong) var(--at, 50%)
+  );
+}
+#app#app .qt-slider input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--e-sep-strong);
+}
+#app#app .qt-slider input::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--e-accent);
+}
+#app#app .qt-slider input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  appearance: none;
+  border: 3px solid var(--e-surface);
+  border-radius: 50%;
+  background: var(--e-accent);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 35%);
+}
+#app#app .qt-slider input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--e-surface);
+  border-radius: 50%;
+  background: var(--e-accent);
+}
+#app#app .qt-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+#app#app .qt-actions > * {
+  margin: 0;
+}
+
+#app#app .reading-options .qt-group + .qt-group {
+  margin-top: 20px;
+}
+
+/* ---------- Auto scroll ---------- */
+.auto-scroll-bar:not([hidden]) {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  left: 0;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 28px;
+  background: var(--e-hero);
+  color: var(--e-highlight);
+  box-shadow: var(--e-shadow-float);
+}
+#app#app .auto-scroll-bar button {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.auto-scroll-bar output {
+  min-width: 76px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+}
+@media (min-width: 701px) {
+  .last-cards {
+    margin: 0;
+    padding-inline: 0;
+  }
+  #app#app .surah-list .surah-link [lang="ar"] {
+    max-width: 180px;
+  }
+  #app#app .surah-banner-actions {
+    max-width: 440px;
+  }
+  .auto-scroll-bar:not([hidden]) {
+    bottom: 28px;
+  }
+}
+@media (max-width: 359px) {
+  #app#app .quran-tabs button {
+    font-size: 13.5px;
+  }
+  #app#app .surah-banner-text {
+    max-width: 58%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quran-tools[open] {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  #app#app
+    .quran-tabs
+    button:is([aria-selected="true"], [aria-pressed="true"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

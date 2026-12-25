@@ -1,0 +1,132 @@
+.appearance-picker {
+  min-inline-size: 0;
+  margin: 18px 0;
+  padding: 0;
+  border: 0;
+}
+
+.appearance-picker legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 750;
+}
+
+.appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.appearance-option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.appearance-card {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  gap: 6px;
+  padding: clamp(9px, 2vw, 15px);
+  border: 1px solid var(--look-line);
+  border-radius: 17px;
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+
+.appearance-option input:checked + .appearance-card {
+  outline: 2px solid var(--look-primary);
+  outline-offset: -2px;
+}
+
+.appearance-option input:focus-visible + .appearance-card {
+  outline: 3px solid var(--look-primary);
+  outline-offset: 3px;
+}
+
+.appearance-sample {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 2fr;
+  gap: 5px;
+  height: clamp(49px, 9vw, 75px);
+  padding: 8px;
+  border: 1px solid var(--look-line);
+  border-radius: 11px;
+  background: var(--look-bg);
+}
+
+.appearance-sample i {
+  border-radius: 4px;
+  background: var(--look-tint);
+}
+
+.appearance-sample i:nth-child(2) {
+  background: linear-gradient(125deg, var(--look-hero), var(--look-hero-edge));
+}
+
+.appearance-sample i:nth-child(3) {
+  background: var(--look-primary);
+}
+
+.appearance-sample i:nth-child(4) {
+  border: 1px solid var(--look-line);
+  background: var(--look-paper);
+}
+
+.appearance-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: clamp(0.88rem, 2.4vw, 1.05rem);
+  font-weight: 740;
+}
+
+.appearance-check {
+  display: grid;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--look-primary);
+  color: var(--look-on-primary);
+  visibility: hidden;
+}
+
+.appearance-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.appearance-option input:checked + .appearance-card .appearance-check {
+  visibility: visible;
+}
+
+.appearance-description {
+  color: var(--look-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+#appearance-status:not(:empty) {
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .appearance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .appearance-option input:checked + .appearance-card {
+    outline-color: Highlight;
+  }
+  .appearance-option input:focus-visible + .appearance-card {
+    outline: 3px solid Highlight;
+  }
+}

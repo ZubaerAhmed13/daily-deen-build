@@ -1,0 +1,272 @@
+/* Shared surfaces and section accents for the companion shell. */
+:root {
+  --companion-ink: #142f29;
+  --companion-line: #d6e4da;
+  --companion-paper: #fffefa;
+  --companion-shadow: 0 12px 34px rgb(23 62 45 / 7%);
+  --companion-radius: 22px;
+}
+
+#app {
+  --section-ink: #145944;
+  --section-tint: #e2f3e9;
+  --section-line: #cbe6d7;
+  --section-glow: #d5f0e4;
+}
+
+#app:has(
+  [data-view="qibla"],
+  [data-view="calendar"],
+  [data-view="dates"],
+  [data-view="timetable"]
+) {
+  --section-ink: #145664;
+  --section-tint: #e1f3f5;
+  --section-line: #c6e2e7;
+  --section-glow: #d6edf0;
+}
+
+#app:has(
+  [data-view="library"],
+  [data-view="quran"],
+  [data-view="verses"],
+  [data-view="guide"],
+  [data-view="hadith"],
+  [data-view="alifba"],
+  [data-view="imam"]
+) {
+  --section-ink: #50417d;
+  --section-tint: #f0ebfa;
+  --section-line: #ded4f0;
+  --section-glow: #e9e1f7;
+}
+
+#app:has([data-view="dhikr"], [data-view="duas"], [data-view="names"]) {
+  --section-ink: #85463d;
+  --section-tint: #fbede6;
+  --section-line: #efd7ce;
+  --section-glow: #f9e1d5;
+}
+
+#app:has([data-view="settings"], [data-view="zakat"], [data-view="ramadan"]) {
+  --section-ink: #79531d;
+  --section-tint: #fcf1dc;
+  --section-line: #ecdcbf;
+  --section-glow: #f6e8ca;
+}
+
+#app .workspace {
+  background: radial-gradient(
+    ellipse at 90% 0%,
+    var(--section-glow),
+    transparent 460px
+  );
+}
+
+#app .sidebar {
+  border-color: var(--companion-line);
+  background: linear-gradient(160deg, #fffefa, #f0f7ef);
+}
+
+#app .brand-mark {
+  border-radius: 15px;
+  background: linear-gradient(148deg, #09866f, #12463c);
+}
+
+#app .sidebar nav a[aria-current] {
+  border-color: var(--section-line);
+  background: var(--section-tint);
+  box-shadow: inset 3px 0 0 var(--section-ink);
+  color: var(--section-ink);
+}
+
+#app .sidebar nav a[aria-current] > svg {
+  color: var(--section-ink);
+}
+
+#app .topbar {
+  border-color: var(--companion-line);
+  background: #fffefa;
+}
+
+#app .location-chip {
+  border-color: var(--section-line);
+  background: var(--section-tint);
+  color: var(--section-ink);
+}
+
+#app .page-heading {
+  gap: 12px;
+  align-items: center;
+  margin-bottom: clamp(15px, 2.5vw, 28px);
+}
+
+.companion-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(11px, 2vw, 17px);
+  min-width: 0;
+}
+
+.companion-section-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(42px, 5vw, 57px);
+  aspect-ratio: 1;
+  border: 1px solid var(--section-line);
+  border-radius: 17px;
+  background: var(--section-tint);
+  color: var(--section-ink);
+}
+
+#app .page-heading .eyebrow {
+  display: block;
+  margin: 0 0 3px;
+  color: var(--section-ink);
+}
+
+#app .page-heading h1 {
+  margin: 0;
+  color: var(--companion-ink);
+  font-family: inherit;
+  font-size: clamp(1.7rem, 3.6vw, 2.65rem);
+  font-weight: 760;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+#app .page-date {
+  flex: none;
+  color: #4a6056;
+}
+
+#app main :where(.card, .settings-item, .dua-entry, .zakat-card) {
+  border-radius: var(--companion-radius);
+}
+
+#app
+  main
+  :where(
+    .settings-card,
+    .reader-heading,
+    .prayer-card,
+    .qibla-help-page,
+    .practice-shell,
+    .zakat-card
+  ) {
+  box-shadow: var(--companion-shadow);
+}
+
+#app main :where(input, select, textarea):focus-visible,
+#app main :where(button, a, summary):focus-visible {
+  outline-color: var(--section-ink);
+}
+
+#app .settings-page-heading {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--section-line);
+  border-radius: var(--companion-radius);
+  background: linear-gradient(
+    120deg,
+    var(--section-tint),
+    var(--companion-paper)
+  );
+}
+
+#app .reader-heading-compact {
+  border-color: var(--section-line);
+  background: linear-gradient(
+    135deg,
+    var(--section-tint),
+    var(--companion-paper) 75%
+  );
+}
+
+#app .reader-heading .eyebrow {
+  color: var(--section-ink);
+}
+
+#app .reader-main-actions [data-listen-surah] {
+  border-color: #105244;
+  background: #146551;
+  color: #fffefa;
+}
+
+#app .reader-main-actions [data-listen-surah]:hover {
+  background: #0c5140;
+}
+
+#app .verse-card {
+  border-color: var(--companion-line);
+  background: var(--companion-paper);
+}
+
+#app .verse-card.is-current-recitation {
+  border-color: #c9a568;
+  background: #fff8e8;
+}
+
+#app .simple-compass {
+  border-color: var(--section-line);
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--section-tint),
+    var(--companion-paper) 70%
+  );
+  box-shadow: var(--companion-shadow);
+}
+
+#app .simple-compass .live-dial {
+  background: radial-gradient(circle, #fffefa 54%, #e1f1ee);
+}
+
+#app .simple-compass .live-dial[data-signal="aligned"] {
+  background: radial-gradient(circle, #f7fff5 52%, #dcf1dd);
+}
+
+#app
+  :is(
+    [data-view="dates"],
+    [data-view="calendar"],
+    [data-view="tracker"],
+    [data-view="timetable"],
+    [data-view="hadith"],
+    [data-view="alifba"],
+    [data-view="imam"],
+    [data-view="names"]
+  )
+  .card {
+  border-color: var(--section-line);
+  box-shadow: var(--companion-shadow);
+}
+
+#app .ramadan-hero {
+  background: linear-gradient(122deg, #133d34, #0d655a 70%, #195b62);
+}
+
+#app footer {
+  border-top-color: var(--companion-line);
+}
+
+@media (max-width: 700px) {
+  #app .sidebar nav a[aria-current] {
+    box-shadow: inset 0 -2px 0 var(--section-ink);
+  }
+
+  #app .page-date {
+    display: none;
+  }
+
+  #app .page-heading {
+    margin-bottom: 15px;
+  }
+}
+
+@media (forced-colors: active) {
+  .companion-section-icon,
+  #app .sidebar nav a[aria-current] {
+    border-color: Highlight;
+  }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next">পরবর্তী সালাত</string>
+    <string name="widget_today">আজকের সালাত</string>
+    <string name="widget_empty">শহর ঠিক করতে ডেইলি দ্বীন খুলুন</string>
+    <string name="channel_adhan">আযান</string>
+    <string name="channel_prayer">সালাতের স্মরণিকা</string>
+    <string name="channel_listening">শোনা</string>
+    <string name="offline_title">ইন্টারনেট নেই</string>
+    <string name="offline_text">ডেইলি দ্বীন প্রস্তুত করতে একবার ইন্টারনেট চালু করুন। এরপর ইন্টারনেট ছাড়াও খুলবে।</string>
+    <string name="try_again">আবার চেষ্টা করুন</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="prayer0">ফজর</string>
+    <string name="prayer1">যোহর</string>
+    <string name="prayer2">আসর</string>
+    <string name="prayer3">মাগরিব</string>
+    <string name="prayer4">ইশা</string>
+</resources>

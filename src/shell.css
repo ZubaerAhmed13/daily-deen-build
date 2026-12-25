@@ -1,0 +1,1007 @@
+/*
+ * App shell and shared controls: scrolling titles, the next-prayer ring,
+ * switches, disclosure arrows, loading placeholders and one desktop column.
+ * Colours come from the --e-* roles in elegance.css.
+ */
+
+/* ---------- Launch ---------- */
+.launch {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.launch img {
+  border-radius: 20px;
+}
+
+/* ---------- Title moves into the bar on scroll ---------- */
+#app#app .topbar {
+  min-height: 64px;
+}
+#app#app .bar-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 58%;
+  position: absolute;
+  color: var(--e-ink);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.18s var(--e-ease),
+    translate 0.18s var(--e-ease),
+    visibility 0s 0.18s;
+}
+#app#app .bar-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#app#app .bar-title a {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  padding-bottom: 4px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 50%;
+}
+#app#app .topbar-label {
+  transition: opacity 0.18s var(--e-ease);
+}
+#app#app .is-scrolled .bar-title {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+#app#app .is-scrolled .topbar-label {
+  opacity: 0;
+}
+/* Settings pages have no toolbar of their own, so one appears only on scroll. */
+#app#app .compact-bar {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  left: 244px;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 42px;
+  background: var(--e-glass);
+  backdrop-filter: var(--e-blur);
+  -webkit-backdrop-filter: var(--e-blur);
+  border-bottom: 1px solid var(--e-sep);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.18s var(--e-ease),
+    visibility 0s 0.18s;
+}
+#app#app .is-scrolled .compact-bar {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+#app#app .compact-bar .bar-title {
+  max-width: 100%;
+}
+/* A page slides in from the side; "clip" stops it widening the page for that
+   moment, and unlike "hidden" it leaves the sticky bar working. */
+#app#app .workspace {
+  overflow-x: clip;
+}
+/* A linked verse or section must stop below the bar, not behind it. */
+html {
+  scroll-padding-top: 76px;
+}
+@media (width <= 1100px) {
+  #app#app .compact-bar {
+    left: 205px;
+    padding: 0 26px;
+  }
+}
+@media (width <= 700px) {
+  #app#app .compact-bar {
+    left: 0;
+    padding: 0 16px;
+  }
+  /* Long reading: labels fold away while scrolling down, back on scroll up. */
+  #app#app .sidebar {
+    transition: height 0.22s var(--e-ease);
+  }
+  #app#app .sidebar nav a {
+    transition: gap 0.22s var(--e-ease);
+  }
+  #app#app .sidebar nav a span {
+    max-height: 18px;
+    transition:
+      opacity 0.15s linear,
+      max-height 0.22s var(--e-ease);
+  }
+  body.tabs-compact #app#app .sidebar {
+    height: 52px;
+  }
+  body.tabs-compact #app#app .sidebar nav a {
+    gap: 0;
+  }
+  body.tabs-compact #app#app .sidebar nav a span {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+}
+
+/* ---------- Location prompt: one line, not a billboard ---------- */
+#app#app .location-setup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+}
+#app#app .location-setup-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+}
+#app#app .location-setup-icon svg {
+  width: 21px;
+  height: 21px;
+}
+#app#app .location-setup h2 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#app#app .location-setup p {
+  margin: 1px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+#app#app .location-setup .button {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+/* ---------- Next prayer ---------- */
+#app#app .today-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 0;
+  padding: 22px 24px;
+}
+#app#app .today-hero .hero-content {
+  display: block;
+  flex: 1;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+#app#app .today-hero .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+#app#app .today-hero h2 {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 650;
+}
+#app#app .today-hero .hero-time {
+  color: #fff;
+  font-size: 52px;
+  line-height: 1.08;
+}
+#app#app .today-hero p {
+  margin: 4px 0 0;
+  color: rgb(255 255 255 / 84%);
+  font-size: 14px;
+}
+/* The sky's light, as a quiet glow behind the ring. */
+#app#app .today-hero[data-sky="dawn"] {
+  --sky: rgb(236 178 132 / 30%);
+}
+#app#app .today-hero[data-sky="day"] {
+  --sky: rgb(178 220 226 / 20%);
+}
+#app#app .today-hero[data-sky="dusk"] {
+  --sky: rgb(226 138 104 / 30%);
+}
+#app#app .today-hero[data-sky="night"] {
+  --sky: rgb(140 160 214 / 20%);
+}
+#app#app .today-hero {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      var(--sky, transparent),
+      transparent 58%
+    ),
+    linear-gradient(150deg, var(--e-hero-edge) -10%, var(--e-hero) 70%);
+}
+#app#app .prayer-ring {
+  position: relative;
+  flex: none;
+  width: 116px;
+  height: 116px;
+}
+#app#app .prayer-ring svg {
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+}
+#app#app .prayer-ring circle {
+  fill: none;
+  stroke: rgb(255 255 255 / 17%);
+  stroke-width: 6;
+}
+#app#app .prayer-ring circle + circle {
+  stroke: var(--e-highlight);
+  stroke-linecap: round;
+  stroke-dasharray: var(--left, 100) 100;
+  transition: stroke-dasharray 0.6s var(--e-ease);
+}
+#app#app .prayer-ring b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+@media (width <= 360px) {
+  #app#app .today-hero {
+    padding: 18px;
+    gap: 10px;
+  }
+  #app#app .today-hero .hero-time {
+    font-size: 42px;
+  }
+  #app#app .prayer-ring {
+    width: 96px;
+    height: 96px;
+  }
+  #app#app .prayer-ring b {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Disclosure arrows ---------- */
+#app#app summary {
+  list-style: none;
+}
+#app#app summary::-webkit-details-marker {
+  display: none;
+}
+#app#app
+  summary:where(
+    :not(
+      .dua-entry > *,
+      .today-solar-disclosure > *,
+      .daily-more > *,
+      .guide-context > *,
+      .practice-recite > *,
+      .guide-lesson > *,
+      .guide-more > *,
+      .zakat-app *
+    )
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+#app#app details:where(:not(.dua-entry)) > summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 5px 0 auto;
+  padding: 0;
+  border: solid var(--e-muted);
+  border-width: 0 2px 2px 0;
+  border-radius: 1px;
+  background: none;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition:
+    rotate 0.2s var(--e-ease),
+    translate 0.2s var(--e-ease);
+}
+#app#app details[open]:where(:not(.dua-entry)) > summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+#app#app .today-solar-disclosure > summary > span:last-of-type {
+  margin-left: auto;
+}
+#app#app .today-solar-disclosure > summary::after {
+  margin-left: 0;
+}
+
+/* ---------- Pop-up menus ---------- */
+#app#app select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' fill='none' stroke='%2362736a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 6 4-4 4 4M2 12l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  text-overflow: ellipsis;
+}
+:root[data-companion-tone="dark"] #app#app select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' fill='none' stroke='%23c3cfdb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 6 4-4 4 4M2 12l4 4 4-4'/%3E%3C/svg%3E");
+}
+
+/* ---------- Switches for on/off settings ---------- */
+#app#app
+  :is(
+    #travel-enabled,
+    #theme-auto,
+    #reminder-adhan,
+    #show-translation,
+    #dua-saved
+  ) {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 50px;
+  min-width: 50px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--e-ink) 48%, var(--e-surface)) none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--e-ease);
+}
+#app#app
+  :is(
+    #travel-enabled,
+    #theme-auto,
+    #reminder-adhan,
+    #show-translation,
+    #dua-saved
+  )::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--e-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 28%);
+  transform: none;
+  transition: translate 0.2s var(--e-ease);
+}
+#app#app
+  :is(
+    #travel-enabled,
+    #theme-auto,
+    #reminder-adhan,
+    #show-translation,
+    #dua-saved
+  )::after {
+  content: none;
+}
+#app#app
+  :is(
+    #travel-enabled,
+    #theme-auto,
+    #reminder-adhan,
+    #show-translation,
+    #dua-saved
+  ):checked {
+  background: var(--e-accent) none;
+}
+#app#app
+  :is(
+    #travel-enabled,
+    #theme-auto,
+    #reminder-adhan,
+    #show-translation,
+    #dua-saved
+  ):checked::before {
+  translate: 20px 0;
+}
+#app#app
+  :is(
+    #travel-enabled,
+    #theme-auto,
+    #reminder-adhan,
+    #show-translation,
+    #dua-saved
+  ):disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#app#app .settings-toggle-row {
+  background: var(--e-fill);
+  border: 0;
+  border-radius: var(--e-radius-sm);
+}
+#app#app .settings-toggle-row strong {
+  color: var(--e-ink);
+}
+#app#app .appearance-auto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  background: var(--e-surface);
+  border: 1px solid var(--e-sep);
+  box-shadow: var(--e-shadow);
+  cursor: pointer;
+}
+#app#app .appearance-auto .settings-toggle-copy {
+  display: grid;
+  gap: 3px;
+}
+
+/* ---------- Loading placeholders ---------- */
+@keyframes placeholder-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes placeholder-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+#app#app
+  :is(
+    .is-loading,
+    #zakat-app:empty,
+    #records-app:empty,
+    #converter-app:empty,
+    #calendar-app:empty
+  )::after {
+  content: "";
+  display: block;
+  min-height: 148px;
+  margin-top: 14px;
+  background:
+    linear-gradient(var(--e-field) 0 0) 0 0 / 62% 20px,
+    linear-gradient(var(--e-field) 0 0) 0 40px / 100% 14px,
+    linear-gradient(var(--e-field) 0 0) 0 66px / 94% 14px,
+    linear-gradient(var(--e-field) 0 0) 0 92px / 78% 14px,
+    linear-gradient(var(--e-field) 0 0) 0 128px / 36% 20px;
+  background-repeat: no-repeat;
+  /* Hold back briefly: most pages are ready before a placeholder is useful. */
+  animation:
+    placeholder-in 0.2s linear 0.15s backwards,
+    placeholder-pulse 1.6s ease-in-out 0.4s infinite;
+}
+#app#app .daily-loading.is-loading::after {
+  min-height: 80px;
+}
+
+/* ---------- One spacing rhythm ---------- */
+#app#app main .spaced {
+  margin-top: 16px;
+}
+#app#app main .page-heading {
+  margin-bottom: 18px;
+}
+#app#app main #library-status:empty {
+  min-height: 0;
+  margin: 0;
+}
+#app#app main > :is(#records-app, #zakat-app) > .card.spaced:first-child {
+  margin-top: 0;
+}
+#app#app
+  main
+  label:not(
+    .date-label,
+    .check-label,
+    .settings-toggle-row,
+    .appearance-option
+  ) {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#app#app
+  main
+  :is(
+    label:not(
+        .date-label,
+        .check-label,
+        .settings-toggle-row,
+        .appearance-option
+      )
+      + :is(input, select, textarea, div),
+    label:not(.date-label, .check-label, .settings-toggle-row)
+      > :is(input, select)
+  ) {
+  margin-top: 6px;
+}
+#app#app
+  main
+  :is(.card, .hadith-controls, .planner-fields, .dua-search-wrap, form)
+  > label:first-child:not(.settings-toggle-row, .check-label) {
+  margin-top: 0;
+}
+#app#app
+  main
+  :is(input, select)
+  + p:is(.small, .settings-field-help):not(:empty) {
+  margin-top: 8px;
+}
+#app#app main p:is(.form-error, #search-status):empty {
+  display: none;
+}
+#app#app main .card > p:last-child,
+#app#app main .card > div:last-child > p:last-child {
+  margin-bottom: 0;
+}
+#app#app main .planner-fields {
+  gap: 14px;
+  margin: 16px 0;
+}
+#app#app main .planner-fields > label {
+  margin: 0;
+}
+
+/* ---------- Page details ---------- */
+#app#app main .prayer-sound-icon {
+  background: var(--e-tint);
+  color: var(--e-accent);
+}
+/* Chips sit on the page, so they need a surface of their own. */
+#app#app
+  main
+  :is(.dua-quick-topics button, .guide-jump button):not(
+    [aria-pressed="true"],
+    [aria-current],
+    .is-active
+  ) {
+  background: var(--e-surface);
+  border-color: var(--e-sep);
+}
+#app#app main .dua-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+  background: var(--e-surface);
+  border-color: var(--e-sep);
+  border-radius: 18px;
+}
+#app#app main .dua-filters > label:not(.check-label) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+#app#app main .dua-filters select {
+  width: 100%;
+  margin: 0;
+}
+#app#app main .dua-filters .check-label {
+  justify-content: flex-start !important;
+  gap: 10px;
+  margin: 0;
+}
+#app#app main .surah-link [lang="ar"] {
+  white-space: nowrap;
+}
+#app#app main .surah-link > span:nth-child(2) {
+  min-width: 0;
+}
+#app#app main .surah-grid {
+  gap: 8px;
+}
+/* Search areas belong to their card; they are not cards themselves. */
+#app#app main .hadith-controls,
+#app#app main .planner-grid > form {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#app#app main .planner-grid {
+  gap: 28px;
+}
+#app#app main .record-summary {
+  font-size: 14px;
+  line-height: 1.5;
+}
+#app#app main .record-week {
+  padding: 12px 14px;
+  background: var(--e-fill);
+  border: 0;
+  border-radius: var(--e-radius-sm);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#app#app main .record-week p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#app#app main .record-month {
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+/* Pick-several lists read as a set of pills. */
+#app#app main .reminder-prayers {
+  gap: 8px;
+}
+#app#app main .reminder-prayers .check-label {
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px 0 12px;
+  background: var(--e-fill);
+  border-radius: 999px;
+  font-size: 14px !important;
+  font-weight: 600;
+}
+#app#app main .reminder-prayers .check-label:has(:checked) {
+  background: var(--e-tint);
+  color: var(--e-accent);
+}
+/* One banner treatment, shared with Today. */
+#app#app #prayer-guide-app .guide-hero-card,
+#app#app main .ramadan-hero {
+  background: linear-gradient(
+    150deg,
+    var(--e-hero-edge) -10%,
+    var(--e-hero) 70%
+  );
+  border: 0;
+  border-radius: 24px;
+}
+#app#app main .ramadan-hero::before,
+#app#app main .ramadan-hero::after,
+#app#app #prayer-guide-app .guide-hero-card::before,
+#app#app #prayer-guide-app .guide-hero-card::after {
+  display: none;
+}
+#app#app #prayer-guide-app .guide-hero-card h2 {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+#app#app #prayer-guide-app :is(.practice-card, .guide-practice, .practice) {
+  background: var(--e-surface);
+  border-color: var(--e-sep);
+}
+#app#app main .appearance-grid {
+  gap: 12px;
+}
+#app#app main .appearance-option {
+  margin: 0;
+}
+@media (width <= 700px) {
+  #app#app main .dua-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #app#app main .dua-filters .check-label {
+    grid-column: 1 / -1;
+  }
+  #app#app main .record-card .planner-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#app#app main input:not([type="checkbox"], [type="radio"], [type="range"]) {
+  background-image: none;
+}
+#app#app main .dua-filters > label > select {
+  margin-top: 0;
+}
+#app#app main form > .button,
+#app#app main .timetable-actions,
+#app#app main .section-head + .button {
+  margin-top: 14px;
+}
+#app#app main .card > .button + p,
+#app#app main .card > div:not(:empty) + .pill,
+#app#app main .pill + p {
+  margin-top: 12px;
+}
+#app#app main .reminder-prayers .check-label {
+  align-items: center !important;
+}
+#app#app main .reminder-prayers .check-label input {
+  margin: 0;
+}
+#app#app main input[type="file"] {
+  padding: 8px;
+  background-color: var(--e-field);
+  border: 0;
+  border-radius: 12px;
+  color: var(--e-muted);
+  font-size: 14px;
+}
+#app#app main input[type="file"]::file-selector-button {
+  min-height: 34px;
+  margin-right: 12px;
+  padding: 6px 14px;
+  background: var(--e-surface);
+  border: 1px solid var(--e-sep);
+  border-radius: 999px;
+  color: var(--e-accent);
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+}
+#app#app main .button.secondary {
+  background: var(--e-tint);
+  border-color: transparent;
+}
+#app#app #prayer-guide-app {
+  --guide-forest: var(--e-ink);
+  --guide-teal: var(--e-accent);
+  --guide-muted: var(--e-muted);
+  --guide-border: var(--e-sep);
+  --guide-paper: var(--e-surface);
+  --guide-warm: var(--e-fill);
+}
+#app#app #prayer-guide-app .practice-shell {
+  background: var(--e-surface);
+  border: 1px solid var(--e-sep);
+}
+
+:root[data-companion-tone="dark"] body {
+  color-scheme: dark;
+}
+#app#app #prayer-guide-app #guide-progress {
+  background: var(--e-field);
+}
+#app#app #prayer-guide-app #guide-progress::-webkit-progress-bar {
+  background: var(--e-field);
+}
+#app#app main .today-solar-disclosure {
+  background: none;
+}
+#app#app
+  main
+  :is(
+    .guide-progress-card,
+    .guide-context,
+    .guide-lesson,
+    .dua-entry,
+    .dua-hub-heading,
+    .daily-more,
+    .daily-card,
+    .settings-card
+  ) {
+  border-color: var(--e-sep);
+}
+#app#app main .settings-save-bar .button svg {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#app#app main .prayer-sound-card .check-label {
+  margin-top: 4px;
+}
+
+#app#app .sidebar nav a[href] > svg {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+@media (min-width: 701px) {
+  #app#app .sidebar nav a[href] > svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+#app#app main .settings-save-bar .button svg {
+  width: 20px;
+  height: 20px;
+}
+#app#app main .verse-card + a,
+#app#app main .reader-verses > a,
+#app#app main .reader-verses > p {
+  display: inline-block;
+  padding-block: 12px;
+}
+#app#app #prayer-guide-app .practice-position-track {
+  background: var(--e-field);
+}
+#app#app #prayer-guide-app .practice-shell * {
+  border-color: var(--e-sep);
+}
+
+#app#app main .reader-verses a[href*="quran.com"] {
+  display: block;
+  width: fit-content;
+  margin: 0;
+  padding: 14px 0 4px;
+}
+#app#app main .reader-verses > div > a[href*="quran.com"],
+#app#app main .reader-verses > a[href*="quran.com"] {
+  margin-inline: 18px;
+}
+#app#app main .settings-inline-details,
+#app#app main .reader-more-options {
+  background: none;
+}
+
+#app#app
+  main
+  :is(
+    input:not([type="checkbox"], [type="radio"]),
+    select,
+    textarea
+  ):focus-visible {
+  outline-width: 2px;
+  outline-offset: 0;
+}
+/* The verse being recited: the theme's own tint and a clear leading edge. */
+#app#app .reader-verses .verse-card.is-current-recitation {
+  background: var(--e-tint);
+  border-color: var(--e-sep);
+  box-shadow: inset 4px 0 var(--e-accent);
+}
+/* The small player follows the theme. The full-screen one keeps its own dark
+   stage and colours, so every rule here must exclude .is-expanded. */
+
+/* ---------- One column for every desktop page ---------- */
+@media (width > 1100px) {
+  #app#app .sidebar nav a[href] > svg {
+    width: 22px;
+    height: 22px;
+  }
+  /* The toolbar lines up with the column beneath it. */
+  #app#app .topbar {
+    padding-inline: max(40px, calc((100% - 1000px) / 2));
+  }
+  #app#app .compact-bar {
+    padding-inline: max(40px, calc((100% - 1000px) / 2));
+  }
+  #app#app main .settings-save-bar {
+    padding: 4px 0;
+    background: none;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #app#app main :is(.dua-hub, .zakat-app) {
+    width: 100%;
+    max-width: none;
+  }
+  /* Fill in on the left while the result stays in view on the right. */
+  #app#app main:not(.qibla-main, .dhikr-main) {
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: 40px 40px 32px;
+  }
+  #app#app
+    main:not(.qibla-main, .dhikr-main)
+    > :is(
+      .page-heading,
+      .dua-hub,
+      #prayer-guide-app,
+      #library-app,
+      #zakat-app,
+      form
+    ) {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app#app
+    :is(
+      .bar-title,
+      .compact-bar,
+      .topbar-label,
+      .sidebar,
+      .sidebar *,
+      .prayer-ring circle,
+      summary::after,
+      input,
+      input::before
+    ) {
+    transition: none !important;
+  }
+  #app#app summary::after,
+  #app#app input[type="checkbox"]::before {
+    transition: none !important;
+  }
+  #app#app *::after {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #app#app .compact-bar {
+    background: var(--e-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  #app#app .prayer-ring circle + circle {
+    stroke: Highlight;
+  }
+  #app#app input[type="checkbox"] {
+    appearance: auto;
+  }
+  #app#app input[type="checkbox"]::before {
+    content: none;
+  }
+}
+@media print {
+  #app#app .compact-bar,
+  .launch {
+    display: none;
+  }
+}
+
+/* ---------- Explanations, sharing and the device voice ---------- */
+#app#app .verse-tafsir-body {
+  padding: 2px 12px 12px;
+}
+#app#app .verse-tafsir-body p {
+  margin: 0 0 12px;
+  color: var(--e-ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+#app#app .verse-tafsir-body p.small {
+  margin-block-end: 6px;
+  color: var(--e-muted);
+  font-size: 13.5px;
+}
+.speak-button {
+  display: none;
+}
+.has-arabic-voice .speak-button {
+  display: inline-flex;
+}
+#app#app .guide-prayer-words .speak-button,
+#app#app [data-guide-step] .speak-button {
+  margin-top: 10px;
+}

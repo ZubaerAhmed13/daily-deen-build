@@ -1,0 +1,347 @@
+/* The prayer guide: drawings, one step at a time, and short topic pages. */
+#prayer-guide-app {
+  --g-cloth: var(--e-accent);
+  --g-fold: color-mix(in srgb, var(--e-accent) 72%, #000);
+  --g-skin: #d8a47f;
+  --g-cap: #c79a4a;
+  --g-mat: color-mix(in srgb, var(--e-accent) 26%, var(--e-surface));
+  --g-water: #4aa3cf;
+  --g-hair: #3a2c22;
+  display: grid;
+  gap: 14px;
+  scroll-margin-top: 72px;
+}
+:root[data-companion-tone="dark"] #prayer-guide-app {
+  --g-fold: color-mix(in srgb, var(--e-accent) 64%, #000);
+  --g-hair: #6b5342;
+}
+#app#app #prayer-guide-app > * {
+  min-width: 0;
+  margin: 0;
+}
+#app#app #prayer-guide-app :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app#app #prayer-guide-app .card > h2,
+#app#app .g-title {
+  margin: 0 0 10px;
+  color: var(--e-ink);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#app#app #prayer-guide-app > .g-title {
+  margin: 10px 4px -4px;
+}
+#app#app .g-choose {
+  display: grid;
+  gap: 8px;
+}
+#app#app .g-pose {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#app#app .g-start {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px 14px 10px;
+  border-radius: 24px;
+  background: var(--e-hero);
+  color: #fff;
+  text-decoration: none;
+  --g-cloth: #f6f1e4;
+  --g-fold: #d9cfb8;
+  --g-mat: rgb(255 255 255 / 26%);
+}
+#app#app .g-start > span {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+#app#app .g-start small {
+  color: var(--e-highlight);
+  font-size: 14px;
+  font-weight: 650;
+}
+#app#app .g-start strong {
+  color: #fff;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+#app#app .g-start .button {
+  width: auto;
+  margin-top: 10px;
+  background: var(--e-highlight);
+  color: var(--e-hero);
+}
+#app#app .g-table {
+  display: grid;
+}
+#app#app .g-table [role="row"] {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border-top: 1px solid var(--e-sep);
+  font-size: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#app#app .g-table .g-head {
+  border: 0;
+  color: var(--e-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+#app#app .g-table [role="row"] > :first-child {
+  justify-self: start;
+  text-align: start;
+}
+#app#app .g-table .button {
+  min-width: 108px;
+}
+#app#app #prayer-guide-app .g-list {
+  padding: 2px 16px;
+}
+#app#app .g-list li + li {
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .g-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  color: var(--e-ink);
+  font-size: 16.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#app#app .g-row::after {
+  content: "";
+}
+#app#app .g-row svg {
+  width: 22px;
+  height: 22px;
+  color: var(--e-accent);
+}
+#app#app .g-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+#app#app .g-bar progress {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--e-fill-strong);
+}
+#app#app .g-bar progress::-webkit-progress-bar {
+  background: var(--e-fill-strong);
+}
+#app#app .g-bar progress::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--e-accent);
+}
+#app#app .g-bar progress::-moz-progress-bar {
+  background: var(--e-accent);
+}
+#app#app .g-step {
+  display: grid;
+  gap: 12px;
+}
+#app#app .g-picture {
+  width: min(100%, 230px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--e-tint);
+  padding: 14px;
+}
+#app#app .g-copy {
+  text-align: center;
+}
+#app#app .g-copy h2 {
+  margin: 0 0 6px;
+  color: var(--e-ink);
+  font-size: 25px;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+#app#app .g-copy p {
+  margin: 0;
+  color: var(--e-ink);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+#app#app .g-copy .g-meta {
+  margin-bottom: 4px;
+  color: var(--e-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+#app#app .g-copy .g-times {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+#app#app .g-say {
+  padding-top: 14px;
+  border-top: 1px solid var(--e-sep);
+}
+#app#app .g-say h3 {
+  margin: 0 0 4px;
+  color: var(--e-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+#app#app .g-line + .g-line {
+  padding-top: 8px;
+  border-top: 1px dashed var(--e-sep);
+}
+#app#app .g-arabic {
+  margin: 4px 0 2px;
+  color: var(--e-ink);
+  font-family: "Amiri Quran", "Amiri", serif;
+  font-size: 27px;
+  line-height: 2;
+  text-align: right;
+}
+#app#app .g-meaning {
+  margin: 0 0 8px;
+  color: var(--e-muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+#app#app .g-say-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+#app#app .g-turn {
+  position: sticky;
+  z-index: 5;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+#app#app .g-turn .button {
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  justify-content: center;
+  font-size: 17px;
+  box-shadow: var(--e-shadow-float);
+}
+#app#app .g-turn .secondary,
+#app#app .g-turn .secondary:disabled {
+  border-color: var(--e-sep-strong);
+  background: var(--e-surface);
+  opacity: 1;
+}
+#app#app .g-points li {
+  position: relative;
+  padding: 10px 0 10px 24px;
+  border-top: 1px solid var(--e-sep);
+  color: var(--e-ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+#app#app .g-points li:first-child {
+  border: 0;
+}
+#app#app .g-points li::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--e-accent);
+}
+#app#app .g-points.is-ordered {
+  counter-reset: point;
+}
+#app#app .g-points.is-ordered li {
+  padding-left: 40px;
+  counter-increment: point;
+}
+#app#app .g-points.is-ordered li::before {
+  content: counter(point);
+  top: 9px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+html[lang="bn"] #app#app .g-points.is-ordered li::before {
+  content: counter(point, bengali);
+}
+#app#app .g-own {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border-radius: var(--e-radius-sm);
+  background: var(--e-tint);
+}
+#app#app .g-own strong {
+  color: var(--e-accent);
+  font-size: 14px;
+}
+#app#app .g-own p {
+  margin: 2px 0 0;
+  color: var(--e-ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+#app#app .g-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#app#app .g-word summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--e-ink);
+  font-size: 17px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#app#app .g-word .g-say {
+  margin-top: 10px;
+}
+@media (width > 700px) {
+  #app#app .g-turn {
+    bottom: 20px;
+  }
+}
+@media (width <= 360px) {
+  #app#app .g-choose .segmented > button {
+    padding: 6px 3px;
+    font-size: 13.5px;
+  }
+}

@@ -1,0 +1,386 @@
+/* Hadith library: search first, then topics, then one hadith at a time. */
+#hadith-library .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#hadith-library {
+  display: grid;
+  gap: 14px;
+}
+#hadith-library > * {
+  margin: 0;
+  min-width: 0;
+}
+#app#app #hadith-library :is(ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app#app .hl-lead {
+  color: var(--e-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+#app#app .hl-heading {
+  margin: 26px 4px 10px;
+  color: var(--e-ink);
+  font-size: 19px;
+}
+#app#app .hl-search {
+  position: relative;
+}
+#app#app .hl-search svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--e-muted);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+#app#app .hl-search input {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding-inline: 42px 14px;
+  font-size: 16px;
+}
+#app#app .hl-count {
+  margin: -4px 4px 0;
+  color: var(--e-muted);
+  font-size: 14px;
+}
+#app#app .hl-count:empty,
+#hadith-results:empty,
+#app#app #hadith-action-status:empty {
+  display: none;
+}
+
+/* Two ways in that are not topics. */
+#app#app .hl-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+}
+#app#app .hl-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--e-radius-sm);
+  background: var(--e-tint);
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .hl-shortcut svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--e-accent);
+}
+#app#app .hl-shortcut :is(strong, small) {
+  display: block;
+}
+#app#app :is(.hl-shortcut, .hl-tile) strong {
+  font-size: 16px;
+  line-height: 1.3;
+}
+#app#app :is(.hl-shortcut, .hl-tile) small {
+  color: var(--e-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+#app#app .hl-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+}
+#app#app .hl-tile {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid var(--e-sep);
+  border-radius: var(--e-radius-sm);
+  background: var(--e-surface);
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .hl-tile svg {
+  width: 22px;
+  height: 22px;
+  margin-block-end: 8px;
+  color: var(--e-accent);
+}
+
+/* Lists read as one surface with hairlines between rows. */
+#app#app .hl-list {
+  overflow: hidden;
+  border: 1px solid var(--e-sep);
+  border-radius: var(--e-radius);
+  background: var(--e-surface);
+}
+#app#app .hl-list li + li {
+  border-block-start: 1px solid var(--e-sep);
+}
+#app#app .hl-row {
+  display: grid;
+  gap: 7px;
+  padding: 15px 16px;
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .hl-row-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+#app#app .hl-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  margin: 0;
+  color: var(--e-muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+#app#app .hl-topic {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+#app#app .hl-topic .hl-row-meta::after {
+  content: "";
+}
+#app#app .hl-grade {
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-weight: 650;
+}
+#app#app .hl-grade:not([data-level="s"]) {
+  background: var(--e-fill-strong);
+  color: var(--e-ink);
+}
+#app#app .hl-more {
+  width: 100%;
+  margin-block-start: 12px;
+}
+#app#app .hl-empty {
+  padding: 26px 18px;
+  color: var(--e-muted);
+  text-align: center;
+}
+@media (hover: hover) {
+  #app#app :is(.hl-row, .hl-tile, .hl-shortcut, .hl-chips a):hover {
+    background: var(--e-tint-strong);
+  }
+}
+
+#app#app .hl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#app#app .hl-chips [hidden] {
+  display: none;
+}
+#app#app .hl-chips :is(a, button) {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  width: auto;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--e-sep);
+  border-radius: 22px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font-size: 14.5px;
+  font-weight: 550;
+  line-height: 1.3;
+  text-decoration: none;
+}
+#app#app .hl-chips button {
+  color: var(--e-accent);
+}
+#app#app .hl-chips small {
+  display: inline;
+  margin: 0;
+  color: var(--e-muted);
+  font-size: 13px;
+}
+
+/* One hadith. */
+#app#app .hl-reader {
+  display: grid;
+  gap: 14px;
+}
+#app#app .hl-reader > .card,
+#app#app #hadith-idle > .card {
+  margin: 0;
+}
+#app#app #hadith-idle > .card {
+  margin-block-start: 14px;
+}
+#app#app .hl-text .guide-note {
+  margin: 14px 0 0;
+}
+#app#app .hl-text h2:not(.sr-only) {
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+#app#app .hl-arabic {
+  margin: 18px 0 0;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--e-sep);
+  color: var(--e-ink);
+  font-family: "Amiri Quran", "Amiri", serif;
+  font-size: calc(var(--arabic-size, 34px) * 0.74);
+  line-height: 2.05;
+  text-align: right;
+}
+#app#app .hl-translation p {
+  margin: 12px 0 0;
+  color: var(--e-ink);
+  font-size: 17px;
+  line-height: 1.65;
+}
+#app#app .hl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 16px;
+}
+#app#app .hl-actions .button,
+#app#app .hl-offline .button {
+  width: auto;
+  margin: 0;
+  gap: 8px;
+}
+#app#app :is(.hl-actions, .hl-offline) .button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#app#app .hl-actions [aria-pressed="true"] svg {
+  fill: currentColor;
+}
+#app#app .hl-explain h3,
+#app#app .hl-about h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+#app#app .hl-explain :is(p, li) {
+  color: var(--e-ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+#app#app .hl-explain p {
+  margin: 0 0 12px;
+}
+#app#app .hl-explain .hl-by {
+  margin: 0;
+  color: var(--e-muted);
+  font-size: 13.5px;
+}
+#app#app .hl-explain li {
+  position: relative;
+  padding: 0 0 10px 20px;
+}
+#app#app .hl-explain li::before {
+  content: "";
+  position: absolute;
+  inset: 11px auto auto 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--e-accent);
+}
+#app#app .hl-about dl > div {
+  padding: 10px 0;
+  border-block-end: 1px solid var(--e-sep);
+}
+#app#app .hl-about dt {
+  color: var(--e-muted);
+  font-size: 13.5px;
+}
+#app#app .hl-about dd {
+  color: var(--e-ink);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+#app#app .hl-about .hl-chips {
+  margin: 14px 0;
+}
+#app#app .hl-turn {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+#app#app .hl-turn .button {
+  width: auto;
+  margin: 0;
+}
+#app#app .hl-turn .small {
+  color: var(--e-muted);
+}
+
+#app#app .hl-offline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+#app#app .hl-offline > div {
+  flex: 1 1 220px;
+}
+#app#app .hl-offline p {
+  margin: 3px 0 0;
+}
+#app#app .hl-offline #save-hadith-status {
+  flex-basis: 100%;
+}
+#app#app .hl-ready {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+#app#app .hl-ready svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--e-accent);
+}
+#app#app .hl-details summary {
+  min-height: 28px;
+  color: var(--e-ink);
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#app#app .hl-details p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}

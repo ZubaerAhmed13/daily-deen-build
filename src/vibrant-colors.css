@@ -1,0 +1,294 @@
+/*
+ * Vibrant + elegant colour system, November 2026.
+ * Semantic colour roles, not a rainbow of competing surfaces.
+ * Text and icons retain visible labels and states; Qibla bearing,
+ * Qur'an playback, prayer calculations and all stored data are untouched.
+ */
+:root {
+  --v-emerald: #12664f;
+  --v-teal: #087f87;
+  --v-saffron: #d99524;
+  --v-coral: #df785f;
+  --v-lavender: #7864b5;
+  --v-ink: #17382f;
+  --v-paper: #fffdf8;
+  --v-mint-soft: #e6f5ec;
+  --v-mint-ink: #12664f;
+  --v-teal-soft: #e2f5f5;
+  --v-teal-ink: #07545d;
+  --v-gold-soft: #fff4de;
+  --v-gold-ink: #865111;
+  --v-coral-soft: #fff0eb;
+  --v-coral-ink: #9b413e;
+  --v-lavender-soft: #f1edfb;
+  --v-lavender-ink: #574392;
+  --v-focus: #a35e16;
+  --green: #12664f;
+  --gold: #bf842c;
+  --gg-forest: #12664f;
+  --gg-forest-hover: #087f71;
+  --gg-forest-deep: #113e36;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 7% 3%,
+      rgba(210, 239, 230, 0.55),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 95% 21%,
+      rgba(225, 232, 249, 0.38),
+      transparent 37%
+    ),
+    #faf9f5;
+}
+
+.topbar,
+body:has(.today-main) .topbar {
+  background: rgba(255, 253, 248, 0.97);
+  border-bottom-color: #d7e6dd;
+}
+
+.location-chip,
+body:has(.today-main) .location-chip {
+  border-color: #bedfd5;
+  background: var(--v-teal-soft);
+  color: var(--v-teal-ink);
+}
+
+.location-chip:hover {
+  border-color: #88c6bd;
+  background: #d7f0eb;
+}
+
+.brand-mark {
+  background: linear-gradient(150deg, #078a7d 0%, #106b58 54%, #123e38 100%);
+  color: #ffe4a4;
+  box-shadow: 0 7px 17px rgba(7, 100, 88, 0.2);
+}
+
+.sidebar nav a[aria-current] {
+  border-color: #c6e2d8;
+  background: linear-gradient(112deg, #ddf4e9, #eef9f2);
+  color: #125944;
+  box-shadow: inset 3px 0 0 #0b856d;
+}
+
+.sidebar nav a[aria-current] > svg {
+  color: #075e4d;
+}
+
+.sidebar nav a[href="#today"] > svg {
+  color: #12664f;
+  background: linear-gradient(155deg, #d9f4e3, #f1fbf4);
+}
+
+.sidebar nav a[href="#qibla"] > svg {
+  color: #07545d;
+  background: linear-gradient(155deg, #d9f1f3, #f1fbfb);
+}
+
+.sidebar nav a[href="#library"] > svg {
+  color: #574392;
+  background: linear-gradient(155deg, #e8e1fa, #f8f4ff);
+}
+
+.sidebar nav a[href="#dhikr"] > svg {
+  color: #9b413e;
+  background: linear-gradient(155deg, #fce2d9, #fff5ef);
+}
+
+.sidebar nav a[href="#settings"] > svg {
+  color: #865111;
+  background: linear-gradient(155deg, #ffedc8, #fff9eb);
+}
+
+body:has(.today-main) {
+  background:
+    radial-gradient(
+      ellipse at 7% 12%,
+      rgba(207, 237, 224, 0.7),
+      transparent 37%
+    ),
+    radial-gradient(
+      ellipse at 96% 48%,
+      rgba(227, 227, 251, 0.45),
+      transparent 48%
+    ),
+    #faf9f5;
+}
+
+.today-main {
+  --today-ink: var(--v-ink);
+  --today-pine: #145d4e;
+  --today-soft: var(--v-mint-soft);
+  --today-line: #dce9e1;
+  --today-gold: #b77c24;
+  --today-paper: var(--v-paper);
+}
+
+.today-main .page-heading h1 {
+  color: #143f34;
+}
+
+.today-main .today-hero {
+  border-color: #16786e;
+  background:
+    radial-gradient(
+      circle at 88% -10%,
+      rgba(248, 201, 118, 0.3),
+      transparent 36%
+    ),
+    radial-gradient(
+      circle at 30% 120%,
+      rgba(76, 195, 160, 0.26),
+      transparent 52%
+    ),
+    linear-gradient(117deg, #103c39 0%, #0a655a 56%, #09676b 100%);
+  box-shadow: 0 15px 30px rgba(8, 80, 72, 0.16);
+}
+
+.today-main .today-hero::after {
+  border-color: rgba(255, 226, 164, 0.42);
+}
+
+.today-main .today-hero .eyebrow {
+  color: #ffe6ac;
+}
+
+.today-main .today-hero h2,
+.today-main .today-hero .hero-time {
+  color: #fffdf8;
+}
+
+.today-main .today-hero p {
+  color: #e6f5ed;
+}
+
+.today-main .today-essentials .prayer-card {
+  border-color: #cfe6dc;
+  background: linear-gradient(180deg, #fffefa 0%, #fffdf8 100%);
+  box-shadow: 0 5px 20px rgba(13, 86, 71, 0.07);
+}
+
+.today-main .today-essentials .section-head h2 {
+  color: #145443;
+}
+
+.today-main .today-solar-disclosure > summary {
+  color: #116b66;
+}
+
+.today-main .today-solar-disclosure > summary > svg {
+  color: #a4671c;
+}
+
+.today-main .today-solar-disclosure .solar-panel,
+.today-main .today-solar-disclosure .sunrise-row {
+  border-color: #f0dfbe;
+  background: #fff9ed;
+}
+
+.today-main .today-source {
+  border-color: #dce7de;
+  background: #fffefa;
+}
+
+.today-main [data-continuation] .continuation-card {
+  border-color: #b9dfd5;
+  background: linear-gradient(140deg, #e8f6ee, #f8fcf7);
+}
+
+.today-main [data-continuation] .continuation-item {
+  border-color: #b9ded0;
+  background: #fffefa;
+}
+
+.today-main [data-continuation] .continuation-item strong {
+  color: #145744;
+}
+
+.today-main .home-widgets #customize-home {
+  border-color: #ddd0ee;
+  background: var(--v-lavender-soft);
+  color: var(--v-lavender-ink);
+}
+
+.today-main .home-widgets .daily-featured .daily-card {
+  border-color: #e9ddba;
+  background:
+    radial-gradient(
+      circle at 98% 0%,
+      rgba(250, 223, 166, 0.2),
+      transparent 33%
+    ),
+    #fffefa;
+}
+
+.today-main .home-widgets .daily-featured .quran-arabic {
+  color: #11684f;
+}
+
+.today-main .daily-more {
+  border-color: #d8d0ee;
+  background: linear-gradient(150deg, #fcfaff, #fffefa);
+}
+
+.today-main .daily-more > summary {
+  color: var(--v-lavender-ink);
+}
+
+.library-resume .continuation-card {
+  border-color: #bae0d5;
+  background: linear-gradient(140deg, #e7f6ed, #f7fdf8);
+}
+
+.settings-overview .settings-group:nth-child(1) .settings-item-icon {
+  border-color: #b9ded0;
+  background: linear-gradient(145deg, #d5f1e2, #eefaf1);
+  color: var(--v-mint-ink);
+}
+
+.settings-overview .settings-group:nth-child(2) .settings-item-icon {
+  border-color: #b9dfe1;
+  background: linear-gradient(145deg, #d5f0f3, #f0fbfc);
+  color: var(--v-teal-ink);
+}
+
+.settings-overview .settings-group:nth-child(3) .settings-item-icon {
+  border-color: #d8c9ed;
+  background: linear-gradient(145deg, #e8e1f9, #f8f4ff);
+  color: var(--v-lavender-ink);
+}
+
+@media (max-width: 700px) {
+  body:has(.today-main) .sidebar {
+    border-top-color: #c5e1d4;
+    background: rgba(255, 253, 248, 0.97);
+  }
+
+  body:has(.today-main) .sidebar nav a[aria-current] {
+    border-color: #b6d9cb;
+    background: linear-gradient(180deg, #dff5e8, #f1faf4);
+    box-shadow: inset 0 -3px 0 #087f71;
+  }
+
+  .today-main .today-hero {
+    box-shadow: 0 10px 24px rgba(8, 80, 72, 0.13);
+  }
+}
+
+@media (forced-colors: active) {
+  .today-main .today-hero {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .today-main .today-hero h2,
+  .today-main .today-hero .hero-time {
+    color: CanvasText;
+  }
+}

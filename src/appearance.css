@@ -1,0 +1,510 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One set of color roles for the app and the theme previews. */
+:root,
+[data-theme-option="jade"] {
+  --look-bg: #edf4ee;
+  --look-paper: #fffefa;
+  --look-ink: #18352b;
+  --look-muted: #50675b;
+  --look-tint: #dfefe5;
+  --look-line: #b7cdc0;
+  --look-primary: #145d46;
+  --look-on-primary: #fffefa;
+  --look-hero: #0c342d;
+  --look-hero-edge: #186350;
+  --look-highlight: #e9d498;
+}
+
+:is(:root[data-companion-theme="porcelain"], [data-theme-option="porcelain"]) {
+  --look-bg: #eef2f5;
+  --look-paper: #fff;
+  --look-ink: #202e39;
+  --look-muted: #506172;
+  --look-tint: #e6edf2;
+  --look-line: #b7c6d0;
+  --look-primary: #3d5364;
+  --look-on-primary: #fff;
+  --look-hero: #23343e;
+  --look-hero-edge: #496675;
+  --look-highlight: #d5f0fc;
+}
+
+:is(:root[data-companion-theme="dune"], [data-theme-option="dune"]) {
+  --look-bg: #f5ecde;
+  --look-paper: #fffaf1;
+  --look-ink: #352718;
+  --look-muted: #6a543c;
+  --look-tint: #f0e1ca;
+  --look-line: #ceb694;
+  --look-primary: #774724;
+  --look-on-primary: #fff8eb;
+  --look-hero: #432918;
+  --look-hero-edge: #7f4d2f;
+  --look-highlight: #f7dfaa;
+}
+
+:is(:root[data-companion-theme="aegean"], [data-theme-option="aegean"]) {
+  --look-bg: #eaf3f8;
+  --look-paper: #fbfdff;
+  --look-ink: #183144;
+  --look-muted: #425d72;
+  --look-tint: #ddecf6;
+  --look-line: #adc8d8;
+  --look-primary: #165776;
+  --look-on-primary: #f6fcff;
+  --look-hero: #0d3146;
+  --look-hero-edge: #1b637d;
+  --look-highlight: #c4f4ff;
+}
+
+:is(:root[data-companion-theme="plum"], [data-theme-option="plum"]) {
+  --look-bg: #241c29;
+  --look-paper: #312639;
+  --look-ink: #f4ebf6;
+  --look-muted: #d0bfd4;
+  --look-tint: #45344f;
+  --look-line: #8c7698;
+  --look-primary: #e6c5eb;
+  --look-on-primary: #281b2e;
+  --look-hero: #2d1836;
+  --look-hero-edge: #5a3b64;
+  --look-highlight: #f6d3f0;
+}
+
+:is(:root[data-companion-theme="midnight"], [data-theme-option="midnight"]) {
+  --look-bg: #111a25;
+  --look-paper: #192633;
+  --look-ink: #edf5ff;
+  --look-muted: #bacbdc;
+  --look-tint: #26384b;
+  --look-line: #6b879d;
+  --look-primary: #a9e1ef;
+  --look-on-primary: #102633;
+  --look-hero: #101f31;
+  --look-hero-edge: #294967;
+  --look-highlight: #c4f1ff;
+}
+
+:root[data-companion-tone="dark"] {
+  color-scheme: dark;
+  --look-alert: #f5c694;
+}
+:root[data-companion-tone="light"] {
+  --look-alert: #743b25;
+}
+
+/* Jade uses the established section colors. Other palettes share these surfaces. */
+:root[data-companion-theme]:not([data-companion-theme="jade"]) {
+  --green: var(--look-primary);
+  --paper: var(--look-paper);
+  --muted: var(--look-muted);
+  --border: var(--look-line);
+  --gg-ink: var(--look-ink);
+  --gg-forest: var(--look-primary);
+  --gg-forest-hover: var(--look-primary);
+  --gg-forest-deep: var(--look-ink);
+  --companion-ink: var(--look-ink);
+  --companion-line: var(--look-line);
+  --companion-paper: var(--look-paper);
+  color: var(--look-ink);
+  background: var(--look-bg);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"]) body {
+  color: var(--look-ink);
+  background: var(--look-bg);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"]) #app {
+  --section-ink: var(--look-primary);
+  --section-tint: var(--look-tint);
+  --section-line: var(--look-line);
+  --section-glow: var(--look-tint);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.sidebar, .topbar) {
+  border-color: var(--look-line);
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    .brand,
+    .sidebar nav a,
+    .sidebar-note,
+    footer,
+    .topbar-label,
+    .page-date
+  ) {
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  .brand-mark {
+  background: linear-gradient(150deg, var(--look-hero-edge), var(--look-hero));
+  color: var(--look-highlight);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  .sidebar
+  nav
+  a
+  > svg {
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  .sidebar
+  nav
+  a:is(:hover, [aria-current]) {
+  background: var(--look-tint);
+  color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    .card,
+    .settings-item,
+    .dua-entry,
+    .surah-link,
+    .name-card,
+    .letter-tile,
+    .reader-heading-compact,
+    .verse-card,
+    .study-verse,
+    .reader-verses,
+    .settings-page-heading,
+    .library-search-field,
+    .dua-search-field,
+    .dua-filters,
+    .dua-hub-heading,
+    .hadith-controls,
+    .guide-progress-card,
+    .guide-context,
+    .practice-recite,
+    .dua-reading-note,
+    .guide-lesson,
+    .guide-more,
+    .practice-shell,
+    .record-card,
+    .record-month,
+    .conversion-result,
+    .calendar-review,
+    .prayer-sound-card,
+    .offline-panel,
+    .update-banner,
+    .settings-save-bar,
+    .settings-nav-dialog
+  ),
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  #prayer-guide-app
+  .guide-section {
+  border-color: var(--look-line);
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    [data-library-detail] > .page-heading,
+    .location-chip,
+    .continuation-item,
+    .surah-index,
+    .verse-number,
+    .letter-preview,
+    .qibla-signal,
+    .guide-note,
+    .practice-card,
+    .record-toggle:not([aria-pressed="true"]),
+    .record-day,
+    .pill,
+    .saved-links a,
+    .setting-value,
+    .settings-toggle-row,
+    .dua-entry-topic,
+    .dua-entry[open] > summary,
+    .calendar-review,
+    .conversion-result,
+    .dua-entry > summary:hover,
+    .dua-quick-topics button:not([aria-pressed="true"]),
+    .reader-verses .verse-card.is-current-recitation
+  ) {
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.settings-item-icon, .prayer-sound-icon) {
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(h1, h2, h3, h4, strong, summary, legend, label, th) {
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    p,
+    small,
+    .small,
+    .eyebrow,
+    .page-date,
+    .translation-label,
+    .date-caption,
+    .source-line
+  ) {
+  color: var(--look-muted);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    a,
+    .quran-arabic,
+    .daily-name-arabic,
+    .qibla-place,
+    .qibla-help-link,
+    .section-head a,
+    .settings-back,
+    .location-chip,
+    .reader-verse-reference
+  ) {
+  color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea
+  ) {
+  border-color: var(--look-line);
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(input, select, textarea) {
+  accent-color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(input, textarea)::placeholder {
+  color: var(--look-muted);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    .button.secondary,
+    .text-button,
+    .settings-back,
+    .reader-follow-controls button,
+    .dua-filter-chip,
+    .today-main a.small,
+    .dua-search-field button
+  ) {
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    .button.primary,
+    [data-listen-surah],
+    .record-toggle[aria-pressed="true"],
+    .dua-quick-topics button[aria-pressed="true"]
+  ) {
+  border-color: var(--look-primary);
+  background: var(--look-primary);
+  color: var(--look-on-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.button.primary, [data-listen-surah], .record-toggle[aria-pressed="true"])
+  :is(strong, span, svg) {
+  background-color: transparent;
+  color: var(--look-on-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.hero, .guide-hero-card, .zakat-hero) {
+  border-color: var(--look-line);
+  background:
+    radial-gradient(ellipse at 88% 0%, #ffffff18, transparent 52%),
+    linear-gradient(125deg, var(--look-hero), var(--look-hero-edge));
+  color: #fffefa;
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.hero, .guide-hero-card, .zakat-hero)
+  :is(
+    h2,
+    p,
+    .hero-time,
+    .hero-location,
+    .eyebrow,
+    .guide-hero-kicker,
+    .zakat-kicker
+  ) {
+  color: #fffefa;
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.notice, .form-error, [role="alert"]):not(:empty) {
+  color: var(--look-alert);
+}
+
+:root[data-companion-tone="dark"]
+  #app
+  :is(
+    .notice,
+    .settings-toggle-row,
+    .settings-inline-details,
+    .settings-data-notes,
+    .today-solar-disclosure,
+    .sunrise-row,
+    .solar-panel,
+    .solar-grid > div,
+    .daily-more,
+    .reader-more-options,
+    .study-intro,
+    .search-result,
+    .letter-preview,
+    .topic-grid a,
+    .record-week,
+    .record-grid,
+    .record-cell,
+    .reminder-overview,
+    .reminder-lead-grid,
+    .record-days a,
+    .name-card
+  ),
+:root[data-companion-tone="dark"]
+  #app
+  #reminders-panel
+  :is(.reminder-prayers label, .reminder-custom-leads) {
+  border-color: var(--look-line);
+  background: var(--look-tint);
+}
+
+:root[data-companion-tone="dark"]
+  #app
+  :is(table, thead th, tbody td, tbody th, tr.selected-date) {
+  border-color: var(--look-line);
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+:root[data-companion-tone="dark"] #app :is(thead th, tr.selected-date > *) {
+  background: var(--look-tint);
+}
+
+:root[data-companion-tone="dark"] #app .simple-compass {
+  --qibla-ink: var(--look-ink);
+}
+
+:root[data-companion-tone="dark"] #app .simple-compass .live-dial {
+  background: radial-gradient(circle, var(--look-paper), var(--look-tint));
+  box-shadow: inset 0 0 0 4px var(--look-line);
+}
+
+:root[data-companion-tone="dark"]
+  #app
+  :is(.qibla-phone-marker, .qibla-arrow-caption) {
+  color: var(--look-ink);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :focus-visible {
+  outline-color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  .prayer-sound-now {
+  border-color: var(--look-line);
+  background: var(--look-paper);
+  color: var(--look-ink);
+}
+
+/* Local controls with explicit colors in the default section styles. */
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(
+    .today-solar-cue,
+    .daily-more-cue,
+    .record-weekdays,
+    .record-days a:not([aria-current="date"]) span,
+    #record-week,
+    .settings-toggle-row span,
+    #guide-progress-count,
+    #guide-status,
+    .practice-position-fraction
+  ) {
+  color: var(--look-muted);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  :is(.dua-quick-topics button:hover:not([aria-pressed="true"])) {
+  border-color: var(--look-line);
+  background: var(--look-tint);
+  color: var(--look-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  .record-days
+  a[aria-current="date"] {
+  border-color: var(--look-primary);
+  background: var(--look-primary);
+  color: var(--look-on-primary);
+}
+
+:root[data-companion-theme]:not([data-companion-theme="jade"])
+  #app
+  .record-days
+  a[aria-current="date"]
+  :is(strong, span) {
+  color: var(--look-on-primary);
+}

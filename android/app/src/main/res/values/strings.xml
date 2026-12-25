@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Daily Deen</string>
+    <string name="widget_next">Next prayer</string>
+    <string name="widget_today">Today’s prayers</string>
+    <string name="widget_empty">Open Daily Deen to set your city</string>
+    <string name="channel_adhan">Adhan</string>
+    <string name="channel_prayer">Prayer reminders</string>
+    <string name="channel_listening">Listening</string>
+    <string name="offline_title">No internet yet</string>
+    <string name="offline_text">Connect once to set up Daily Deen. After that it opens without internet.</string>
+    <string name="try_again">Try again</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="prayer0">Fajr</string>
+    <string name="prayer1">Dhuhr</string>
+    <string name="prayer2">Asr</string>
+    <string name="prayer3">Maghrib</string>
+    <string name="prayer4">Isha</string>
+    <string name="sample0" translatable="false">5:42</string>
+    <string name="sample1" translatable="false">12:24</string>
+    <string name="sample2" translatable="false">14:18</string>
+    <string name="sample3" translatable="false">16:35</string>
+    <string name="sample4" translatable="false">18:20</string>
+</resources>

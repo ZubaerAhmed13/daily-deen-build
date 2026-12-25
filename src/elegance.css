@@ -1,0 +1,913 @@
+/*
+ * Elegance layer · inspired by Apple's Golden Gate (macOS 27 / iOS 27) refinement of Liquid Glass.
+ *
+ * Principles
+ *  - Glass only for what floats (tab bar, top bar, save bars, player). Content stays on solid surfaces.
+ *  - One accent per theme, used sparingly; no per-section rainbow.
+ *  - One interface font; hierarchy from size and weight. Arabic and Bangla keep their own faces.
+ *  - Calm surfaces: hairlines, soft shadows, no decorative gradients, nothing nested twice.
+ *  - Respects Reduce Transparency, Increase Contrast and Reduce Motion.
+ * Every colour comes from the active theme's --look-* roles, so all six themes stay coherent.
+ */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --e-bg: var(--look-bg);
+  --e-surface: var(--look-paper);
+  --e-ink: var(--look-ink);
+  --e-muted: var(--look-muted);
+  --e-accent: var(--look-primary);
+  --e-on-accent: var(--look-on-primary);
+  --e-hero: var(--look-hero);
+  --e-hero-edge: var(--look-hero-edge);
+  --e-highlight: var(--look-highlight);
+  --e-tint: color-mix(in srgb, var(--e-accent) 10%, var(--e-surface));
+  --e-tint-strong: color-mix(in srgb, var(--e-accent) 18%, var(--e-surface));
+  --e-fill: color-mix(in srgb, var(--e-ink) 5%, var(--e-surface));
+  --e-fill-strong: color-mix(in srgb, var(--e-ink) 9%, var(--e-surface));
+  --e-field: color-mix(in srgb, var(--e-ink) 7%, transparent);
+  --e-field-hover: color-mix(in srgb, var(--e-ink) 10%, transparent);
+  --e-sep: color-mix(in srgb, var(--e-ink) 11%, transparent);
+  --e-sep-strong: color-mix(in srgb, var(--e-ink) 18%, transparent);
+  --e-glass: var(--e-surface);
+  --e-glass-edge: color-mix(in srgb, #fff 55%, transparent);
+  --e-shadow: 0 1px 2px rgb(16 24 20 / 4%), 0 6px 20px rgb(16 24 20 / 4%);
+  --e-shadow-float:
+    0 1px 1px rgb(16 24 20 / 5%), 0 10px 32px rgb(16 24 20 / 12%);
+  --e-radius: 20px;
+  --e-radius-sm: 14px;
+  --e-radius-xs: 11px;
+  --e-ease: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --e-blur: blur(22px) saturate(180%);
+}
+/* Jade keeps its identity but on a quieter, more neutral ground. */
+:root:not([data-companion-theme]),
+:root[data-companion-theme="jade"] {
+  --look-bg: #f3f4ef;
+  --look-paper: #fffffc;
+}
+:root[data-companion-tone="dark"] {
+  --e-fill: color-mix(in srgb, var(--e-ink) 8%, var(--e-surface));
+  --e-fill-strong: color-mix(in srgb, var(--e-ink) 13%, var(--e-surface));
+  --e-tint: color-mix(in srgb, var(--e-accent) 16%, var(--e-surface));
+  --e-tint-strong: color-mix(in srgb, var(--e-accent) 26%, var(--e-surface));
+  --e-sep: color-mix(in srgb, var(--e-ink) 14%, transparent);
+  --e-glass: var(--e-surface);
+  --e-glass-edge: color-mix(in srgb, #fff 12%, transparent);
+  --e-shadow: 0 1px 2px rgb(0 0 0 / 22%), 0 8px 24px rgb(0 0 0 / 18%);
+  --e-shadow-float: 0 1px 1px rgb(0 0 0 / 30%), 0 12px 36px rgb(0 0 0 / 40%);
+}
+html[lang="bn"] {
+  --font-ui:
+    "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+/* Route every legacy colour role to the theme so no screen gets its own palette. */
+:root,
+#app#app,
+#app#app [data-view] {
+  --green: var(--e-accent);
+  --gold: var(--e-accent);
+  --paper: var(--e-surface);
+  --muted: var(--e-muted);
+  --border: var(--e-sep);
+  --ink: var(--e-ink);
+  --gg-ink: var(--e-ink);
+  --gg-forest: var(--e-accent);
+  --gg-forest-hover: var(--e-accent);
+  --gg-forest-deep: var(--e-hero);
+  --gg-pale: var(--e-tint);
+  --gg-stroke: var(--e-sep);
+  --gg-gold-line: var(--e-sep);
+  --gg-focus: var(--e-accent);
+  --gg-radius: var(--e-radius-sm);
+  --gg-shadow: var(--e-shadow);
+  --gg-hover-shadow: var(--e-shadow);
+  --companion-ink: var(--e-ink);
+  --companion-line: var(--e-sep);
+  --companion-paper: var(--e-surface);
+  --companion-shadow: var(--e-shadow);
+  --companion-radius: var(--e-radius);
+  --section-ink: var(--e-accent);
+  --section-tint: var(--e-tint);
+  --section-line: var(--e-sep);
+  --section-glow: transparent;
+  --v-emerald: var(--e-accent);
+  --v-teal: var(--e-accent);
+  --v-saffron: var(--e-accent);
+  --v-coral: var(--e-accent);
+  --v-lavender: var(--e-accent);
+  --v-ink: var(--e-ink);
+  --v-paper: var(--e-surface);
+  --v-mint-soft: var(--e-tint);
+  --v-teal-soft: var(--e-tint);
+  --v-gold-soft: var(--e-tint);
+  --v-coral-soft: var(--e-tint);
+  --v-lavender-soft: var(--e-tint);
+  --v-mint-ink: var(--e-accent);
+  --v-teal-ink: var(--e-accent);
+  --v-gold-ink: var(--e-accent);
+  --v-coral-ink: var(--e-accent);
+  --v-lavender-ink: var(--e-accent);
+  --v-focus: var(--e-accent);
+}
+
+/* ---------- 2. Canvas and type ---------- */
+html,
+body,
+#app#app {
+  background: var(--e-bg);
+}
+body {
+  color: var(--e-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+#app#app .workspace,
+#app#app main {
+  background: none;
+}
+#app#app :is(h1, h2, h3, h4) {
+  font-family: var(--font-ui);
+  font-style: normal;
+}
+#app#app main h2 {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+#app#app main h3 {
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+:where(#app) .eyebrow {
+  color: var(--e-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+#app#app a {
+  color: var(--e-accent);
+}
+::selection {
+  background: var(--e-tint-strong);
+  color: var(--e-ink);
+}
+
+/* ---------- 3. Navigation: edge-to-edge sidebar, floating glass tab bar ---------- */
+#app#app .sidebar {
+  background: color-mix(in srgb, var(--e-surface) 82%, var(--e-bg));
+  border-right: 1px solid var(--e-sep);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#app#app .brand {
+  color: var(--e-ink);
+}
+#app#app .brand-mark {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+  border-radius: 13px;
+  box-shadow: none;
+}
+#app#app .sidebar nav a {
+  color: var(--e-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background-color 0.2s var(--e-ease);
+}
+/* Golden Gate tints sidebar symbols with the accent colour. */
+#app#app .sidebar nav a svg,
+#app#app .sidebar nav a :is(span, i) svg {
+  color: var(--e-accent);
+}
+#app#app .sidebar nav a:hover {
+  background: var(--e-fill);
+}
+#app#app .sidebar nav a[aria-current] {
+  background: var(--e-tint);
+  color: var(--e-accent);
+  font-weight: 650;
+  box-shadow: none;
+  border: 0;
+}
+#app#app .sidebar nav a[aria-current] :is(svg, span) {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#app#app .sidebar-note {
+  color: var(--e-muted);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+#app#app .sidebar-note span {
+  font-weight: 500;
+}
+#app#app .tiny-line {
+  background: var(--e-sep-strong);
+}
+
+/* Top bar: a quiet glass toolbar that stays with you. */
+#app#app .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--e-glass);
+  backdrop-filter: var(--e-blur);
+  -webkit-backdrop-filter: var(--e-blur);
+  border-bottom: 1px solid var(--e-sep);
+  box-shadow: none;
+}
+#app#app .topbar-label {
+  color: var(--e-muted);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+#app#app .location-chip {
+  background: var(--e-fill);
+  border: 0;
+  color: var(--e-ink);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: none;
+}
+#app#app .location-chip svg {
+  color: var(--e-accent);
+}
+#app#app .page-date {
+  display: none;
+}
+
+@media (width <= 700px) {
+  /* Floating capsule tab bar. */
+  #app#app .sidebar {
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    height: 66px;
+    padding: 5px;
+    border: 1px solid var(--e-glass-edge);
+    border-radius: 33px;
+    background: var(--e-glass);
+    backdrop-filter: var(--e-blur);
+    -webkit-backdrop-filter: var(--e-blur);
+    box-shadow: var(--e-shadow-float);
+    outline: 1px solid var(--e-sep);
+    outline-offset: 0;
+  }
+  #app#app .sidebar nav {
+    gap: 2px;
+    height: 100%;
+  }
+  #app#app .sidebar nav a {
+    min-height: 0;
+    height: 100%;
+    border-radius: 28px;
+    gap: 3px;
+    padding: 6px 2px;
+    color: var(--e-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  #app#app .sidebar nav a svg {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: currentColor;
+  }
+  #app#app .sidebar nav a[aria-current] {
+    color: var(--e-accent);
+    background: var(--e-tint);
+  }
+  #app#app .sidebar nav a:hover {
+    background: transparent;
+  }
+  #app#app .sidebar nav a[aria-current]:hover {
+    background: var(--e-tint);
+  }
+  /* Low specificity so pages with a save bar or open player keep their extra room. */
+  :where(#app) main {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+  #app#app .topbar {
+    padding: 10px 16px;
+  }
+}
+
+/* ---------- 4. Large titles ---------- */
+#app#app main > .page-heading {
+  background: none;
+  background-image: none;
+  min-height: 0;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 22px;
+  align-items: end;
+}
+#app#app .companion-heading {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 0;
+}
+#app#app .companion-heading::before,
+#app#app .companion-heading::after,
+#app#app .page-heading::before,
+#app#app .page-heading::after {
+  display: none;
+}
+#app#app .page-heading h1,
+#app#app main h1 {
+  font-family: var(--font-ui);
+  font-size: 34px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--e-ink);
+  max-width: none;
+}
+#app#app .library-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 2px;
+  color: var(--e-accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+/* The page title receives focus after navigation for screen readers;
+   it is not a control, so it shows no ring. */
+#app#app :is(h1, h2, h3)[tabindex="-1"]:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+/* One way back: Library tools already show "‹ Library" above the title. */
+#app#app main[data-library-detail] a[href="#library"]:not(.library-breadcrumb) {
+  display: none;
+}
+#app#app :is(.settings-back, .back-link) {
+  color: var(--e-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (width <= 700px) {
+  #app#app .page-heading h1,
+  #app#app main h1 {
+    font-size: 31px;
+  }
+  #app#app .page-heading {
+    margin-bottom: 16px;
+  }
+}
+
+/* ---------- 5. Surfaces ---------- */
+#app#app main :is(.card, .settings-group, .settings-card, .library-tile) {
+  background: var(--e-surface);
+  border: 1px solid var(--e-sep);
+  border-radius: var(--e-radius);
+  box-shadow: var(--e-shadow);
+  background-image: none;
+}
+#app#app main :is(.card, .settings-card)::before,
+#app#app main :is(.card, .settings-card)::after {
+  background-image: none;
+}
+/* Nothing is boxed twice. */
+#app#app
+  main
+  :is(.card, .settings-card, .settings-group)
+  :is(.card, .settings-card) {
+  border: 0;
+  box-shadow: none;
+  background: var(--e-fill);
+  border-radius: var(--e-radius-sm);
+}
+#app#app main :is(.notice, .has-notice, .update-banner, .zakat-alert) {
+  background: var(--e-tint);
+  border: 0;
+  border-radius: var(--e-radius-sm);
+  color: var(--e-ink);
+  box-shadow: none;
+}
+#app#app main hr {
+  border: 0;
+  border-top: 1px solid var(--e-sep);
+}
+#app#app main details {
+  border-top-color: var(--e-sep);
+}
+#app#app main summary {
+  color: var(--e-ink);
+  font-weight: 600;
+}
+#app#app footer {
+  color: var(--e-muted);
+  justify-content: center;
+  text-align: center;
+}
+#app#app footer span:first-child {
+  font-family: var(--font-ui);
+  font-weight: 650;
+  color: var(--e-ink);
+}
+@media (width <= 700px) {
+  #app#app main :is(.card, .settings-group, .settings-card, .library-tile) {
+    border-radius: 18px;
+  }
+  #app#app footer {
+    align-items: center;
+  }
+}
+
+/* ---------- 6. Controls ---------- */
+#app#app :is(.button, button.primary, a.primary) {
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-weight: 620;
+  letter-spacing: -0.005em;
+  transition:
+    transform 0.18s var(--e-ease),
+    background-color 0.2s var(--e-ease),
+    filter 0.2s var(--e-ease);
+}
+#app#app :is(.button.primary, button.primary, a.primary, .primary.button) {
+  background: var(--e-accent);
+  background-image: none;
+  color: var(--e-on-accent);
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+}
+#app#app :is(.button.primary, button.primary, a.primary):hover {
+  background: var(--e-accent);
+  filter: brightness(1.08);
+}
+#app#app :is(.button.secondary, .secondary.button, button.secondary) {
+  background: var(--e-tint);
+  background-image: none;
+  color: var(--e-accent);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+#app#app :is(.button.secondary, button.secondary):hover {
+  background: var(--e-tint-strong);
+}
+#app#app :is(.button, button):active:not(:disabled) {
+  transform: scale(0.97);
+}
+#app#app .text-button {
+  color: var(--e-accent);
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  box-shadow: none;
+}
+#app#app .text-button:hover {
+  text-decoration: underline;
+}
+#app#app :is(.pill, .verse-number) {
+  background: var(--e-tint);
+  color: var(--e-accent);
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Fields: filled, borderless, 16px so phones never zoom in. */
+#app#app
+  :is(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"],
+      [type="color"]
+    ),
+    select,
+    textarea
+  ) {
+  background-color: var(--e-field);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--e-ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  box-shadow: none;
+  transition:
+    background-color 0.2s var(--e-ease),
+    border-color 0.2s var(--e-ease);
+}
+#app#app
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select,
+    textarea
+  ):hover {
+  background-color: var(--e-field-hover);
+}
+#app#app
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select,
+    textarea
+  ):focus {
+  background-color: var(--e-surface);
+  border-color: var(--e-accent);
+}
+#app#app ::placeholder {
+  color: color-mix(in srgb, var(--e-muted) 85%, transparent);
+}
+#app#app
+  :is(
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="range"],
+    progress
+  ) {
+  accent-color: var(--e-accent);
+}
+#app#app label:not(.date-label, .check-label) {
+  color: var(--e-ink);
+  font-weight: 600;
+}
+
+/* Keyboard focus: one consistent ring in the theme accent. */
+#app#app
+  :is(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]:not(h1, h2, h3)
+  ):focus-visible {
+  outline: 3px solid var(--e-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* ---------- 7. Lists, tables and disclosure ---------- */
+#app#app main table {
+  font-variant-numeric: tabular-nums;
+}
+#app#app main :is(th, td) {
+  border-top: 1px solid var(--e-sep);
+}
+#app#app main thead {
+  background: var(--e-fill);
+}
+#app#app main thead th {
+  color: var(--e-muted);
+  font-weight: 600;
+}
+#app#app main .table-scroll {
+  border: 1px solid var(--e-sep);
+  border-radius: var(--e-radius-sm);
+  background: var(--e-surface);
+}
+#app#app main :is(.selected-date, tr[aria-current]) {
+  background: var(--e-tint);
+}
+
+/* ---------- 8. Today ---------- */
+#app#app .hero {
+  background: linear-gradient(
+    150deg,
+    var(--e-hero-edge) -10%,
+    var(--e-hero) 70%
+  );
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--e-shadow);
+}
+#app#app .hero :is(h2, .hero-time) {
+  color: #fff;
+  font-family: var(--font-ui);
+}
+#app#app .hero .hero-time {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+#app#app .hero .eyebrow,
+#app#app .hero .eyebrow.light {
+  color: var(--e-highlight);
+}
+#app#app .hero p {
+  color: rgb(255 255 255 / 82%);
+}
+#app#app .hero .arch {
+  display: none;
+}
+#app#app .sunrise-row {
+  background: var(--e-fill);
+  color: var(--e-ink);
+}
+#app#app .sunrise-row svg {
+  color: var(--e-accent);
+}
+/* Zakat: the calculator name sits as a quiet subtitle under the title. */
+
+/* Side notes: a soft fill, no coloured rule. */
+#app#app :is(.guide-note, .zakat-inline-help, .hadith-entry) {
+  background: var(--e-fill);
+  border: 0;
+  border-radius: var(--e-radius-sm);
+  color: var(--e-ink);
+}
+
+/* ---------- 9b. Feature interiors follow the theme ---------- */
+#app#app
+  :is(
+    .guide-info,
+    .guide-recitation,
+    .practice-words,
+    .rakah-strip span,
+    .record-days a,
+    .reminder-overview,
+    .solar-panel,
+    .qibla-explainer,
+    .import-review,
+    .conversion-result,
+    .letter-tile,
+    .name-card,
+    .surah-link,
+    .saved-links a,
+    .search-surahs a,
+    .continuation-item,
+    .prayer-shortcuts a
+  ) {
+  background: var(--e-fill);
+  background-image: none;
+  border-color: transparent;
+  color: var(--e-ink);
+  box-shadow: none;
+}
+#app#app nav.settings-grid {
+  background: transparent;
+}
+#app#app .record-days a[aria-current="date"],
+#app#app .letter-tile[aria-pressed="true"] {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+  outline: 0;
+}
+#app#app
+  :is(
+    .dua-quick-topics button,
+    .guide-jump button,
+    .dua-filters button,
+    .guide-topics a,
+    .record-toggle
+  ) {
+  background: var(--e-fill);
+  background-image: none;
+  border: 1px solid transparent;
+  color: var(--e-ink);
+  box-shadow: none;
+}
+#app#app
+  :is(
+    .dua-quick-topics button,
+    .guide-jump button,
+    .dua-filters button,
+    .record-toggle
+  ):is([aria-pressed="true"], [aria-current], .is-active) {
+  background: var(--e-accent);
+  color: var(--e-on-accent);
+}
+#app#app
+  :is(
+    .dua-entry-toggle,
+    .step-number,
+    .guide-step-count,
+    .guide-expand,
+    .dua-quick-play
+  ) {
+  background: var(--e-tint);
+  background-image: none;
+  border-color: transparent;
+  color: var(--e-accent);
+  box-shadow: none;
+}
+#app#app .button.secondary svg {
+  background: none;
+  border: 0;
+}
+
+#app#app .settings-back {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+#app#app :is(.reader-verses, .dua-hub-heading, details.guide-context) {
+  background: var(--e-surface);
+  background-image: none;
+  border-color: var(--e-sep);
+}
+#app#app main :is(.sunrise-row, .text-button) {
+  border-color: var(--e-sep);
+}
+#app#app main .text-button,
+#app#app main .sunrise-row {
+  border-color: transparent;
+}
+#app#app
+  main
+  :is(.card, .sunrise-row, .zakat-app, .today-essentials, .library-hub)
+  svg:not(.hero svg, [class*="hero"] svg, .primary svg) {
+  color: var(--e-accent);
+}
+
+#app#app main .check-label {
+  background: transparent;
+}
+#app#app #prayer-guide-app .practice-position-track span,
+#app#app main progress::-webkit-progress-value {
+  background: var(--e-accent);
+}
+#app#app .simple-compass .live-dial {
+  background: radial-gradient(circle, var(--e-surface) 53%, var(--e-fill) 100%);
+  border-color: var(--e-sep-strong);
+}
+
+#app#app .guide-start {
+  background: var(--e-highlight);
+  border-color: transparent;
+  color: var(--e-hero);
+  border-radius: 999px;
+}
+
+#app#app :is(.dua-search-field, .library-search-field) {
+  background: var(--e-field);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#app#app :is(.dua-search-field, .library-search-field):focus-within {
+  background: var(--e-surface);
+  border-color: var(--e-accent);
+}
+#app#app :is(.dua-search-field, .library-search-field) input {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Secondary text always uses the theme's tested muted colour, at full opacity. */
+#app#app
+  :is(
+    .today-solar-cue,
+    .library-intro,
+    #dua-count,
+    .guide-reference-heading > p,
+    .settings-page-heading > p,
+    .settings-card-heading p,
+    .qibla-help-facts dt
+  ) {
+  color: var(--e-muted);
+  opacity: 1;
+}
+#app#app .skip-link {
+  background: var(--e-surface);
+  color: var(--e-accent);
+}
+
+/* Settings: the heading sits above one list, with no second frame around both. */
+#app#app main .settings-group {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#app#app main nav.settings-grid {
+  background: var(--e-surface);
+  border: 1px solid var(--e-sep);
+  border-radius: 18px;
+  box-shadow: var(--e-shadow);
+  overflow: hidden;
+}
+#app#app main .settings-item {
+  border-radius: 0;
+}
+#app#app main .settings-item:focus-visible {
+  outline-offset: -3px;
+}
+#app#app main .settings-page-heading {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+/* Zakat: no ghost frame round the subtitle, no rainbow stripe, flat disclosures. */
+#app#app#app main .settings-card details {
+  background: none;
+}
+/* Today: a plain next-prayer block, with no decoration behind the time. */
+#app#app .today-hero::before,
+#app#app .today-hero::after {
+  display: none;
+}
+
+/* ---------- 9. Library and feature icons: one tint ---------- */
+#app#app
+  main
+  :is(
+    .tile-icon,
+    .settings-item-icon,
+    .settings-card-icon,
+    .companion-section-icon
+  ) {
+  background: var(--e-tint);
+  color: var(--e-accent);
+  border: 0;
+  box-shadow: none;
+}
+#app#app main :is(.tile-icon, .settings-item-icon, .settings-card-icon) svg {
+  color: var(--e-accent);
+}
+#app#app main :is(.settings-item) {
+  background: var(--e-surface);
+  background-image: none;
+  color: var(--e-ink);
+  box-shadow: none;
+}
+
+/* ---------- 10. Glass surfaces that float ---------- */
+#app#app :is(.settings-save-bar) {
+  background: var(--e-glass);
+  backdrop-filter: var(--e-blur);
+  -webkit-backdrop-filter: var(--e-blur);
+  border: 1px solid var(--e-glass-edge);
+  outline: 1px solid var(--e-sep);
+  box-shadow: var(--e-shadow-float);
+}
+
+/* ---------- 11. Accessibility preferences ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  #app#app :is(.topbar, .sidebar, .settings-save-bar) {
+    background: var(--e-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --e-sep: color-mix(in srgb, var(--e-ink) 45%, transparent);
+    --e-muted: var(--e-ink);
+  }
+  #app#app :is(.topbar, .sidebar, .settings-save-bar) {
+    background: var(--e-surface) !important;
+    backdrop-filter: none !important;
+  }
+  #app#app
+    :is(
+      input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="file"]
+      ),
+      select,
+      textarea
+    ) {
+    border-color: var(--e-sep);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app#app :is(.button, button, a, input, select) {
+    transition: none !important;
+  }
+  #app#app :is(.button, button):active:not(:disabled) {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  #app#app :is(.topbar, .sidebar) {
+    backdrop-filter: none;
+  }
+}
