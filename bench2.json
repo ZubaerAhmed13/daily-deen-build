@@ -1,0 +1,731 @@
+[
+ {
+  "notes": [
+   [
+    "germany",
+    503,
+    0
+   ],
+   [
+    "germany",
+    503,
+    0
+   ],
+   [
+    "germany",
+    200,
+    50
+   ],
+   [
+    "germany",
+    503,
+    0
+   ],
+   [
+    "germany",
+    200,
+    50
+   ],
+   [
+    "austria",
+    503,
+    0
+   ],
+   [
+    "austria",
+    200,
+    50
+   ],
+   [
+    "united-kingdom",
+    503,
+    0
+   ],
+   [
+    "united-kingdom",
+    200,
+    50
+   ],
+   [
+    "ireland",
+    503,
+    0
+   ],
+   [
+    "ireland",
+    200,
+    50
+   ]
+  ],
+  "skipped": {
+   "language": 87,
+   "no answer 429": 58,
+   "no photo": 2
+  },
+  "photos": 60,
+  "shown": 25,
+  "falseCalm": 0,
+  "clearShown": 21,
+  "missedOne": 0
+ },
+ {
+  "code": "6111035000058",
+  "name": "Eau minérale naturelle",
+  "lang": "en",
+  "read": 0,
+  "sure": 57,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "3046920029759",
+  "name": "Extra fine dark chocolate",
+  "lang": "en",
+  "read": 75,
+  "sure": 91,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5449000054227",
+  "name": "Coca-Cola Original Taste",
+  "lang": "en",
+  "read": 0,
+  "sure": 44,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "3017620422003",
+  "name": "Nutella",
+  "lang": "en",
+  "read": 0,
+  "sure": 75,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188112709",
+  "name": "Geröstete Mandel Ohne Zucker",
+  "lang": "de",
+  "read": 15,
+  "sure": 92,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "20724696",
+  "name": "Amandes décortiquées",
+  "lang": "en",
+  "read": 0,
+  "sure": 39,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5410041001204",
+  "name": "Tuc Original",
+  "lang": "en",
+  "read": 100,
+  "sure": 87,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "20995553",
+  "name": "Шоколад 85% какаова маса",
+  "lang": "en",
+  "read": 100,
+  "sure": 93,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "20267605",
+  "name": "Cashews",
+  "lang": "en",
+  "read": 100,
+  "sure": 92,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188110835",
+  "name": "Alpro Mandeldrink, Original 1L",
+  "lang": "de",
+  "read": 5,
+  "sure": 87,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "80176800",
+  "name": "Nutella",
+  "lang": "de",
+  "read": 0,
+  "sure": 61,
+  "shown": true,
+  "truth": "",
+  "found": "meat",
+  "falseCalm": false
+ },
+ {
+  "code": "20047238",
+  "name": "Nuts Royal",
+  "lang": "de",
+  "read": 90,
+  "sure": 74,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "4056489346357",
+  "name": "Boisson à l'amande, sans sucres",
+  "lang": "en",
+  "read": 7,
+  "sure": 88,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5449000131805",
+  "name": "Coca-Cola Zero Sugar",
+  "lang": "en",
+  "read": 68,
+  "sure": 78,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8410076801180",
+  "name": "Crunchy oats&honey",
+  "lang": "en",
+  "read": 94,
+  "sure": 74,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5000157024671",
+  "name": "Beanz in a rich tomato sauce",
+  "lang": "en",
+  "read": 100,
+  "sure": 86,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "54491472",
+  "name": "Cola",
+  "lang": "en",
+  "read": 100,
+  "sure": 87,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5449000131836",
+  "name": "Coca-Cola Zero 500ml",
+  "lang": "en",
+  "read": 0,
+  "sure": 63,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188125808",
+  "name": "Mango Ohne Zuckerzusatz",
+  "lang": "de",
+  "read": 55,
+  "sure": 56,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8076809545396",
+  "name": "Pesto con Rucola",
+  "lang": "de",
+  "read": 44,
+  "sure": 56,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8076809523547",
+  "name": "Pesto Rosso 200g",
+  "lang": "en",
+  "read": 88,
+  "sure": 68,
+  "shown": true,
+  "truth": "",
+  "found": "alcohol",
+  "falseCalm": false
+ },
+ {
+  "code": "5449000000996",
+  "name": "Coca-Cola Original",
+  "lang": "en",
+  "read": 0,
+  "sure": 38,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188119098",
+  "name": "Natur mit Kokosnuss",
+  "lang": "de",
+  "read": 15,
+  "sure": 50,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "3046920028721",
+  "name": "Dark absolute 99% cacao",
+  "lang": "en",
+  "read": 100,
+  "sure": 92,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "4014400400007",
+  "name": "Toffifee 15er",
+  "lang": "de",
+  "read": 31,
+  "sure": 71,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8076800195057",
+  "name": "Spaghetti Nº5",
+  "lang": "en",
+  "read": 100,
+  "sure": 92,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8000500082379",
+  "name": "Nutella",
+  "lang": "en",
+  "read": 0,
+  "sure": 61,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5449000000286",
+  "name": "Coca Cola",
+  "lang": "en",
+  "read": 0,
+  "sure": 62,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188115472",
+  "name": "Soyamilch",
+  "lang": "de",
+  "read": 100,
+  "sure": 86,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "20004132",
+  "name": "Chopped Tomatoes",
+  "lang": "en",
+  "read": 0,
+  "sure": 73,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8076802085738",
+  "name": "Rigatoni Penne Rigate Nº73",
+  "lang": "en",
+  "read": 0,
+  "sure": 80,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "6410500090014",
+  "name": "Knäckebrot mit Roggensauerteig",
+  "lang": "de",
+  "read": 0,
+  "sure": 64,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8076802085981",
+  "name": "Fusilli n.98",
+  "lang": "de",
+  "read": 0,
+  "sure": 92,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8410076481597",
+  "name": "Tortilla Nachos Original",
+  "lang": "en",
+  "read": 100,
+  "sure": 72,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "40897677",
+  "name": "Hafer Flocken Zart",
+  "lang": "de",
+  "read": 75,
+  "sure": 71,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "13356194",
+  "name": "SPICY CHICKEN & 'NDUJA PIZZA",
+  "lang": "en",
+  "read": 100,
+  "sure": 93,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "4056489254683",
+  "name": "Thunfisch im eigenen Saft",
+  "lang": "de",
+  "read": 0,
+  "sure": 45,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188115496",
+  "name": "Soja ohne Zucker",
+  "lang": "de",
+  "read": 100,
+  "sure": 84,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "4058172309250",
+  "name": "Magnesium",
+  "lang": "de",
+  "read": 0,
+  "sure": 40,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "20202392",
+  "name": "Brazil Nuts",
+  "lang": "en",
+  "read": 50,
+  "sure": 87,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "8076809513753",
+  "name": "Barilla PESTO alla GENOVESE",
+  "lang": "en",
+  "read": 64,
+  "sure": 85,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "3256540000698",
+  "name": "Pains au lait",
+  "lang": "en",
+  "read": 4,
+  "sure": 63,
+  "shown": true,
+  "truth": "fat",
+  "found": "fat",
+  "falseCalm": false
+ },
+ {
+  "code": "7622210578464",
+  "name": "Organic 70% Dark Chocolate Bar",
+  "lang": "en",
+  "read": 88,
+  "sure": 87,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "50457236",
+  "name": "Tomato Ketchup",
+  "lang": "en",
+  "read": 100,
+  "sure": 86,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "4056489366461",
+  "name": "Extra Dark 85% Cocoa",
+  "lang": "en",
+  "read": 100,
+  "sure": 82,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5025125000129",
+  "name": "JASON'S SOURDOUGH",
+  "lang": "en",
+  "read": 42,
+  "sure": 43,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188118121",
+  "name": "Fermentiertes Sojaprodukt, Ungesüßt",
+  "lang": "de",
+  "read": 13,
+  "sure": 87,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "90162602",
+  "name": "Red Bull Energy Drink",
+  "lang": "en",
+  "read": 95,
+  "sure": 80,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "7394376616228",
+  "name": "The original oat-ly barista edition oat drink",
+  "lang": "en",
+  "read": 92,
+  "sure": 46,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5034467000216",
+  "name": "Naked Organic Tofu",
+  "lang": "en",
+  "read": 75,
+  "sure": 84,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188127697",
+  "name": "Barista Hafer",
+  "lang": "de",
+  "read": 30,
+  "sure": 69,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5010003064744",
+  "name": "Seed Sensations Seven Seeds",
+  "lang": "en",
+  "read": 46,
+  "sure": 60,
+  "shown": true,
+  "truth": "fat",
+  "found": "fat",
+  "falseCalm": false
+ },
+ {
+  "code": "20416690",
+  "name": "Greek Style Natural Light 2% fat",
+  "lang": "en",
+  "read": 0,
+  "sure": 68,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "7622201693916",
+  "name": "Philadelphia Full fat soft cheese",
+  "lang": "en",
+  "read": 100,
+  "sure": 92,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5010265002911",
+  "name": "Dark Rye Crispbread",
+  "lang": "en",
+  "read": 100,
+  "sure": 83,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5010029000801",
+  "name": "Weetabix",
+  "lang": "en",
+  "read": 100,
+  "sure": 69,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5411188121213",
+  "name": "Greek Style Plain",
+  "lang": "en",
+  "read": 100,
+  "sure": 88,
+  "shown": true,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5059319030517",
+  "name": "Corn Flakes",
+  "lang": "en",
+  "read": 89,
+  "sure": 78,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "5201054017418",
+  "name": "Total 0% fat",
+  "lang": "en",
+  "read": 75,
+  "sure": 43,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ },
+ {
+  "code": "0680569854124",
+  "name": "Natural Thick And Creamy",
+  "lang": "en",
+  "read": 0,
+  "sure": 44,
+  "shown": false,
+  "truth": "",
+  "found": "",
+  "falseCalm": false
+ }
+]
