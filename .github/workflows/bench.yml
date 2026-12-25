@@ -1,0 +1,21 @@
+name: Label reading test
+on:
+  push:
+    branches: [bench]
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm i --no-save tesseract.js@7.0.0 sharp && node --experimental-strip-types bench/read.mjs
+      - if: always()
+        run: |
+          mkdir -p result && cd result && git init -q -b bench-result
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm result --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bench-result
