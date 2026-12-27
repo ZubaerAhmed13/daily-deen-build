@@ -5,6 +5,8 @@ const root = resolve("dist");
 const hosting = JSON.parse(await readFile("vercel.json", "utf8"));
 const types = {
   ".js": "text/javascript",
+  ".mjs": "text/javascript",
+  ".wasm": "application/wasm",
   ".css": "text/css",
   ".html": "text/html",
   ".json": "application/json",

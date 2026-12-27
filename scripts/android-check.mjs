@@ -281,7 +281,7 @@ const named = plan.days
   .flatMap(({ d, e }) => [...(d ?? []), ...(e ?? [])]);
 // The countdown never rests, so reading the Home Screen can need a few tries.
 let onHome = "";
-for (let i = 0; i < 6 && !onHome.includes("Isha"); i++) {
+for (let i = 0; i < 3 && !onHome.includes("Isha"); i++) {
   quietly(() => shell("rm -f /sdcard/ui.xml"));
   quietly(() => shell("uiautomator dump /sdcard/ui.xml"));
   onHome = quietly(() => shell("cat /sdcard/ui.xml")) ?? "";
