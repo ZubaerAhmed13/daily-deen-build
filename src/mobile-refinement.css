@@ -475,15 +475,6 @@
   color: var(--look-primary);
 }
 
-#app .today-main .daily-more {
-  border-color: var(--look-line);
-  background: var(--look-paper);
-}
-
-#app .today-main .daily-featured .quran-arabic {
-  line-height: 1.85;
-}
-
 @media (max-width: 700px) {
   #app .topbar {
     gap: 10px;

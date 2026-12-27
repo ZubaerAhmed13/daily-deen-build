@@ -92,37 +92,8 @@
     width: 42px;
   }
 }
-/* The daily ayah and dua sit in a card of their own already. */
-#app#app#app .home-widgets .daily-cards > .daily-card {
+#app#app :is(.dua-entry-body, #library-app) .verse-card {
   overflow: clip;
-  padding: 16px 18px 18px;
-}
-#app#app#app .home-widgets .daily-card > .section-head {
-  margin: 0 0 12px;
-}
-#app#app .daily-card > .study-verse {
-  margin: 0 -18px -18px;
-  overflow: clip;
-  border-radius: 0 0 var(--e-radius) var(--e-radius);
-}
-#app#app :is(.daily-card, .dua-entry-body, #library-app) .verse-card {
-  overflow: clip;
-}
-#app#app .daily-card .verse-card .quran-arabic {
-  margin: 14px 18px 8px;
-  line-height: 2.1;
-}
-#app#app .daily-card .verse-card .say {
-  margin: 0 18px 8px;
-}
-#app#app .daily-card .verse-card .verse-meaning {
-  margin: 0 18px 16px;
-}
-#app#app .daily-card .verse-tafsir {
-  margin: 0 12px 12px;
-}
-#app#app .daily-card .verse-number {
-  border-radius: 16px;
 }
 
 /* ---------- The mosque's times ---------- */
@@ -366,15 +337,6 @@
 #app#app .hl-text > .ayah-bar {
   margin: 0 -20px 14px;
   padding-left: 16px;
-}
-#app#app .daily-card > .picture-banner {
-  margin: 0 -18px;
-}
-#app#app .daily-card > .picture-banner + div {
-  padding-top: 14px;
-}
-#app#app .daily-card > .picture-banner + .study-verse {
-  padding-top: 0;
 }
 
 /* A hadith in a list: its picture, then the title over the grade. */

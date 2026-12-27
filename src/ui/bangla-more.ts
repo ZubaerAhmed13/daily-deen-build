@@ -6,7 +6,7 @@ const bnDigits = (text: string) =>
   text.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]!);
 
 export const MORE: Record<string, string> = {
-  "Not tracked": "লেখা হয়নি",
+  "Not set": "লেখা হয়নি",
   History: "হিসাব",
   Reminders: "স্মরণিকা",
   Sources: "উৎস",

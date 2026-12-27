@@ -1,75 +1,113 @@
-import { createWorker, OEM } from "tesseract.js";
 import { mend } from "./assess.ts";
+import type { Word } from "./reader.ts";
+import type { Ask, Tell } from "./reader-worker.ts";
 
 export interface Label {
   text: string;
-  /** How sure the reader is, from 0 to 100. */
+  /** How sure the reader is of the whole text, from 0 to 1. */
   sure: number;
+  /** The same for the line it read worst. */
+  weakest: number;
 }
-let reader: ReturnType<typeof createWorker> | null = null;
-let news: (done: number) => void = () => {};
+/** `loading` while the reader itself is still being fetched. */
+export type Progress = (done: number, loading: boolean) => void;
 
-/** The reader comes from this app itself and stays on the phone. */
-const start = () =>
-  (reader ??= createWorker(["deu", "eng"], OEM.LSTM_ONLY, {
-    workerPath: new URL("./ocr/7.0.0/worker.min.js", document.baseURI).href,
-    corePath: new URL(
-      "./ocr/7.0.0/tesseract-core-simd-lstm.wasm.js",
-      document.baseURI,
-    ).href,
-    langPath: new URL("./ocr/7.0.0", document.baseURI).href,
-    workerBlobURL: false,
-    logger: ({ status, progress }) =>
-      news(status === "recognizing text" ? 0.3 + progress * 0.7 : 0.1),
-  }).catch((error) => {
-    reader = null;
-    throw error;
-  }));
+interface Reader {
+  read(picture: ImageData, progress: Progress): Promise<Word[][]>;
+}
+const EAST =
+  /^Asia\/(?:Tokyo|Seoul|Taipei|Shanghai|Chongqing|Harbin|Urumqi|Hong_Kong|Macau|Macao|Singapore)$/;
+let reader: Promise<Reader> | null = null;
+let news: Progress = () => {};
+
+/** The reader comes from this app itself and works on the phone alone. */
+function start(): Promise<Reader> {
+  reader ??= new Promise<Reader>((resolve, reject) => {
+    const worker = new Worker(new URL("./reader-worker.ts", import.meta.url), {
+      type: "module",
+    });
+    const say = (message: Ask) => worker.postMessage(message);
+    const waiting = new Map<
+      number,
+      { resolve(lines: Word[][]): void; reject(error: Error): void }
+    >();
+    let count = 0;
+    const fail = (error: Error) => {
+      reader = null;
+      worker.terminate();
+      reject(error);
+      for (const one of waiting.values()) one.reject(error);
+    };
+    worker.onerror = ({ message }) => fail(Error(message));
+    worker.onmessage = ({ data }: MessageEvent<Tell>) => {
+      if ("job" in data) return;
+      if ("loading" in data) news(data.loading, true);
+      else if ("ready" in data)
+        resolve({
+          read: (picture, progress) =>
+            new Promise((resolve, reject) => {
+              news = progress;
+              const id = ++count;
+              waiting.set(id, { resolve, reject });
+              const { data, width, height } = picture;
+              say({ id, picture: { data, width, height } });
+            }),
+        });
+      else if (!("id" in data)) fail(Error(data.failed));
+      else if ("progress" in data) news(data.progress, false);
+      else {
+        const one = waiting.get(data.id);
+        waiting.delete(data.id);
+        if ("lines" in data) one?.resolve(data.lines);
+        else one?.reject(Error(data.failed));
+      }
+    };
+    say({
+      base: new URL("./ocr/pp5/", document.baseURI).href,
+      east: EAST.test(Intl.DateTimeFormat().resolvedOptions().timeZone),
+    });
+  });
+  return reader;
+}
 /** Fetched while the packet is being aimed at, so that reading starts at once. */
 export const prepare = () => void start().catch(() => {});
-
-/** Grey with full contrast, which helps dull or shaded packets. */
-function clearer(canvas: HTMLCanvasElement): HTMLCanvasElement {
-  const copy = document.createElement("canvas");
-  copy.width = canvas.width;
-  copy.height = canvas.height;
-  const context = copy.getContext("2d")!;
-  context.drawImage(canvas, 0, 0);
-  const image = context.getImageData(0, 0, copy.width, copy.height);
-  const { data } = image;
-  const count = new Uint32Array(256);
-  for (let i = 0; i < data.length; i += 4) {
-    const grey = (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8;
-    data[i] = grey;
-    count[grey]++;
-  }
-  const edge = (copy.width * copy.height) / 50;
-  let low = 0,
-    high = 255;
-  for (let sum = 0; low < 254 && (sum += count[low]) < edge; ) low++;
-  for (let sum = 0; high > low + 1 && (sum += count[high]) < edge; ) high--;
-  for (let i = 0; i < data.length; i += 4)
-    data[i] =
-      data[i + 1] =
-      data[i + 2] =
-        ((data[i] - low) * 255) / (high - low);
-  context.putImageData(image, 0, 0);
-  return copy;
+/** The same, but only when that needs no download. */
+export async function wake(): Promise<void> {
+  const kept = await caches.match(
+    new URL("./ocr/pp5/quick.onnx", document.baseURI).href,
+  );
+  if (kept) prepare();
 }
 
-/** Reads the words in a picture, twice where the first look was unsure. */
+/** The words as text, and how far they can be trusted. */
+export function toLabel(lines: Word[][]): Label {
+  let sum = 0;
+  let count = 0;
+  let weakest = 1;
+  for (const line of lines) {
+    let [own, long] = [0, 0];
+    for (const { text, sure } of line) {
+      own += sure * text.length;
+      long += text.length;
+    }
+    sum += own;
+    count += long;
+    // A stray mark at the edge is no line of the list.
+    if (long > 11) weakest = Math.min(weakest, own / long);
+  }
+  const text = lines
+    .map((line) => line.map(({ text }) => text).join(" "))
+    .join("\n");
+  return { text: mend(text), sure: count ? sum / count : 0, weakest };
+}
+
 export async function readLabel(
   canvas: HTMLCanvasElement,
-  progress: (done: number) => void,
+  progress: Progress,
 ): Promise<Label> {
   news = progress;
-  const worker = await start();
-  const read = async (picture: HTMLCanvasElement): Promise<Label> => {
-    const { data } = await worker.recognize(picture);
-    return { text: mend(data.text), sure: data.confidence };
-  };
-  const first = await read(canvas);
-  if (first.sure >= 88) return first;
-  const second = await read(clearer(canvas));
-  return second.sure > first.sure ? second : first;
+  const picture = canvas
+    .getContext("2d", { willReadFrequently: true })!
+    .getImageData(0, 0, canvas.width, canvas.height);
+  return toLabel(await (await start()).read(picture, progress));
 }

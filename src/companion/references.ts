@@ -117,8 +117,8 @@ export async function mountReferences(host: HTMLElement): Promise<void> {
     card(
       L("Halal check", "হালাল যাচাই"),
       text(
-        `Products: ${out("https://world.openfoodfacts.org", "Open Food Facts")}, entered by volunteers, under the ${out("https://opendatacommons.org/licenses/odbl/1-0/", "Open Database License")}. Photos: their contributors, ${out("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0")}.`,
-        `পণ্যের তথ্য: ${out("https://world.openfoodfacts.org", "Open Food Facts")}, স্বেচ্ছাসেবকদের দেওয়া, ${out("https://opendatacommons.org/licenses/odbl/1-0/", "Open Database License")}। ছবি: অবদানকারীদের, ${out("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0")}।`,
+        `Products: ${out("https://world.openfoodfacts.org", "Open Food Facts")}, entered by volunteers, under the ${out("https://opendatacommons.org/licenses/odbl/1-0/", "Open Database License")}. Photos: their contributors, ${out("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0")}. Products missing there: ${out("https://fdc.nal.usda.gov", "USDA FoodData Central")} and the ${out("https://www.foodsafetykorea.go.kr", "Ministry of Food and Drug Safety, South Korea")}.`,
+        `পণ্যের তথ্য: ${out("https://world.openfoodfacts.org", "Open Food Facts")}, স্বেচ্ছাসেবকদের দেওয়া, ${out("https://opendatacommons.org/licenses/odbl/1-0/", "Open Database License")}। ছবি: অবদানকারীদের, ${out("https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 3.0")}। সেখানে না থাকলে: ${out("https://fdc.nal.usda.gov", "USDA FoodData Central")} ও ${out("https://www.foodsafetykorea.go.kr", "দক্ষিণ কোরিয়ার খাদ্য ও ঔষধ মন্ত্রণালয়")}।`,
       ) +
         text(
           `Doubtful E-numbers: ${out("https://isomer-user-content.by.gov.sg/48/15766cc5-7b0d-4df0-938e-e61f1cb2b91e/FOOD%20ADDITIVE%20LISTING%205.pdf", "Muis, Singapore")}. Carmine: allowed by ${out("https://halalmui.org/en/mui-cochineal-fatwa-decision-taken-from-the-opinions-of-many-experts/", "MUI, Indonesia")}, forbidden by the State Mufti of Brunei. No scholar has reviewed this app’s list yet.`,
@@ -132,8 +132,8 @@ export async function mountReferences(host: HTMLElement): Promise<void> {
     `<section class="rf-letter" aria-label="${L("A few words for you", "আপনার জন্য কিছু কথা")}">
       <h2>${L("Assalamu alaikum, dear reader", "আসসালামু আলাইকুম, প্রিয় পাঠক")}</h2>
       <p>${L("Thank you for spending a part of your day here. May Allah accept your prayers and your good deeds, put peace in your heart, and make every difficulty easy for you. May He bless you, your parents and everyone you love, and gather us all in Jannah.", "দিনের একটু সময় এখানে কাটানোর জন্য আপনাকে ধন্যবাদ। আল্লাহ আপনার সালাত ও সব ভালো কাজ কবুল করুন, আপনার অন্তরে শান্তি দিন এবং আপনার প্রতিটি কষ্ট সহজ করে দিন। তিনি আপনাকে, আপনার মা-বাবাকে ও আপনার সব প্রিয়জনকে বরকত দিন এবং আমাদের সবাইকে জান্নাতে একত্র করুন।")}</p>
-      <p>${L("If this app has helped you, just pray for me and my family.", "এই অ্যাপ আপনার উপকারে এলে শুধু আমার ও আমার পরিবারের জন্য দোয়া করবেন।")}</p>
-      <p class="rf-signed"><strong>Zubaer Ahmed</strong><small>${L("Made with Claude", "Claude-এর সাহায্যে তৈরি")}</small></p>
+      <p>${L("If this app has helped you, just pray for us and our families.", "এই অ্যাপ আপনার উপকারে এলে শুধু আমাদের ও আমাদের পরিবারের জন্য দোয়া করবেন।")}</p>
+      <p class="rf-signed"><strong>${L("Daily Deen team", "ডেইলি দ্বীন টিম")}</strong><small>${L("Made with Claude", "Claude-এর সাহায্যে তৈরি")}</small></p>
     </section>`,
   ].join("");
 }

@@ -1,6 +1,6 @@
 import { offlineWorkerSource } from "./src/offline/worker-source.ts";
 import { reminderWorkerSource } from "./src/reminders/worker-source.ts";
-import { defineConfig } from "vite";
+import { defaultClientConditions, defineConfig } from "vite";
 import type { Plugin } from "vite";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
@@ -75,4 +75,15 @@ function offlineShell(): Plugin {
     },
   };
 }
-export default defineConfig({ base: "./", plugins: [offlineShell()] });
+export default defineConfig({
+  base: "./",
+  plugins: [offlineShell()],
+  // The photo reader's engine comes from public/ocr/ on first use; without
+  // this it would also be copied into the offline install.
+  resolve: {
+    conditions: ["onnxruntime-web-use-extern-wasm", ...defaultClientConditions],
+  },
+  worker: { format: "es" },
+  // Known from the start, so the development page never reloads for it.
+  optimizeDeps: { include: ["onnxruntime-web/wasm"] },
+});

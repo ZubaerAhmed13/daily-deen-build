@@ -375,26 +375,13 @@ const startsWith = (word: string) =>
 const CASES = ["ের", "র", "ে", "কে", "য়ের"].map((end) => fold(end)).join("|");
 const escape = (word: string) => word.replace(/[\\^$.*+?()[\]{}|/-]/g, "\\$&");
 
-export async function offlineState(language: Language) {
-  const edition = (await manifest()).languages[language];
-  return store.state([
-    edition.list,
-    ...edition.parts,
-    ...(await manifest()).sounds,
-  ]);
-}
-export async function saveOffline(
-  language: Language,
-  progress: (done: number, total: number) => void,
-  signal: AbortSignal,
-): Promise<void> {
+/** Keeps every hadith in one language on the device, ready without internet. */
+export async function keepAll(language: Language): Promise<void> {
   const { languages, sounds } = await manifest();
   const files = ({ list, parts }: Edition) => [list, ...parts];
   await store.saveAll(
     [...files(languages[language]), ...sounds],
     [...Object.values(languages).flatMap(files), ...sounds],
-    progress,
-    signal,
   );
 }
 

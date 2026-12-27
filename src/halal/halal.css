@@ -454,6 +454,25 @@
   color: var(--e-muted);
 }
 
+#app#app .halal-name {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: var(--e-muted);
+  font-size: 0.875rem;
+}
+#app#app .halal-name input {
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--e-sep-strong);
+  border-radius: 14px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 1rem;
+}
 #app#app .halal-source {
   display: inline-flex;
   align-items: center;

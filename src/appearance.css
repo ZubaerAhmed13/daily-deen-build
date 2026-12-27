@@ -283,7 +283,6 @@
   :is(
     a,
     .quran-arabic,
-    .daily-name-arabic,
     .qibla-place,
     .qibla-help-link,
     .section-head a,
@@ -396,7 +395,6 @@
     .sunrise-row,
     .solar-panel,
     .solar-grid > div,
-    .daily-more,
     .reader-more-options,
     .study-intro,
     .search-result,
@@ -463,7 +461,6 @@
   #app
   :is(
     .today-solar-cue,
-    .daily-more-cue,
     .record-weekdays,
     .record-days a:not([aria-current="date"]) span,
     #record-week,

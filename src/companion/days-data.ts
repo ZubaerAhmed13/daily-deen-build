@@ -29,6 +29,7 @@ const KINDS: Record<string, Kind> = {
   friday: {
     id: "friday",
     title: ["Jumu‘ah (Friday)", "জুমার দিন"],
+    short: ["Jumu‘ah", "জুমা"],
     about: [
       "The best day the sun rises upon. Bathe and go early to the Friday prayer.",
       "সূর্য ওঠা দিনগুলোর মধ্যে সেরা দিন। গোসল করে আগে আগে জুমায় যান।",

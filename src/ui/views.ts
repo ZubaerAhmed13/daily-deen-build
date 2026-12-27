@@ -11,6 +11,7 @@ import { getSchedule, nextPrayer, skyPhase } from "../core/prayers.ts";
 import { daySpans, nightTimes, spanNow } from "../core/prayer-now.ts";
 import type { Rest, Span } from "../core/prayer-now.ts";
 import { esc, icon } from "./shared.ts";
+import { momentOf, momentTile } from "./today-moment.ts";
 import { L, locale } from "../core/language.ts";
 const arabic = {
   fajr: "الفجر",
@@ -104,7 +105,6 @@ export function todayView(
   date: string,
   now: Date,
   confirmed = true,
-  readingPlace: string | null = null,
   halal = "",
 ): string {
   let day = null,
@@ -156,16 +156,10 @@ export function todayView(
        ? `<div class="empty"><h3>Times unavailable for this date.</h3><p>${esc(error)}</p></div>`
        : '<div class="empty"><h3>No published times for this date.</h3><a class="button secondary" href="#settings/prayer">Review source</a></div>'
  }${missing ? '<p class="notice">Some solar events are unavailable at this location and date. Follow your community’s high-latitude guidance or import its timetable; unavailable times are not estimated.</p>' : ""}${confirmed ? `<div class="prayer-foot"><a href="#tracker/${esc(date)}"><span><span id="record-summary"></span><span class="sr-only"> · ${L("Prayer history", "সালাতের হিসাব")}</span></span>${icon("chevron-right")}</a></div><p id="record-status" role="status" aria-live="polite" class="small"></p>` : ""}</section>
- ${halal}</div><nav class="quick" aria-label="${L("Daily shortcuts", "দৈনন্দিন শর্টকাট")}">${[
-   [
-     readingPlace ? `quran/${readingPlace.replace(":", "/")}` : "quran",
-     readingPlace
-       ? L(`Qur’an ${readingPlace}`, `কুরআন ${readingPlace}`)
-       : L("Qur’an", "কুরআন"),
-     "book",
-   ],
-   ["adhkar", L("Adhkar", "যিকির"), "sun"],
+ </div><a class="ask-line" href="#ask">${icon("search")}<span>${L("What do you need help with?", "কোন বিষয়ে সাহায্য দরকার?")}</span></a><div class="now-tiles">${halal}${momentTile(momentOf(now, day?.events ?? [], new Date(date + "T12:00Z").getUTCDay() === 5), !halal)}</div><nav class="quick" aria-label="${L("Daily shortcuts", "দৈনন্দিন শর্টকাট")}">${[
    ["duas", L("Duas", "দোয়া"), "duas"],
+   ["hadith", L("Hadith", "হাদিস"), "scroll-text"],
+   ["names", L("99 names", "৯৯ নাম"), "star"],
    ["guide", L("Learn to pray", "সালাত শিখুন"), "guide"],
  ]
    .map(

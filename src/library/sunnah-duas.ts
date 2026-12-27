@@ -1,6 +1,7 @@
 import type { DuaCategory } from "./duas.ts";
 import { HADITH_IDS } from "../hadith/links.ts";
 import { EVERYDAY_SUNNAH_DUAS } from "./sunnah-duas-everyday.ts";
+import { LIFE_SUNNAH_DUAS } from "./sunnah-duas-life.ts";
 import { MORE_SUNNAH_DUAS } from "./sunnah-duas-more.ts";
 
 /**
@@ -317,6 +318,7 @@ export const SUNNAH_DUAS: SunnahDua[] = [
   },
   ...MORE_SUNNAH_DUAS,
   ...EVERYDAY_SUNNAH_DUAS,
+  ...LIFE_SUNNAH_DUAS,
 ];
 
 /** Local-only favourite state, independent of Qur'an verse bookmarks. */

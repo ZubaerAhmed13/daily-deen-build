@@ -1,0 +1,394 @@
+/* ---------- The first minutes: language, place, adhan ---------- */
+dialog.welcome {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px)
+    max(22px, calc(50vw - 220px)) calc(env(safe-area-inset-bottom, 0px) + 22px);
+  border: 0;
+  background: var(--look-bg, #f3f4ee);
+  color: var(--e-ink);
+}
+dialog.welcome::backdrop {
+  background: var(--look-bg, #f3f4ee);
+}
+.welcome :is(h1, h2),
+.tour h2 {
+  font-weight: 750;
+}
+.welcome :is(h1, h2):is(:focus, :focus-visible),
+.tour h2:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+.welcome-hello {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  min-height: 260px;
+  text-align: center;
+}
+.welcome-hello img {
+  border-radius: 28px;
+  box-shadow: var(--e-shadow);
+}
+.welcome .welcome-salam {
+  margin: 26px 0 0;
+  font:
+    400 2.1rem/1.6 "Amiri Quran",
+    "Amiri",
+    serif;
+  color: var(--e-accent);
+}
+.welcome-hello h1 {
+  margin: 4px 0 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+.welcome-actions {
+  display: grid;
+  gap: 12px;
+}
+.welcome-actions h2 {
+  margin: 0 0 2px;
+  color: var(--e-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+.welcome-actions .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  font-size: 1.0625rem;
+}
+.welcome-actions .button[hidden] {
+  display: none;
+}
+.welcome-actions .button svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+}
+/* The same flat, round buttons as on the pages. */
+.welcome-actions .button.button,
+.tour-card .button.button {
+  border: 1px solid var(--e-sep-strong, var(--e-sep));
+  border-radius: 999px;
+  background: var(--e-surface);
+  box-shadow: none;
+  color: var(--e-accent);
+  font-weight: 650;
+  text-shadow: none;
+}
+.welcome-actions .button.button.primary,
+.tour-card .button.button.primary {
+  border-color: transparent;
+  background: var(--e-accent);
+  color: var(--e-surface);
+}
+.welcome-actions .button:disabled {
+  opacity: 0.6;
+}
+.welcome-language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 66px;
+  margin: 0;
+  padding: 0 20px 0 24px;
+  border: 1px solid var(--e-sep-strong, var(--e-sep));
+  border-radius: 20px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--e-shadow);
+}
+.welcome-language:active {
+  transform: scale(0.985);
+}
+.welcome-language svg {
+  width: 22px;
+  height: 22px;
+  color: var(--e-accent);
+}
+.welcome-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+.welcome-back {
+  position: absolute;
+  left: -8px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--e-sep);
+  border-radius: 50%;
+  background: var(--e-surface);
+  color: var(--e-accent);
+  cursor: pointer;
+}
+.welcome-back svg {
+  width: 22px;
+  height: 22px;
+}
+.welcome-dots {
+  display: inline-flex;
+  gap: 7px;
+}
+.welcome-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--e-ink);
+  opacity: 0.18;
+  transition:
+    width 0.2s,
+    opacity 0.2s;
+}
+.welcome-dots i[data-on] {
+  width: 22px;
+  background: var(--e-accent);
+  opacity: 1;
+}
+.welcome-picture {
+  flex: 0 1 auto;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: var(--e-shadow);
+}
+.welcome-picture svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.welcome-words {
+  flex: 1 0 auto;
+  text-align: center;
+}
+.welcome-words h1 {
+  margin: 6px 0 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.welcome-words p {
+  margin: 10px 0 0;
+  color: var(--e-muted);
+  font-size: 1.0625rem;
+  text-wrap: balance;
+}
+.welcome-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--e-ink);
+  text-align: center;
+}
+.welcome-status:empty {
+  display: none;
+}
+.welcome[data-search] .welcome-picture {
+  display: none;
+}
+.welcome[data-search] .welcome-words {
+  flex: 0 0 auto;
+}
+.welcome-find {
+  flex: 1 0 auto;
+}
+.welcome-find > span {
+  position: relative;
+  display: block;
+}
+.welcome-find > span svg {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 20px;
+  height: 20px;
+  color: var(--e-muted);
+}
+.welcome-find input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 16px 0 50px;
+  border: 1px solid var(--e-sep-strong, var(--e-sep));
+  border-radius: 18px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+.welcome-cities {
+  display: grid;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--e-surface);
+}
+.welcome-cities button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--e-sep);
+  background: none;
+  color: var(--e-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.welcome-cities button:last-child {
+  border-bottom: 0;
+}
+.welcome-cities svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--e-accent);
+}
+.welcome-later,
+.tour-skip {
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--e-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.welcome :is(button, input):focus-visible,
+.tour button:focus-visible {
+  outline: 3px solid var(--look-highlight, var(--e-accent));
+  outline-offset: 2px;
+}
+
+/* ---------- A look around ---------- */
+dialog.tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+dialog.tour::backdrop {
+  background: none;
+}
+.tour-light {
+  position: fixed;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 3px var(--look-highlight, #e2b64c),
+    0 0 0 200vmax rgb(8 22 20 / 66%);
+  transition:
+    left 0.28s var(--e-ease, ease),
+    top 0.28s var(--e-ease, ease),
+    width 0.28s var(--e-ease, ease),
+    height 0.28s var(--e-ease, ease);
+}
+.tour-card {
+  position: fixed;
+  right: 16px;
+  left: 16px;
+  box-sizing: border-box;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--e-surface);
+  color: var(--e-ink);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
+}
+.tour-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.tour-card p {
+  margin: 6px 0 0;
+  color: var(--e-muted);
+}
+.tour-card > div {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.tour-card .tour-skip {
+  justify-self: start;
+  padding: 0 8px 0 0;
+  white-space: nowrap;
+}
+.tour-card .button {
+  justify-self: end;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 20px;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+@media (max-height: 640px) {
+  .welcome-picture svg {
+    max-height: 26vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-light,
+  .welcome-dots i {
+    transition: none;
+  }
+}
+@media (max-width: 350px) {
+  .tour-card .welcome-dots {
+    gap: 4px;
+  }
+  .tour-card .welcome-dots i {
+    width: 6px;
+    height: 6px;
+  }
+  .tour-card .welcome-dots i[data-on] {
+    width: 14px;
+  }
+}

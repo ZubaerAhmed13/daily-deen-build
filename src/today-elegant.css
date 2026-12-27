@@ -107,8 +107,7 @@ body:has(.today-main) .location-chip {
 }
 
 .today-main .today-essentials .prayer-card,
-.today-main [data-continuation] .continuation-card,
-.today-main .home-widgets .daily-featured .daily-card {
+.today-main [data-continuation] .continuation-card {
   border: 1px solid var(--today-line);
   border-radius: 20px;
   background: var(--today-paper);
@@ -125,9 +124,7 @@ body:has(.today-main) .location-chip {
 }
 
 .today-main .today-essentials .section-head h2,
-.today-main [data-continuation] .continuation-card h2,
-.today-main .home-widgets > .section-head h2,
-.today-main .home-widgets .daily-card h3 {
+.today-main [data-continuation] .continuation-card h2 {
   font-family: var(--font-ui);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -139,8 +136,7 @@ body:has(.today-main) .location-chip {
   margin: 0 0 5px;
 }
 
-.today-main .today-essentials .prayer-shortcuts a,
-.today-main .home-widgets .daily-card .section-head a {
+.today-main .today-essentials .prayer-shortcuts a {
   color: var(--today-pine);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -235,64 +231,6 @@ body:has(.today-main) .location-chip {
   letter-spacing: 0.1em;
 }
 
-.today-main .home-widgets {
-  margin-top: 20px;
-}
-
-.today-main .home-widgets > .section-head h2 {
-  margin-bottom: 0;
-  font-size: 23px;
-}
-
-.today-main .home-widgets #customize-home {
-  min-height: 42px;
-  border: 1px solid #dfebde;
-  border-radius: 11px;
-  background: #f2f6ee;
-  color: #24543e;
-  font-weight: 600;
-}
-
-.today-main .home-widgets .daily-featured .daily-card {
-  padding: 21px 22px;
-}
-
-.today-main .home-widgets .daily-card .section-head h3 {
-  font-size: 20px;
-  margin-bottom: 2px;
-}
-
-.today-main .home-widgets .daily-featured .quran-arabic {
-  padding: 6px 2px;
-  color: #23543e;
-  font-size: 1.8rem;
-  line-height: 2;
-  text-align: start;
-}
-
-.today-main .daily-more {
-  border: 1px solid #e0e8dd;
-  border-radius: 15px;
-  background: #fffefa;
-  box-shadow: 0 2px 12px rgba(25, 58, 43, 0.025);
-}
-
-.today-main .daily-more > summary {
-  min-height: 59px;
-  padding: 13px 17px;
-  color: #315c46;
-  font-weight: 650;
-}
-
-.today-main .daily-more-cue {
-  color: #65776a;
-}
-
-.today-main .daily-more .daily-card {
-  border: 1px solid #e5eae1;
-  background: #fffefa;
-}
-
 @media (max-width: 700px) {
   body:has(.today-main) .sidebar {
     border-top-color: #dfe6dc;
@@ -338,14 +276,6 @@ body:has(.today-main) .location-chip {
 
   .today-main [data-continuation] .continuation-card {
     padding: 16px;
-  }
-
-  .today-main .home-widgets .daily-featured .daily-card {
-    padding: 16px 18px;
-  }
-
-  .today-main .home-widgets .daily-featured .quran-arabic {
-    font-size: 1.65rem;
   }
 }
 

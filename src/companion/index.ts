@@ -21,6 +21,9 @@ export function mountCompanion(
       } else if (view === "days") {
         const { mountDays } = await import("./days.ts");
         if (!signal.aborted) mountDays(host, section, today, signal);
+      } else if (view === "ask") {
+        const { mountAsk } = await import("../ask/index.ts");
+        if (!signal.aborted) mountAsk(host, section, signal);
       } else if (view === "privacy") {
         const { mountPrivacy } = await import("./privacy.ts");
         if (!signal.aborted) mountPrivacy(host, signal);

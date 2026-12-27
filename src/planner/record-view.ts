@@ -39,7 +39,7 @@ export function mountRecords(
     first = days[0];
   const offset = (new Date(`${first}T12:00Z`).getUTCDay() + 6) % 7;
   const kinds = [
-    ["", "Not tracked"],
+    ["", "Not set"],
     ["unspecified", "Prayed"],
     ["on-time", "On time"],
     ["made-up", "Made up later"],

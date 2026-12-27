@@ -5,7 +5,7 @@ export const RECENT_KEY = "islamic-companion.halal-recent.v1";
 const MOST = 30;
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-const whole = (item: Product) =>
+export const whole = (item: Product) =>
   [
     item?.code,
     item?.name,

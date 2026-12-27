@@ -22,5 +22,8 @@ const NAMES: [RegExp, string][] = [
 /** Hadith collections by their familiar Bangla names. */
 export const sourceName = (source: string) =>
   getLanguage() === "bn"
-    ? NAMES.reduce((text, [name, bn]) => text.replace(name, bn), source)
+    ? NAMES.reduce(
+        (text, [name, bn]) => text.replace(name, bn),
+        source,
+      ).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)])
     : source;

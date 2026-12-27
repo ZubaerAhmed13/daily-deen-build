@@ -76,6 +76,9 @@ Special days|বিশেষ দিন
 Privacy|গোপনীয়তা
 References|তথ্যসূত্র
 Imam guidance|দ্বীনি নির্দেশনা
+Halal check|হালাল যাচাই
+Ask|জিজ্ঞাসা
+Zakat|যাকাত
 Daily|ডেইলি
 Deen|দ্বীন
 Daily Deen|ডেইলি দ্বীন
@@ -397,7 +400,7 @@ Prayer day|সালাতের দিন
 Install & offline|ইনস্টল ও অফলাইন
 Install Daily Deen|ডেইলি দ্বীন ইনস্টল করুন
 Offline use requires one completed online setup. Notifications and background Adhan are not enabled.|অফলাইনে ব্যবহার করতে প্রথমবার ইন্টারনেটসহ সম্পূর্ণ সেটআপ প্রয়োজন। বিজ্ঞপ্তি ও পটভূমিতে আযান চালু নেই।
-An app update is ready. Apply it when you are ready to reload.|অ্যাপের আপডেট প্রস্তুত। আবার খুলতে প্রস্তুত হলে আপডেট করুন।
+A new version is ready.|নতুন সংস্করণ প্রস্তুত।
 Update app|অ্যাপ আপডেট করুন
 Preferences saved on this device.|পছন্দ এই ডিভাইসে সংরক্ষিত হয়েছে।
 Location confirmed. Your prayer convention stays selected.|অবস্থান নিশ্চিত হয়েছে। আপনার সালাতের পদ্ধতি অপরিবর্তিত আছে।

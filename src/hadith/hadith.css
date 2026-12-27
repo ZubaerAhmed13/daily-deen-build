@@ -266,13 +266,12 @@
   gap: 10px;
   margin-block-start: 16px;
 }
-#app#app .hl-actions .button,
-#app#app .hl-offline .button {
+#app#app .hl-actions .button {
   width: auto;
   margin: 0;
   gap: 8px;
 }
-#app#app :is(.hl-actions, .hl-offline) .button svg {
+#app#app .hl-actions .button svg {
   flex: none;
   width: 18px;
   height: 18px;
@@ -343,34 +342,6 @@
 }
 #app#app .hl-turn .small {
   color: var(--e-muted);
-}
-
-#app#app .hl-offline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-#app#app .hl-offline > div {
-  flex: 1 1 220px;
-}
-#app#app .hl-offline p {
-  margin: 3px 0 0;
-}
-#app#app .hl-offline #save-hadith-status {
-  flex-basis: 100%;
-}
-#app#app .hl-ready {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-}
-#app#app .hl-ready svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  color: var(--e-accent);
 }
 #app#app .hl-details summary {
   min-height: 28px;

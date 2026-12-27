@@ -305,7 +305,6 @@ html {
     :not(
       .dua-entry > *,
       .today-solar-disclosure > *,
-      .daily-more > *,
       .guide-context > *,
       .practice-recite > *,
       .guide-lesson > *,
@@ -507,9 +506,6 @@ html {
   animation:
     placeholder-in 0.2s linear 0.15s backwards,
     placeholder-pulse 1.6s ease-in-out 0.4s infinite;
-}
-#app#app .daily-loading.is-loading::after {
-  min-height: 80px;
 }
 
 /* ---------- One spacing rhythm ---------- */
@@ -807,8 +803,6 @@ html {
     .guide-lesson,
     .dua-entry,
     .dua-hub-heading,
-    .daily-more,
-    .daily-card,
     .settings-card
   ) {
   border-color: var(--e-sep);

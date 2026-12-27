@@ -1,4 +1,4 @@
-import { L } from "../core/language.ts";
+import { L, locale } from "../core/language.ts";
 import { icon } from "./icons.ts";
 import { barcode } from "./product.ts";
 
@@ -57,13 +57,17 @@ export interface Answer {
   html: string;
   tone: string;
   details?: () => void;
+  /** The barcode whose ingredients a photo can now tell. */
+  photo?: string;
 }
 export interface Work {
   /** Called at once with a card to wait behind, then with the answer. */
   code(ean: string, show: (answer: Answer) => void): Promise<void>;
   label(
     picture: HTMLCanvasElement,
-    progress: (done: number) => void,
+    progress: (done: number, loading: boolean) => void,
+    /** The barcode it belongs to, if one was scanned just before. */
+    code: string,
   ): Promise<Answer>;
 }
 
@@ -83,7 +87,7 @@ function framed(video: HTMLVideoElement, frame: Element): HTMLCanvasElement {
   const width = Math.min(videoWidth, across(aim.right + more)) - left;
   const height = Math.min(videoHeight, down(aim.bottom + extra)) - top;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.min(2000, Math.max(1600, Math.round(width)));
+  canvas.width = Math.min(2400, Math.max(1200, Math.round(width)));
   canvas.height = Math.round((canvas.width * height) / width);
   canvas
     .getContext("2d", { willReadFrequently: true })!
@@ -109,6 +113,7 @@ export async function openCamera(
   signal: AbortSignal,
   first: Mode,
   work: Work,
+  packet = "",
 ): Promise<void> {
   if (!navigator.mediaDevices?.getUserMedia) throw new CameraError("missing");
   let stream: MediaStream;
@@ -136,12 +141,27 @@ export async function openCamera(
     torch?: boolean;
     focusMode?: string[];
   };
-  const adjust = (value: object) =>
-    track
-      .applyConstraints({ advanced: [value as MediaTrackConstraintSet] })
+  // Small print needs the sharpest picture the phone can give; barcodes are
+  // found faster in a smaller one. Each call replaces the one before it.
+  const wish = { sharp: false, torch: false };
+  const adjust = (change: Partial<typeof wish>) => {
+    Object.assign(wish, change);
+    const extra = {
+      ...(able.focusMode?.includes("continuous") && {
+        focusMode: "continuous",
+      }),
+      ...(able.torch && { torch: wish.torch }),
+    };
+    return track
+      .applyConstraints({
+        width: { ideal: wish.sharp ? 3840 : 1920 },
+        height: { ideal: wish.sharp ? 2160 : 1080 },
+        ...(Object.keys(extra).length && {
+          advanced: [extra as MediaTrackConstraintSet],
+        }),
+      })
       .catch(() => {});
-  if (able.focusMode?.includes("continuous"))
-    void adjust({ focusMode: "continuous" });
+  };
 
   const dialog = document.createElement("dialog");
   dialog.className = "halal-camera";
@@ -154,7 +174,7 @@ export async function openCamera(
     <div class="halal-top">${round("close", "x", L("Close", "বন্ধ করুন"))}${able.torch ? round("torch", "flashlight", L("Light", "আলো"), ' aria-pressed="false"') : ""}</div>
     <div class="halal-bottom"><button type="button" class="halal-shutter" data-shutter aria-label="${L("Read the ingredients", "উপাদান পড়ুন")}"><span></span></button>
     <div class="halal-modes" role="group" aria-label="${L("What to scan", "কী স্ক্যান করবেন")}"><button type="button" data-mode="barcode">${icon("scan-barcode")}<span>${L("Barcode", "বারকোড")}</span></button><button type="button" data-mode="label">${icon("scan-text")}<span>${L("Ingredients", "উপাদান")}</span></button></div></div>
-    <section class="halal-sheet" aria-live="polite" hidden><div data-answer></div><div class="halal-sheet-actions"><button type="button" class="button secondary" data-next></button><button type="button" class="button primary" data-details>${L("Details", "বিস্তারিত")}${icon("chevron-right")}</button></div></section>`;
+    <section class="halal-sheet" aria-live="polite" hidden><div data-answer></div><div class="halal-sheet-actions"><button type="button" class="button secondary" data-next></button><button type="button" class="button primary" data-details>${L("Details", "বিস্তারিত")}${icon("chevron-right")}</button><button type="button" class="button primary" data-photo>${icon("scan-text")}${L("Ingredients", "উপাদান")}</button></div></section>`;
   document.querySelector("#app")!.append(dialog);
   const part = <T extends HTMLElement>(selector: string) =>
     dialog.querySelector<T>(selector)!;
@@ -164,6 +184,7 @@ export async function openCamera(
   const sheet = part(".halal-sheet");
   const next = part("[data-next]");
   const details = part("[data-details]");
+  const photo = part("[data-photo]");
   video.srcObject = stream;
   dialog.showModal();
   void video.play().catch(() => {});
@@ -177,6 +198,8 @@ export async function openCamera(
       /** Counts every new start, so a late answer finds nobody waiting. */
       turn = 0,
       last = "",
+      /** The packet whose ingredients are to be photographed. */
+      about = packet,
       /** The code just answered; it may still be in front of the camera. */
       done = "",
       rested = 0,
@@ -227,6 +250,7 @@ export async function openCamera(
       dialog.dataset.state = "aim";
       dialog.dataset.mode = mode;
       dialog.style.removeProperty("--done");
+      if (video.paused) void video.play().catch(() => {});
       dialog.querySelector(".halal-still")?.remove();
       delete dialog.dataset.tone;
       sheet.hidden = true;
@@ -247,10 +271,10 @@ export async function openCamera(
               "উপাদানের লেখায় ফ্রেম ভরুন",
             ),
       );
-      if (mode === "label")
-        void import("./label.ts")
-          .then(({ prepare }) => prepare())
-          .catch(() => {});
+      void adjust({ sharp: mode === "label" });
+      void import("./label.ts")
+        .then(({ prepare, wake }) => (mode === "label" ? prepare() : wake()))
+        .catch(() => {});
       clearTimeout(timer);
       if (mode === "barcode") void look();
     };
@@ -258,15 +282,17 @@ export async function openCamera(
       dialog.dataset.state = "answer";
       dialog.dataset.tone = answer.tone;
       part("[data-answer]").innerHTML = answer.html;
-      const photo = sheet.querySelector("img");
-      photo?.addEventListener("load", () => photo.classList.add("is-whole"));
-      photo?.addEventListener("error", () => photo.remove());
+      const image = sheet.querySelector("img");
+      image?.addEventListener("load", () => image.classList.add("is-whole"));
+      image?.addEventListener("error", () => image.remove());
       next.innerHTML =
         mode === "barcode"
           ? `${icon("scan-barcode")}${L("Scan next", "আরেকটি")}`
           : `${icon("camera")}${L("Take again", "আবার তুলুন")}`;
       then = answer.details;
-      details.hidden = !then;
+      details.hidden = !then || !!answer.photo;
+      photo.hidden = !answer.photo;
+      if (mode === "barcode") about = answer.photo ?? "";
       sheet.hidden = false;
       say("");
       next.focus({ preventScroll: true });
@@ -307,11 +333,27 @@ export async function openCamera(
       still.height = video.videoHeight;
       still.getContext("2d")!.drawImage(video, 0, 0);
       video.after(still);
+      // A running camera takes much of the power that reading needs.
+      video.pause();
       navigator.vibrate?.(30);
       dialog.dataset.state = "reading";
       say(L("Reading…", "পড়া হচ্ছে…"));
-      const answer = await work.label(picture, (part) =>
-        dialog.style.setProperty("--done", String(part)),
+      const answer = await work.label(
+        picture,
+        (part, loading) => {
+          if (own !== turn) return;
+          const share = part.toLocaleString(locale(), { style: "percent" });
+          dialog.style.setProperty("--done", String(part));
+          say(
+            loading
+              ? L(
+                  `First time only: getting ready ${share}`,
+                  `শুধু প্রথমবার: প্রস্তুত হচ্ছে ${share}`,
+                )
+              : L("Reading…", "পড়া হচ্ছে…"),
+          );
+        },
+        about,
       );
       if (over) return;
       if (own !== turn) return;
@@ -319,13 +361,16 @@ export async function openCamera(
     }
     part("[data-close]").addEventListener("click", () => finish());
     part("[data-shutter]").addEventListener("click", () => void shoot());
-    next.addEventListener("click", () => {
+    next.addEventListener("click", () => aimAgain());
+    details.addEventListener("click", () => finish(then));
+    photo.addEventListener("click", () => {
+      mode = "label";
       aimAgain();
     });
-    details.addEventListener("click", () => finish(then));
     for (const button of dialog.querySelectorAll<HTMLElement>("[data-mode]"))
       button.addEventListener("click", () => {
         mode = button.dataset.mode as Mode;
+        about = "";
         aimAgain();
       });
     const torch = dialog.querySelector("[data-torch]");

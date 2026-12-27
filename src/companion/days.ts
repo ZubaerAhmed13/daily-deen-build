@@ -15,24 +15,13 @@ import { downloadFile } from "../planner/download.ts";
 import { esc, icon } from "../ui/shared.ts";
 import { daysCalendar, kindOf, specialDays } from "./days-data.ts";
 import type { SpecialDay } from "./days-data.ts";
+import { whenText } from "./highlight.ts";
 import { DAY_TEXT } from "./days-text.ts";
 
 const number = (value: number) =>
   value.toLocaleString(locale(), { useGrouping: false });
 export const monthName = (month: number) =>
   L(MONTHS[month - 1][0], MONTHS[month - 1][1]);
-export function whenText(day: SpecialDay, today: string): string {
-  const days = Math.round(
-    (Date.parse(day.date + "T12:00Z") - Date.parse(today + "T12:00Z")) / 864e5,
-  );
-  return days <= 0
-    ? day.end
-      ? L("Now", "চলছে")
-      : L("Today", "আজ")
-    : days === 1
-      ? L("Tomorrow", "আগামীকাল")
-      : L(`In ${number(days)} days`, `${number(days)} দিন পর`);
-}
 const dates = (day: SpecialDay) =>
   day.end
     ? `${esc(friendlyDate(day.date, "short"))} – ${esc(friendlyDate(day.end, "short"))}`

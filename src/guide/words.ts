@@ -344,7 +344,7 @@ export const WORDS: Record<string, Recitation> = {
       ],
     ]),
     source: "Qur’an 1:1–7",
-    href: "#quran/1",
+    href: "#quran/1/1",
   },
   ameen: {
     title: t("Amin", "আমিন"),
@@ -378,7 +378,7 @@ export const WORDS: Record<string, Recitation> = {
       ],
     ]),
     source: "Qur’an 112",
-    href: "#quran/112",
+    href: "#quran/112/1",
   },
   kawthar: {
     title: t("Surah Al-Kawthar", "সূরা কাউসার"),
@@ -403,7 +403,7 @@ export const WORDS: Record<string, Recitation> = {
       ],
     ]),
     source: "Qur’an 108",
-    href: "#quran/108",
+    href: "#quran/108/1",
   },
   rise: {
     title: t("While rising", "উঠতে উঠতে"),

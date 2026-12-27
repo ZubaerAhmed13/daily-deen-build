@@ -163,7 +163,7 @@ function paint() {
     banner.hidden = !registration?.waiting && !needsRefresh;
     banner.innerHTML =
       registration?.waiting || needsRefresh
-        ? '<p>An app update is ready. Apply it when you are ready to reload.</p><button class="button secondary" id="apply-app-update">Update app</button>'
+        ? '<p>A new version is ready.</p><button class="button secondary" id="apply-app-update">Update app</button>'
         : "";
     banner.querySelector("#apply-app-update")?.addEventListener("click", () => {
       if (!registration?.waiting && !needsRefresh) return;
@@ -174,16 +174,94 @@ function paint() {
             "Save or discard unfinished forms and pause audio before updating. Your information and current listening session have not changed.";
         return;
       }
-      updating = true;
-      if (registration?.waiting)
-        registration.waiting.postMessage({ type: "APPLY_UPDATE" });
-      else location.reload();
+      apply();
     });
   }
+}
+const waiting = () => !!registration?.waiting || needsRefresh;
+function apply() {
+  updating = true;
+  if (registration?.waiting)
+    registration.waiting.postMessage({ type: "APPLY_UPDATE" });
+  else location.reload();
+}
+
+let looked = 0;
+/** Asks for a newer release; an app left open would never hear of one. */
+async function look(): Promise<boolean> {
+  if (!registration || !navigator.onLine) return false;
+  looked = Date.now();
+  return registration.update().then(
+    () => true,
+    () => false,
+  );
+}
+/** Settled once a release that is being fetched is ready, or could not be. */
+const fetched = () =>
+  new Promise<void>((resolve) => {
+    const worker = registration?.installing;
+    if (!worker) return resolve();
+    const settle = () => {
+      if (worker.state === "installing") return;
+      worker.removeEventListener("statechange", settle);
+      resolve();
+    };
+    worker.addEventListener("statechange", settle);
+  });
+
+let away = 0;
+/** A file chooser also hides the page, and must find it unchanged. */
+let choosing = false;
+/** An update takes over while the app is out of sight, never in use. */
+function whileAway() {
+  clearTimeout(away);
+  if (!document.hidden) {
+    choosing = false;
+    if (Date.now() - looked > 60_000) void look();
+    return;
+  }
+  away = window.setTimeout(() => {
+    if (
+      document.hidden &&
+      waiting() &&
+      !choosing &&
+      !hasPendingChanges() &&
+      !hasPlayingAudio() &&
+      !document.querySelector("dialog[open]")
+    )
+      apply();
+  }, 5000);
+}
+
+function mountCheck() {
+  const button = document.querySelector<HTMLButtonElement>("#check-update");
+  const status = document.querySelector<HTMLElement>("#check-update-status");
+  if (!button || !status) return;
+  const say = (text: string) => (status.textContent = text);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    say(L("Looking…", "দেখা হচ্ছে…"));
+    const asked = await look();
+    if (registration?.installing) say(L("Getting the update…", "আপডেট নামছে…"));
+    await fetched();
+    button.disabled = false;
+    if (waiting()) {
+      if (!hasPendingChanges() && !hasPlayingAudio()) return apply();
+      return say(
+        L("Pause the audio, then try again.", "অডিও থামিয়ে আবার চেষ্টা করুন।"),
+      );
+    }
+    say(
+      asked && !failed
+        ? L("You have the newest version.", "আপনার কাছে সর্বশেষ সংস্করণ আছে।")
+        : L("Could not check. Try again.", "দেখা যায়নি। আবার চেষ্টা করুন।"),
+    );
+  });
 }
 export function mountPwa() {
   verifyActive(true);
   paint();
+  mountCheck();
 }
 export function startPwa() {
   const dirty = (event: Event) => {
@@ -218,6 +296,19 @@ export function startPwa() {
     paint();
     return;
   }
+  document.addEventListener("visibilitychange", whileAway);
+  document.addEventListener(
+    "click",
+    ({ target }) => {
+      if (target instanceof HTMLInputElement && target.type === "file")
+        choosing = true;
+    },
+    true,
+  );
+  window.addEventListener("online", () => void look());
+  setInterval(() => {
+    if (!document.hidden) void look();
+  }, 36e5);
   let lastController = navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     const controller = navigator.serviceWorker.controller;
@@ -238,6 +329,7 @@ export function startPwa() {
     })
     .then((reg) => {
       registration = reg;
+      looked = Date.now();
       const watch = () => {
         const worker = reg.installing;
         if (worker) {

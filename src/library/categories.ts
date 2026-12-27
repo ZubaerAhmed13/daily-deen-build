@@ -1,5 +1,6 @@
 import { L } from "../core/language.ts";
 import { icon } from "../ui/shared.ts";
+import { sceneSlot } from "../ui/today-moment.ts";
 export const CATEGORIES = [
   ["quran", "Qur’an", "কুরআন", "book-open"],
   ["guide", "Prayer guide", "সালাত শেখার গাইড", "book-heart"],
@@ -35,10 +36,10 @@ const ALIASES: Record<string, string> = {
     "zakat zakah zakaat calculator nisab hawl charity sadaqah gold silver fitr ফিতরা যাকাত হিসাব নিসাব সোনা রুপা",
   qibla: "compass direction কিবলা কম্পাস",
   alifba: "alphabet arabic letters আরবি অক্ষর বর্ণমালা",
-  calendar: "calendar export ics ক্যালেন্ডার",
+  calendar: "export ics ক্যালেন্ডার",
   "settings/reminders":
-    "notification notifications reminder reminders alert adhan azan sound স্মরণিকা নোটিফিকেশন আজান",
-  tracker: "prayer history record salat সালাতের হিসাব নামাজের হিসাব",
+    "notifications reminders alert adhan azan sound স্মরণিকা নোটিফিকেশন আজান",
+  tracker: "salat সালাতের হিসাব নামাজের হিসাব",
   dhikr: "dhikr zikr zikir tasbih counter জিকির যিকির তাসবিহ",
   names: "asma ul husna names আসমাউল হুসনা নাম",
   dates: "hijri gregorian date converter হিজরি ইংরেজি তারিখ রূপান্তর",
@@ -46,7 +47,7 @@ const ALIASES: Record<string, string> = {
   hadith: "hadith hadis bukhari muslim হাদিস বুখারি মুসলিম",
   timetable:
     "salah times timetable sunrise sunset সালাতের সময় নামাজের সময় সূর্যোদয় সূর্যাস্ত",
-  duas: "dua duas supplication quran sunnah hadith prayers morning evening morning dua evening dua sleep guidance forgiveness protection দোয়া মুনাজাত কুরআন সুন্নাহ",
+  duas: "duas supplication quran sunnah hadith prayers morning evening morning dua sleep guidance forgiveness protection দোয়া মুনাজাত কুরআন সুন্নাহ",
   adhkar:
     "morning evening adhkar azkar remembrance after prayer before sleep সকাল সন্ধ্যা যিকির আযকার",
   goals:
@@ -93,7 +94,7 @@ const DETAIL: Record<string, [string, string]> = {
 /** Under the prayers of the day, where food has to be checked. */
 export const halalHome = () =>
   halalHere
-    ? `<section class="card halal-home"><a href="#halal"><span class="tile-icon">${icon("scan-barcode")}</span><span><strong>${L("Halal check", "হালাল যাচাই")}</strong><small>${L(...DETAIL.halal)}</small></span></a><a class="button primary" href="#halal/scan" aria-label="${L("Scan a barcode", "বারকোড স্ক্যান করুন")}">${L("Scan", "স্ক্যান")}</a></section>`
+    ? `<section class="card now-tile halal-home"><a href="#halal">${sceneSlot("scan")}<strong>${L("Halal check", "হালাল যাচাই")}</strong><small>${L(...DETAIL.halal)}</small></a><a class="button primary" href="#halal/scan" aria-label="${L("Scan a barcode", "বারকোড স্ক্যান করুন")}">${icon("scan-barcode")}${L("Scan", "স্ক্যান")}</a></section>`
     : "";
 
 /** Search results: one row for each tool that fits the words. */

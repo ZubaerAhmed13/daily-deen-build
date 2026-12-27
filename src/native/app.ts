@@ -71,6 +71,10 @@ function turnOn() {
   ask("notifications");
 }
 
+/** The answer given while the app introduces itself. */
+export const answerAdhan = (yes: boolean) =>
+  yes ? turnOn() : change({ asked: true });
+
 hear("notifications", () => repaint());
 hear("shown", () => repaint());
 hear("adhan-ready", () => {

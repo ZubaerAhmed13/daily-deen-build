@@ -59,8 +59,11 @@ export function readerPlace(corpus: Corpus, path: string): ReaderPlace | null {
       target: whole.start + offset,
     };
   }
+  // A surah alone opens at its first ayah.
   const reference =
-    path.split("/").length === 3 ? parseReference(first + ":" + second) : null;
+    path.split("/").length <= 3
+      ? parseReference(first + ":" + (second ?? 1))
+      : null;
   if (!reference) return null;
   const at = positionOf(reference.surah, 1);
   const start = at + Math.floor((reference.ayah - 1) / STEP) * STEP;

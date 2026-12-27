@@ -131,11 +131,19 @@ function currentPath(): string {
 function parentOf(path: string): string | null {
   const [view, section] = path.split("/");
   if (view === "settings") return section ? "settings" : "library";
-  if (["hadith", "days", "guide", "quran"].includes(view) && section)
+  if (["hadith", "days", "guide", "quran", "ask"].includes(view) && section)
     return view;
   if (view === "verses") return "quran";
   if (view === "privacy" || view === "references") return "settings";
-  return ["today", "quran", "qibla", "library", "dhikr", "help"].includes(view)
+  return [
+    "today",
+    "quran",
+    "qibla",
+    "library",
+    "dhikr",
+    "help",
+    "ask",
+  ].includes(view)
     ? null
     : "library";
 }

@@ -15,8 +15,13 @@ final class Widgets {
     private static final int[] TIMES = {R.id.time0, R.id.time1, R.id.time2, R.id.time3, R.id.time4};
     private static final int[] CHIPS = {R.id.chip0, R.id.chip1, R.id.chip2, R.id.chip3, R.id.chip4};
 
+    private static final int[] SPECIAL = {R.id.special0, R.id.special1};
+
     /** Room for the next prayer in large type above the row of five. */
     private static final int ROOMY = 135;
+
+    /** Room for the special days on a line of their own as well. */
+    private static final int SPACIOUS = 155;
 
     private Widgets() {}
 
@@ -35,7 +40,7 @@ final class Widgets {
         long now = System.currentTimeMillis();
         Plan.Event next = plan == null ? null : plan.next(now);
         if (kind == NextPrayerWidget.class) {
-            manager.updateAppWidget(name, nextPrayer(context, plan, next));
+            manager.updateAppWidget(name, nextPrayer(context, plan, next, now));
             return;
         }
         for (int id : manager.getAppWidgetIds(name)) {
@@ -43,7 +48,7 @@ final class Widgets {
                     manager.getAppWidgetOptions(id)
                             .getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
             manager.updateAppWidget(
-                    id, today(context, plan, next, now, height == 0 || height >= ROOMY));
+                    id, today(context, plan, next, now, height == 0 ? SPACIOUS : height));
         }
     }
 
@@ -70,7 +75,8 @@ final class Widgets {
         return views;
     }
 
-    private static RemoteViews nextPrayer(Context context, Plan plan, Plan.Event next) {
+    private static RemoteViews nextPrayer(
+            Context context, Plan plan, Plan.Event next, long now) {
         RemoteViews views = frame(context, R.layout.widget_next, plan, next);
         if (next == null) {
             views.setTextViewText(R.id.name, context.getString(R.string.app_name));
@@ -78,7 +84,9 @@ final class Widgets {
             return views;
         }
         int text = plan.color("text", Color.WHITE);
-        views.setTextViewText(R.id.label, plan.text("next"));
+        // A special day takes the place of the words "Next prayer".
+        String[] special = plan.special(plan.today(now), now);
+        views.setTextViewText(R.id.label, special.length > 0 ? special[0] : plan.text("next"));
         views.setTextViewText(R.id.name, plan.name(next.prayer));
         views.setTextViewText(R.id.time, plan.time(next.day, next.prayer));
         views.setTextColor(R.id.name, text);
@@ -88,12 +96,27 @@ final class Widgets {
 
     /** The day the next prayer belongs to: after Isha that is tomorrow. */
     private static RemoteViews today(
-            Context context, Plan plan, Plan.Event next, long now, boolean roomy) {
+            Context context, Plan plan, Plan.Event next, long now, int height) {
+        boolean roomy = height >= ROOMY;
+        boolean spacious = height >= SPACIOUS;
         RemoteViews views = frame(context, R.layout.widget_today, plan, next);
         views.setViewVisibility(R.id.large, roomy && next != null ? View.VISIBLE : View.GONE);
+        String[] special =
+                next == null ? new String[0] : plan.special(plan.today(now), now);
+        for (int i = 0; i < SPECIAL.length; i++) {
+            boolean shown = spacious && i < special.length;
+            views.setViewVisibility(SPECIAL[i], shown ? View.VISIBLE : View.GONE);
+            if (shown) {
+                views.setTextViewText(SPECIAL[i], special[i]);
+                views.setTextColor(SPECIAL[i], plan.color("chip", 0xFFECDBAD));
+            }
+        }
         if (next != null) {
             int text = plan.color("text", Color.WHITE);
-            views.setTextViewText(R.id.label, plan.hijri(next.day, now));
+            // A lower widget has one line for the date or the special day.
+            boolean named = !spacious && special.length > 0;
+            views.setTextViewText(
+                    R.id.label, named ? special[0] : plan.hijri(next.day, now));
             views.setTextViewText(R.id.name, plan.name(next.prayer));
             views.setTextViewText(R.id.time, plan.time(next.day, next.prayer));
             views.setTextColor(R.id.name, text);

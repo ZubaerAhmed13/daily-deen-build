@@ -12,9 +12,7 @@ import {
   hadiths,
   inBook,
   manifest,
-  offlineState,
   repeatsText,
-  saveOffline,
   searchHadith,
   sounds,
   topicFamily,
@@ -346,65 +344,12 @@ async function home(host: HTMLElement, signal: AbortSignal) {
       )}${language === "bn" ? `<li><a class="hl-row hl-topic" href="#hadith/english"><span class="hl-row-text">এখনো শুধু ইংরেজিতে</span><span class="hl-row-meta">${howMany(languages.en.count - edition.count)}</span></a></li>` : ""}</ul>
     <h2 class="hl-heading">${L("By book", "গ্রন্থ অনুযায়ী")}</h2>
     <ul class="hl-list hl-topics">${BOOKS.map(([id, en, bn]) => `<li><a class="hl-row hl-topic" href="#hadith/book/${id}"><span class="hl-row-text">${L(en, bn)}</span><span class="hl-row-meta"></span></a></li>`).join("")}</ul>
-    <div class="card hl-offline" id="hadith-offline"></div>
   </div>`;
   mountSearch(host, signal, {
     list: () => hadiths(),
     label: L("Search", "অনুসন্ধান"),
     idle: () => {},
   });
-  void mountOffline(
-    host.querySelector<HTMLElement>("#hadith-offline")!,
-    language,
-    signal,
-  );
-}
-
-async function mountOffline(
-  host: HTMLElement,
-  language: Language,
-  signal: AbortSignal,
-) {
-  const { saved, total, bytes } = await offlineState(language);
-  if (signal.aborted) return;
-  const size = number(Math.round(bytes / 1_000_000));
-  if (saved === total) {
-    host.innerHTML = `<p class="hl-ready">${icon("check")} ${L("Saved for reading without internet", "ইন্টারনেট ছাড়া পড়ার জন্য সংরক্ষিত")}</p>`;
-    return;
-  }
-  host.innerHTML = `<div><strong>${L("Read without internet", "ইন্টারনেট ছাড়া পড়ুন")}</strong><p class="small">${L(`${size} MB`, `${size} এমবি`)}</p></div>
-    <button type="button" class="button secondary" id="save-hadith">${icon("download")} ${L("Save all", "সব সংরক্ষণ")}</button>
-    <p class="small" role="status" id="save-hadith-status" hidden></p>`;
-  const button = host.querySelector<HTMLButtonElement>("#save-hadith")!;
-  const status = host.querySelector<HTMLElement>("#save-hadith-status")!;
-  button.addEventListener(
-    "click",
-    async () => {
-      button.disabled = true;
-      status.hidden = false;
-      status.textContent = L("Saving…", "সংরক্ষণ হচ্ছে…");
-      try {
-        await saveOffline(
-          language,
-          (done, all) => {
-            const percent = number(Math.round((done / all) * 100));
-            button.textContent = percent + "%";
-          },
-          signal,
-        );
-        if (!signal.aborted) void mountOffline(host, language, signal);
-      } catch {
-        if (signal.aborted) return;
-        button.disabled = false;
-        button.textContent = L("Try again", "আবার চেষ্টা করুন");
-        status.textContent = L(
-          "Not everything could be saved. Check your connection and free space, then try again.",
-          "সব সংরক্ষণ করা যায়নি। ইন্টারনেট ও খালি জায়গা দেখে আবার চেষ্টা করুন।",
-        );
-      }
-    },
-    { signal },
-  );
 }
 
 function plainName(topic: Topic): string {

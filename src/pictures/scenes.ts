@@ -992,6 +992,23 @@ export const SCENES: Record<string, [Scene, Mood]> = {
     "dusk",
   ],
   // Food and drink
+  scan: [
+    (m) =>
+      indoors(m) +
+      b(56, 112, 208, 9, 4, WOOD) +
+      b(126, 38, 68, 74, 8, GREEN) +
+      p("M126 46Q126 38 134 38H186Q194 38 194 46V58H126Z", LEAF) +
+      b(135, 66, 50, 34, 4, WHITE) +
+      [140, 145, 149, 155, 159, 164, 170, 174, 179]
+        .map((x, i) => b(x, 71, i % 3 ? 1.6 : 3, 24, 0.5, INK))
+        .join("") +
+      line(
+        "M112 44V32Q112 26 118 26H130M190 26H202Q208 26 208 32V44M208 96V108Q208 114 202 114H190M130 114H118Q112 114 112 108V96",
+        GOLD,
+        4,
+      ),
+    "day",
+  ],
   food: [
     (m) =>
       indoors(m) +

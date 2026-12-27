@@ -57,8 +57,8 @@ export function mountPrivacy(host: HTMLElement, signal: AbortSignal): void {
       row(
         L("Checking a product", "কোনো পণ্য যাচাই"),
         L(
-          "The number of the barcode goes to Open Food Facts. Camera pictures are read on your phone and not kept. The recent list stays on this device.",
-          "শুধু বারকোডের নম্বর Open Food Facts-এ যায়। ক্যামেরার ছবি আপনার ফোনেই পড়া হয়, সংরক্ষণ হয় না। সাম্প্রতিক তালিকা এই ডিভাইসেই থাকে।",
+          "The number of the barcode goes to Open Food Facts and, if the product is missing there, through our server to the food lists of the United States or South Korea. Camera pictures are read on your phone and not kept. The recent list and the ingredients you photographed stay on this device.",
+          "শুধু বারকোডের নম্বর Open Food Facts-এ যায়; সেখানে না থাকলে আমাদের সার্ভার হয়ে যুক্তরাষ্ট্র বা দক্ষিণ কোরিয়ার খাদ্য তালিকায় খোঁজা হয়। ক্যামেরার ছবি আপনার ফোনেই পড়া হয়, সংরক্ষণ হয় না। সাম্প্রতিক তালিকা ও আপনার তোলা উপাদানের লেখা এই ডিভাইসেই থাকে।",
         ),
       ),
       row(

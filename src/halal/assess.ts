@@ -1,5 +1,6 @@
 import { additive } from "./additives.ts";
 import type { Reason } from "./additives.ts";
+import { ASIAN, ASIAN_LIST, readAsian } from "./asia.ts";
 
 export type Level = "haram" | "doubt" | "note";
 export interface Finding {
@@ -220,6 +221,19 @@ const NEGATED =
 const TRACES =
   /(?:kann|konnen)\s(?:\p{L}+\s){0,2}?(?:spuren|enthalten)[^.]*|(?:may|can) (?:also )?contain[^.]*|spuren von[^.]*|traces?(?: eventuelles| of| de)[^.]*|peut contenir[^.]*|kan sporen[^.]*|puo contenere[^.]*|puede contener[^.]*|eser miktarda[^.]*/gu;
 
+/**
+ * Australia, New Zealand and Hong Kong print the numbers without the E, after
+ * the class: “Emulsifiers (471, 322)”, “Colour 120”, “乳化劑(471)”.
+ */
+const NUMBERED =
+  /((?:emulsifiers?|colou?rs?|flavou?r enhancers?|humectants?|stabili[sz]ers?|thickeners?|glazing agents?|gelling agents?|anti-?caking agents?|raising agents?|acidity regulators?|food acids?|preservatives?|antioxidants?|sweeteners?|mineral salts?|vegetable gums?|flour treatment agents?|firming agents?|improvers?|bleaching agents?|foaming agents?|[剤剂劑料]|유화제|색소)\s*[(:\[]?\s*(?:ins\s*)?)((?:\d{3,4}[a-j]?(?:\s?\([ivx]+\))?(?:\s?\([^)\d]{0,24}\))?(?:\s*(?:,|;|、|&|\band\b|\bor\b)\s*)?)+)/giu;
+const numbered = (text: string) =>
+  text.replace(
+    NUMBERED,
+    (_, name: string, numbers: string) =>
+      name + numbers.replace(/\b(\d{3,4}[a-j]?)\b/gi, "e$1"),
+  );
+
 /** The one ingredient around a word, with the brackets that belong to it. */
 function around(text: string, start: number, end: number): [number, number] {
   let from = start;
@@ -246,7 +260,7 @@ interface Reading {
   codes: Set<string>;
 }
 export function readIngredients(written: string): Reading {
-  const text = plain(written).replace(TRACES, " ");
+  const text = numbered(plain(written)).replace(TRACES, " ");
   const findings: Finding[] = [];
   const codes = new Set<string>();
   const seen = new Set<string>();
@@ -299,6 +313,13 @@ export function readIngredients(written: string): Reading {
         add(reason, `${item.code} · ${item.name}`, found[0]);
       } else add(reason, wordAt(written, found[0]) ?? found[0], found[0]);
     }
+  if (ASIAN.test(written))
+    for (const { reason, word, code } of readAsian(written)) {
+      const item = code ? additive(code) : null;
+      if (item) codes.add(item.code);
+      if (reason === "gelatine") codes.add("E428").add("E441");
+      add(reason, item ? `${item.code} · ${item.name}` : word, word);
+    }
   // Pork gelatine is told once, as pork.
   const pork = findings.some(({ reason }) => reason === "pork");
   return {
@@ -307,7 +328,7 @@ export function readIngredients(written: string): Reading {
         !(
           pork &&
           (reason === "gelatine" || reason === "meat") &&
-          /schwein|pork|porc|varken|suin|cerdo|domuz|wieprz|schinken/.test(
+          /schwein|pork|porc|varken|suin|cerdo|domuz|wieprz|schinken|豚|猪|豬|돼지/.test(
             plain(name),
           )
         ),
@@ -338,6 +359,10 @@ export interface Product {
   categories: string[];
   /** Per cent, where known. */
   alcohol: number | null;
+  /** The list comes from this person's own photo, in whatever language. */
+  own?: boolean;
+  /** From a government list instead of Open Food Facts. */
+  list?: "us" | "kr";
 }
 /** Languages whose words the rules above know. */
 const KNOWN = [
@@ -352,6 +377,9 @@ const KNOWN = [
   "da",
   "sv",
   "pt",
+  "ja",
+  "ko",
+  "zh",
 ];
 const NAMED_DRINK =
   /^en:(?:alcoholic-beverages|wines|red-wines|white-wines|sparkling-wines|beers|hard-liquors|spirits|liqueurs|ciders|whiskys|vodkas|rums|champagnes)$/;
@@ -361,7 +389,7 @@ export function assessProduct(product: Product): Result {
     .map((tag) => tag.replace(/^\w\w:/, "").replace(/-/g, " "))
     .join(", ");
   const text = product.ingredients.trim();
-  const reads = text && KNOWN.includes(product.language);
+  const reads = text && (product.own || KNOWN.includes(product.language));
   const { findings, codes } = readIngredients(reads ? text : tagText || text);
   const add = (reason: Reason, name: string) => {
     if (!findings.some((one) => one.reason === reason && one.name === name))
@@ -412,8 +440,13 @@ export function assessProduct(product: Product): Result {
     ...(marked(/vegan/) ? (["insect", "hair", "bone"] as Reason[]) : []),
   ];
   const left = findings.filter(({ reason }) => !answered.includes(reason));
+  // In a language that is not read here, only what the database itself has
+  // recognised counts, and “nothing found” only if that is all of it.
+  const enough =
+    !!reads ||
+    (product.tags.length > 0 && product.tags.every((tag) => /^en:/.test(tag)));
   return {
-    verdict: decide(left, halal, !!(text || product.tags.length)),
+    verdict: decide(left, halal, enough),
     findings: sorted(left),
   };
 }
@@ -442,6 +475,37 @@ export function marked(
   findings: Finding[],
 ): { text: string; level: Level | null }[] {
   const levels = new Map<string, Level>();
+  const pieces: string[] = [];
+  for (const { word = "", level } of findings)
+    if (ASIAN.test(word)) {
+      levels.set(word, level);
+      // On the packet the word may be broken by a blank.
+      pieces.push(
+        [...word]
+          .map((sign) => sign.replace(/[^\p{L}\d]/u, "\\$&"))
+          .join("\\s*"),
+      );
+    }
+  if (pieces.length) {
+    const other = findings.filter(({ word = "" }) => !ASIAN.test(word));
+    return text
+      .split(
+        new RegExp(
+          `(${pieces.sort((a, b) => b.length - a.length).join("|")})`,
+          "u",
+        ),
+      )
+      .flatMap((part, i) =>
+        i % 2
+          ? [
+              {
+                text: part,
+                level: levels.get(part.replace(/\s/g, "")) ?? null,
+              },
+            ]
+          : marked(part, other),
+      );
+  }
   for (const { word = "", level } of findings)
     // An E-number is one piece; of several words each long one counts.
     for (const part of /^e[ -]?\d/.test(word)
@@ -449,8 +513,12 @@ export function marked(
       : word.split(/[^\p{L}]+/u).filter((one) => one.length > 2))
       levels.set(part, level);
   const parts: { text: string; level: Level | null }[] = [];
-  for (const part of text.split(/(\bE[ -]?\d{3,4}[a-j]?\b|[\p{L}\p{M}]+)/iu)) {
-    const level = levels.get(plain(part).replace(/[ -]/g, "")) ?? null;
+  for (const part of text.split(
+    /(\bE[ -]?\d{3,4}[a-j]?\b|\b\d{3,4}[a-j]?\b|[\p{L}\p{M}]+)/iu,
+  )) {
+    const key = plain(part).replace(/[ -]/g, "");
+    const level =
+      levels.get(/^\d{3,4}[a-j]?$/.test(key) ? `e${key}` : key) ?? null;
     const last = parts.at(-1);
     if (last && last.level === level) last.text += part;
     else if (part) parts.push({ text: part, level });
@@ -481,6 +549,7 @@ const HEADINGS =
   );
 /** Whether a list of contents was photographed at all, or something else. */
 export const isList = (text: string) =>
+  ASIAN_LIST.test(text.replace(/\s/g, "")) ||
   plain(text)
     .split(/[^\p{L}\d]+/u)
     .some(
@@ -491,6 +560,10 @@ export const isList = (text: string) =>
 export const mend = (text: string) =>
   text
     .replace(/(\p{L})[-¬]\s*\n\s*(\p{Ll})/gu, "$1$2")
+    .replace(
+      /(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー、,])\s*\n\s*(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])/gu,
+      "",
+    )
     .replace(/\s+/g, " ")
     .replace(/[\p{L}\p{M}\d|]{6,}/gu, (word) => {
       const letters = plain(word);

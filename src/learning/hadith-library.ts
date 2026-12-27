@@ -2,6 +2,7 @@ import { L } from "../core/language.ts";
 import { HADITH_IDS } from "../hadith/links.ts";
 import type { HadithRef } from "../hadith/links.ts";
 import { westernDigits } from "../library/corpus.ts";
+import { sourceName } from "../companion/sources.ts";
 import { esc, icon } from "../ui/shared.ts";
 
 // Curated reference summaries, NOT verbatim hadith translations.
@@ -286,7 +287,7 @@ export function hadithLibraryView(): string {
 }
 export function hadithCard(h: HadithNote): string {
   return `<article class="card hadith-entry" data-hadith="${esc(h.id)}" data-topic="${esc(h.topic)}">
-    <div class="hadith-entry-top"><span class="pill">${esc(topicLabel(h.topic))}</span><span class="small">${esc(h.ref)}</span></div>
+    <div class="hadith-entry-top"><span class="pill">${esc(topicLabel(h.topic))}</span><span class="small">${esc(sourceName(h.ref))}</span></div>
     <h3>${esc(L(h.title, h.titleBn))}</h3>
     <p>${esc(L(h.meaning, h.meaningBn))}</p>
     <a class="button secondary" href="#hadith/${h.hadith}">${L("Read the full hadith", "পুরো হাদিস পড়ুন")}</a>
@@ -307,7 +308,7 @@ export function mountHadithLibrary(host: HTMLElement): () => void {
       : `<section class="card"><p>${L("No hadith found. Try a different topic or keyword.", "কোনো হাদিস পাওয়া যায়নি। অন্য বিষয় বা শব্দ দিয়ে খুঁজুন।")}</p></section>`;
     status.textContent = L(
       `${found.length} of ${CURATED_HADITH.length} narrations shown`,
-      `${CURATED_HADITH.length}টির মধ্যে ${found.length}টি বর্ণনা দেখানো হচ্ছে`,
+      `${CURATED_HADITH.length.toLocaleString("bn-BD")}টির মধ্যে ${found.length.toLocaleString("bn-BD")}টি বর্ণনা দেখানো হচ্ছে`,
     );
   };
   search.addEventListener("input", render);

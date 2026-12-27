@@ -130,11 +130,15 @@ export function settingsView(
         "qr-code",
       ],
     ];
+    const row = (glyph: string, title: string, detail: string) =>
+      `<span class="settings-item-icon">${icon(glyph)}</span><span class="settings-item-copy"><strong>${esc(title)}</strong>${detail}</span><span class="settings-chevron" aria-hidden="true">${icon("chevron-right")}</span>`;
     const link = ([key, title, detail, glyph]: string[]) =>
-      `<a class="settings-item" href="#${["privacy", "references", "days/moon"].includes(key) ? key : "settings/" + key}"><span class="settings-item-icon">${icon(glyph)}</span><span class="settings-item-copy"><strong>${esc(title)}</strong><span class="small" ${key === "location" || (key === "mosque" && table) ? "data-no-translate" : ""} ${key === "reminders" ? 'id="reminder-settings-summary"' : key === "appearance" ? 'id="settings-appearance-summary"' : ""}>${esc(detail)}</span></span><span class="settings-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a>`;
-    const group = (id: string, title: string, items: string[][]) =>
-      `<section class="settings-group"><h3 id="settings-group-${id}">${esc(title)}</h3><nav class="settings-grid" aria-label="${esc(title)}">${items.map(link).join("")}</nav></section>`;
-    return `<div class="settings-overview">${group("prayer", L("Prayer & location", "সালাত ও অবস্থান"), [entries[0], entries[1], entries[2], entries[4], entries[7]])}${group("personal", L("Your experience", "আপনার অভিজ্ঞতা"), [entries[3], entries[5], entries[6]])}${group("device", L("App & privacy", "অ্যাপ ও গোপনীয়তা"), [entries[10], entries[8], entries[9]])}</div>`;
+      `<a class="settings-item" href="#${["privacy", "references", "days/moon"].includes(key) ? key : "settings/" + key}">${row(glyph, title, `<span class="small" ${key === "location" || (key === "mosque" && table) ? "data-no-translate" : ""} ${key === "reminders" ? 'id="reminder-settings-summary"' : key === "appearance" ? 'id="settings-appearance-summary"' : ""}>${esc(detail)}</span>`)}</a>`;
+    const tour = `<button type="button" id="show-tour" class="settings-item">${row("compass", L("Show me around", "অ্যাপটি ঘুরে দেখুন"), `<span class="small">${L("A short tour", "সংক্ষিপ্ত পরিচিতি")}</span>`)}</button>`;
+    const update = `<button type="button" id="check-update" class="settings-item">${row("refresh-cw", L("Check for updates", "আপডেট দেখুন"), `<span id="check-update-status" class="small" role="status">${L("Get the newest version", "সর্বশেষ সংস্করণ নিন")}</span>`)}</button>`;
+    const group = (id: string, title: string, items: string[][], more = "") =>
+      `<section class="settings-group"><h3 id="settings-group-${id}">${esc(title)}</h3><nav class="settings-grid" aria-label="${esc(title)}">${items.map(link).join("")}${more}</nav></section>`;
+    return `<div class="settings-overview">${group("prayer", L("Prayer & location", "সালাত ও অবস্থান"), [entries[0], entries[1], entries[2], entries[4], entries[7]])}${group("personal", L("Your experience", "আপনার অভিজ্ঞতা"), [entries[3], entries[5], entries[6]])}${group("device", L("App & privacy", "অ্যাপ ও গোপনীয়তা"), [entries[10], entries[8], entries[9]], tour + update)}</div>`;
   }
   if (section === "appearance")
     return back + heading(L("Appearance", "চেহারা")) + appearancePicker(theme);
@@ -245,7 +249,7 @@ export function settingsView(
               <details class="settings-adjustments">
                 <summary><span>${L("Fine adjustments in minutes", "মিনিটে সময় সমন্বয়")}</span><span class="small">${L("Optional · minutes", "ঐচ্ছিক · মিনিট")}</span></summary>
                 
-                <div class="form-grid">${EVENT_IDS.map((id) => `<div><label for="offset-${id}">${LABELS[id]} ${L("adjustment", "সমন্বয়")}</label><input id="offset-${id}" name="offset-${id}" type="number" min="-60" max="60" step="1" required value="${s.adjustments[id]}"></div>`).join("")}</div>
+                <div class="form-grid">${EVENT_IDS.map((id) => `<div><label for="offset-${id}"><span>${LABELS[id]}</span> ${L("adjustment", "সমন্বয়")}</label><input id="offset-${id}" name="offset-${id}" type="number" min="-60" max="60" step="1" required value="${s.adjustments[id]}"></div>`).join("")}</div>
               </details>
             </fieldset>
           </section>
@@ -268,7 +272,14 @@ export function settingsView(
         .join("")}</select></form>`
     );
   if (section === "reminders")
-    return back + heading(remindersName()) + '<div id="reminders-panel"></div>';
+    return (
+      back +
+      heading(remindersName()) +
+      '<div id="reminders-panel"></div>' +
+      (native
+        ? ""
+        : `<section class="card adhan-listen"><h2>${L("Listen to the adhan", "আযান শুনুন")}</h2><button type="button" class="button secondary" data-play-adhan>${icon("play")}<span>${L("Play adhan", "আযান চালু করুন")}</span></button></section>`)
+    );
   if (section === "mosque")
     return (
       back +

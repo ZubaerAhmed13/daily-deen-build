@@ -636,6 +636,29 @@ function settled() {
   if (kind === "busy" || kind === "trouble") message = "";
   attempt = null;
 }
+/**
+ * Turns reminders on for all prayers with one tap elsewhere: the same form,
+ * never shown, does the work, so there is one way of doing it.
+ */
+export async function enableReminders(
+  settings: Settings,
+  table: Timetable | null,
+  storage: ReminderStorage,
+): Promise<void> {
+  const host = document.createElement("div");
+  host.hidden = true;
+  document.body.append(host);
+  mountReminders(host, settings, table, storage);
+  host.querySelector<HTMLButtonElement>("#reminders-enable")!.click();
+  // The question itself has been answered by then; the rest goes on alone.
+  while (busy && Notification.permission === "default")
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  const wait = setInterval(() => {
+    if (busy) return;
+    clearInterval(wait);
+    host.remove();
+  }, 1000);
+}
 export function mountReminders(
   host: HTMLElement,
   settings: Settings,

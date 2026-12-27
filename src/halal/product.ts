@@ -1,4 +1,5 @@
 import type { Product } from "./assess.ts";
+import { whole } from "./recent.ts";
 
 /** Eight, twelve or thirteen digits whose last one proves the others. */
 export function barcode(text: string): string | null {
@@ -74,7 +75,40 @@ export async function fetchProduct(
   );
   if (!response.ok && response.status !== 404)
     throw Error(`Open Food Facts ${response.status}`);
-  const product = readProduct(code, await response.json());
+  let product = readProduct(code, await response.json());
+  if (!product?.ingredients && !product?.tags.length)
+    product = join(product, await listed(code, signal));
+  signal.throwIfAborted();
   kept.set(code, product);
   return product;
 }
+/** Korean barcodes begin with 880; the American list has the rest it knows. */
+async function listed(
+  code: string,
+  signal: AbortSignal,
+): Promise<Product | null> {
+  try {
+    const response = await fetch(
+      `./api/${/^880/.test(code) ? "kr" : "us"}?code=${code}`,
+      { signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]) },
+    );
+    if (!response.ok) return null;
+    const { product } = (await response.json()) as { product: Product };
+    return whole(product) ? product : null;
+  } catch {
+    return null;
+  }
+}
+/** The list of one, with the picture and marks of the other. */
+export const join = (
+  open: Product | null,
+  list: Product | null,
+): Product | null =>
+  open && list
+    ? {
+        ...open,
+        ingredients: list.ingredients,
+        language: list.language,
+        list: list.list,
+      }
+    : (open ?? list);

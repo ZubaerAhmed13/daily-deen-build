@@ -2,28 +2,22 @@ import { hijriNow, myCalendar } from "../core/hijri.ts";
 import { L } from "../core/language.ts";
 import { place } from "../core/place.ts";
 import { esc, icon } from "../ui/shared.ts";
-import { whenText } from "./days.ts";
-import { dayFor, specialDays } from "./days-data.ts";
 import { readGoals } from "./goals-state.ts";
+import { highlights, shortTitle } from "./highlight.ts";
 
 /**
- * The highlight on Today shows the picture of today's special day, or of the
- * next one, and leads to what to do on it.
+ * The highlight on Today wears the picture of the special day that is here or
+ * near, and names the next one too when two fall together.
  */
 function dress(hero: HTMLElement, today: string): void {
   const calendar = myCalendar(localStorage);
   const zone = place.location?.timeZone;
-  const date = zone
-    ? hijriNow(calendar, new Date(), zone, place.maghrib).date
-    : today;
-  const now = dayFor(date, calendar);
-  const day =
-    now ?? specialDays(today, calendar, 60).find(({ id }) => id !== "shawwal");
-  if (!day) return;
-  const when =
-    now && date !== today && day.date === date
-      ? L("Tonight", "আজ রাত")
-      : whenText(day, today);
+  const evening =
+    !!zone &&
+    hijriNow(calendar, new Date(), zone, place.maghrib).date !== today;
+  const near = highlights(today, evening, calendar);
+  if (!near.length) return;
+  const [{ day }] = near;
   hero.style.setProperty(
     "--hero-picture",
     `url("${new URL(`days/${day.id}.webp`, document.baseURI).href}")`,
@@ -33,7 +27,12 @@ function dress(hero: HTMLElement, today: string): void {
   hero.classList.add("has-picture");
   hero.insertAdjacentHTML(
     "beforeend",
-    `<a class="hero-day" href="#days/${day.id}"><span><strong>${esc(L(...(day.short ?? day.title)))}</strong> · ${esc(when)}</span>${icon("chevron-right")}</a>`,
+    `<div class="hero-days">${near
+      .map(
+        ({ day, when }) =>
+          `<a class="hero-day" href="#days/${day.id}"><span><strong>${esc(shortTitle(day))}</strong> · ${esc(when)}</span>${icon("chevron-right")}</a>`,
+      )
+      .join("")}</div>`,
   );
 }
 /** One quiet row each for a plan or a month that is running. */

@@ -37,15 +37,27 @@ self.addEventListener('message',event=>{
 });
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const controller=new AbortController();
- const deadline=setTimeout(()=>controller.abort(new Error('Offline setup timed out')),30000);
+ const deadline=setTimeout(()=>controller.abort(new Error('Offline setup timed out')),120000);
  let writing=false;
  publishProgress('checking',0);
  try{
   // Validate every response before opening or writing the release cache.
+  const digest=async response=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+  // Files that did not change come from the release already on this device, so
+  // an update is small. The page itself always comes from the new release.
+  const earlier=await Promise.all((await caches.keys()).filter(name=>name.startsWith(PREFIX)&&name!==CACHE).reverse().map(name=>caches.open(name)));
+  const page=new URL('index.html',self.registration.scope).href;
+  const kept=async(url,expected)=>{
+   if(url===page||url===self.registration.scope)return null;
+   for(const store of earlier){const hit=await store.match(url);if(hit&&await digest(hit)===expected)return hit;}
+   return null;
+  };
   const verified=await Promise.all(ENTRIES.map(async([url,expected])=>{
+   const own=await kept(url,expected).catch(()=>null);
+   if(own){controller.signal.throwIfAborted();publishProgress('checking',progress.completed+1);return [url,own];}
    const response=await fetch(new Request(url,{cache:'reload',credentials:'same-origin',signal:controller.signal}));
    if(!response.ok||response.redirected)throw new Error('Offline asset unavailable');
-   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+   const hash=await digest(response);
    controller.signal.throwIfAborted();
    if(hash!==expected)throw new Error('Offline release content mismatch');
    publishProgress('checking',progress.completed+1);

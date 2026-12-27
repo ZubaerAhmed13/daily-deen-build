@@ -2,12 +2,19 @@ import { hear, native } from "./native/bridge.ts";
 import type { createAdhanSound } from "./reminders/adhan-sound.ts";
 import { mountContinuations, paintContinuations } from "./ui/continuation.ts";
 import {
+  enableReminders,
   mountReminders,
   refreshReminders,
   showReminderStatus,
 } from "./reminders/client.ts";
 import { mountLocalization, translateText } from "./ui/localize.ts";
-import { setLanguage, getLanguage, locale, L } from "./core/language.ts";
+import {
+  setLanguage,
+  getLanguage,
+  locale,
+  L,
+  LANGUAGE_KEY,
+} from "./core/language.ts";
 import { homeExtras, mountHomeExtras } from "./ui/home-extras.ts";
 import { namesView, mountNames } from "./learning/names.ts";
 import { learningView, mountLearning } from "./learning/view.ts";
@@ -33,6 +40,7 @@ import "./shell.css";
 import "./now.css";
 import "./simple.css";
 import "./pages.css";
+import "./today-daily.css";
 
 import { TravelDraft } from "./core/travel-view.ts";
 import { LocationChoice, sameCity } from "./core/location-choice.ts";
@@ -64,6 +72,7 @@ import {
   readSettings,
   saveSettings,
   applySettingsEdit,
+  SETTINGS_KEY,
   TABLE_KEY,
 } from "./core/settings.ts";
 import { validateSettings } from "./core/settings.ts";
@@ -133,34 +142,35 @@ const root = document.querySelector<HTMLDivElement>("#app")!;
 const currentTheme = mountAppearance(root, storage);
 const nav = [
   ["today", "Today", "house"],
-  ["timetable", "Timetable", "calendar-days"],
+  ["timetable", "Timetable"],
   ["qibla", "Qibla", "compass"],
-  ["help", "Compass help", "book-heart"],
+  ["help", "Compass help"],
   ["library", "More", "layout-grid"],
   ["quran", "Qur’an", "book-open"],
-  ["duas", "Duas", "hand-heart"],
-  ["ramadan", "Ramadan", "moon-star"],
-  ["zakat", "Zakat calculator", "wallet"],
+  ["duas", "Duas"],
+  ["ramadan", "Ramadan"],
+  ["zakat", "Zakat"],
   ["dhikr", "Dhikr", "orbit"],
-  ["tracker", "Prayer history", "clock"],
-  ["dates", "Date converter", "calendar-days"],
-  ["calendar", "Prayer calendar", "calendar-days"],
+  ["tracker", "Prayer history"],
+  ["dates", "Date converter"],
+  ["calendar", "Prayer calendar"],
   ["settings", "Settings", "settings"],
-  ["guide", "Prayer guide", "book-heart"],
-  ["alifba", "AlifBa", "languages"],
-  ["hadith", "Hadith", "scroll-text"],
-  ["imam", "Imam guidance", "users-round"],
-  ["names", "Beautiful names", "star"],
-  ["verses", "Saved verses", "bookmark"],
-  ["adhkar", "Daily adhkar", "sun"],
-  ["goals", "My goals", "check"],
-  ["days", "Special days", "moon-star"],
-  ["privacy", "Privacy", "settings"],
-  ["references", "References", "book-open"],
-  ["halal", "Halal check", ""],
+  ["guide", "Prayer guide"],
+  ["alifba", "AlifBa"],
+  ["hadith", "Hadith"],
+  ["imam", "Imam guidance"],
+  ["names", "Beautiful names"],
+  ["verses", "Saved verses"],
+  ["adhkar", "Daily adhkar"],
+  ["goals", "My goals"],
+  ["days", "Special days"],
+  ["privacy", "Privacy"],
+  ["references", "References"],
+  ["halal", "Halal check"],
+  ["ask", "Ask"],
 ];
 /** Opened from the library or settings, and loaded only then. */
-const COMPANION = ["adhkar", "goals", "days", "privacy", "references"];
+const COMPANION = ["adhkar", "goals", "days", "privacy", "references", "ask"];
 /** Five tabs on a phone; a wide screen has room for Settings as well. */
 const TABS = ["today", "quran", "qibla", "dhikr", "library", "settings"];
 function routePath(): string {
@@ -343,15 +353,10 @@ function render() {
     place.maghrib = null;
   }
   const section = nav.find(([key]) => key === view) ?? nav[0];
-  const sectionTitle =
-    view === "zakat"
-      ? L("Zakat", "যাকাত")
-      : view === "halal"
-        ? L("Halal check", "হালাল যাচাই")
-        : translateText(section[1]);
+  const sectionTitle = translateText(section[1]);
   const activeNav = TABS.includes(view)
     ? view
-    : view === "timetable"
+    : view === "timetable" || view === "ask"
       ? "today"
       : view === "verses"
         ? "quran"
@@ -362,7 +367,9 @@ function render() {
             : "library";
   offerHalal(halalHere());
   const libraryTool = CATEGORIES.find(([key]) => key === view);
-  const inner = ["hadith", "days", "guide", "quran", "halal"].includes(view)
+  const inner = ["hadith", "days", "guide", "quran", "halal", "ask"].includes(
+    view,
+  )
     ? routePath().split("/")[1]
     : "";
   const crumb = libraryTool
@@ -377,7 +384,9 @@ function render() {
       ? ["settings", L("Settings", "সেটিংস")]
       : view === "help"
         ? ["qibla", L("Qibla", "কিবলা"), L("Back to compass", "কম্পাসে ফিরুন")]
-        : null;
+        : inner
+          ? [view, sectionTitle]
+          : null;
   if (
     libraryTool ||
     view === "privacy" ||
@@ -446,8 +455,6 @@ function render() {
                                       today,
                                       new Date(),
                                       locationConfirmed,
-                                      readLibraryState(storage).state
-                                        .readingPlace,
                                       halalHome(),
                                     );
   } catch (error) {
@@ -830,6 +837,7 @@ function saySaved() {
   }, 2200);
 }
 function bind() {
+  document.querySelector("#show-tour")?.addEventListener("click", showTour);
   const preferences = document.querySelector<HTMLFormElement>("#preferences");
   if (preferences) {
     preferences.addEventListener(
@@ -934,35 +942,9 @@ function bind() {
         async (position) => {
           try {
             if (!current()) return;
-            const { latitude, longitude, accuracy } = position.coords;
-            if (
-              !Number.isFinite(accuracy) ||
-              accuracy < 0 ||
-              accuracy > 5000 ||
-              !Number.isFinite(position.timestamp) ||
-              Date.now() - position.timestamp > 120000 ||
-              position.timestamp - Date.now() > 60000
-            )
-              throw Error(
-                "A fresh, more precise location reading is needed. Try again or choose a place.",
-              );
-            const [{ suggestTimeZone }, { reverseCity }] = await Promise.all([
-              import("./core/time-zone.ts"),
-              import("./core/reverse-city.ts"),
-            ]);
+            const { placeHere } = await import("./core/here.ts");
+            const candidate = await placeHere(position);
             if (!current()) return;
-            const name = await reverseCity(
-              latitude,
-              longitude,
-              new AbortController().signal,
-            );
-            if (!current()) return;
-            const candidate = {
-              name,
-              latitude,
-              longitude,
-              timeZone: suggestTimeZone(latitude, longitude),
-            };
             if (locationConfirmed && sameCity(settings.location, candidate)) {
               message(
                 L(
@@ -1229,9 +1211,98 @@ mountPlaces();
 // An installed app asks the browser not to clear what is saved in it.
 if (matchMedia("(display-mode: standalone)").matches)
   void navigator.storage?.persist?.().catch(() => false);
+/** Nothing was ever chosen here: the app introduces itself first. */
+const WELCOME_KEY = "islamic-companion.welcome.v1";
+function isNew(): boolean {
+  if (locationConfirmed || route() !== "today") return false;
+  try {
+    return [SETTINGS_KEY, LANGUAGE_KEY, WELCOME_KEY, TABLE_KEY].every(
+      (key) => localStorage.getItem(key) === null,
+    );
+  } catch {
+    return false;
+  }
+}
+const tour = () =>
+  void import("./ui/tour.ts")
+    .then(({ startTour }) => startTour(root))
+    .catch(() => {});
+function showTour() {
+  addEventListener("hashchange", () => setTimeout(tour, 250), { once: true });
+  location.hash = "today";
+}
+async function welcome() {
+  const page = document.documentElement;
+  page.dataset.welcome = "";
+  try {
+    const { mountWelcome } = await import("./ui/welcome.ts");
+    mountWelcome({
+      language(value) {
+        setLanguage(value);
+        safeRender();
+      },
+      place(location) {
+        settings = { ...settings, location };
+        locationConfirmed = true;
+        invalidateLocation();
+        today = dateKey(new Date(), location.timeZone);
+        selectedDate = today;
+        notice = saveSettings(storage, settings) ?? "";
+        safeRender();
+      },
+      async adhan(yes) {
+        if (native) (await import("./native/app.ts")).answerAdhan(yes);
+        else if (yes) await enableReminders(settings, table, storage);
+      },
+      end() {
+        welcoming = false;
+        keepHadiths();
+        safeRender();
+        tour();
+      },
+    });
+  } catch {
+    welcoming = false;
+  }
+  delete page.dataset.welcome;
+}
+let welcoming = isNew();
 safeRender();
 arrive();
+if (welcoming) void welcome();
 startPwa();
+/**
+ * The hadiths come onto the device by themselves, a little after the page is
+ * up, so that they open at once and without internet. Text only, once.
+ */
+let hadithsIn: string | null = null;
+function keepHadiths() {
+  const language = getLanguage();
+  const { connection } = navigator as Navigator & {
+    connection?: { saveData?: boolean };
+  };
+  if (
+    welcoming ||
+    hadithsIn === language ||
+    !navigator.onLine ||
+    connection?.saveData
+  )
+    return;
+  hadithsIn = language;
+  import("./hadith/data.ts")
+    .then(({ keepAll }) => keepAll(language))
+    .catch(() => {
+      // Tried again when the internet or the app comes back.
+      if (hadithsIn === language) hadithsIn = null;
+    });
+}
+setTimeout(() => {
+  keepHadiths();
+  window.addEventListener("online", keepHadiths);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) keepHadiths();
+  });
+}, 4000);
 void travel.refresh();
 setInterval(() => void travel.refresh(), 5 * 60 * 1000);
 setInterval(tick, 1000);

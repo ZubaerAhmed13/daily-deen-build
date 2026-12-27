@@ -108,70 +108,6 @@
 .today-main [data-continuation] .continuation-item .small {
   font-size: 12px;
 }
-.today-main .home-widgets {
-  margin-top: 17px;
-}
-.today-main .home-widgets .section-head {
-  align-items: center;
-}
-.today-main .home-widgets .daily-featured {
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: 10px;
-}
-.today-main .home-widgets .daily-featured .daily-card {
-  padding: 16px;
-  border-radius: 16px;
-}
-.today-main .home-widgets .daily-featured .quran-arabic {
-  font-size: 1.5rem;
-  line-height: 1.85;
-}
-.today-main .home-widgets .daily-featured .verse-card {
-  padding: 0;
-}
-.today-main .daily-more {
-  margin: 12px 0 20px;
-  border: 1px solid #dce5dc;
-  border-radius: 14px;
-  background: #fcfdfb;
-}
-.today-main .daily-more > summary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  min-height: 55px;
-  padding: 12px 15px;
-  font-size: 13px;
-  font-weight: 650;
-  color: #2e5946;
-  cursor: pointer;
-  list-style: none;
-}
-.today-main .daily-more > summary::-webkit-details-marker {
-  display: none;
-}
-.today-main .daily-more > summary::after {
-  content: "+";
-  margin-left: auto;
-  font-size: 19px;
-}
-.today-main .daily-more[open] > summary::after {
-  content: "−";
-}
-.today-main .daily-more-cue {
-  color: #718074;
-  font-size: 12px;
-  font-weight: 450;
-}
-.today-main .daily-more .daily-secondary {
-  margin: 0;
-  padding: 0 12px 12px;
-}
-.today-main .daily-more .daily-card {
-  padding: 15px;
-  border-radius: 12px;
-}
 @media (max-width: 700px) {
   .today-main .page-heading {
     margin-bottom: 10px;
@@ -194,12 +130,6 @@
   }
   .today-main .today-essentials .section-head h2 {
     font-size: 18px;
-  }
-  .today-main .home-widgets .daily-featured .daily-card {
-    padding: 14px;
-  }
-  .today-main .daily-more .daily-secondary {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 350px) {

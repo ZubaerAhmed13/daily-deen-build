@@ -3,12 +3,14 @@ import { ask, native } from "../native/bridge.ts";
 import { esc } from "../ui/shared.ts";
 import { additive } from "./additives.ts";
 import type { Reason } from "./additives.ts";
+import { ASIAN } from "./asia.ts";
 import { assessProduct, assessText, isList, marked } from "./assess.ts";
 import type { Finding, Product, Result, Verdict } from "./assess.ts";
 import { CameraError, openCamera } from "./camera.ts";
 import type { Answer, Mode, Work } from "./camera.ts";
 import { icon } from "./icons.ts";
 import { barcode, fetchProduct, productPage } from "./product.ts";
+import { keepOwn, nameOwn, ownProduct } from "./own.ts";
 import { clearRecent, keepRecent, readRecent } from "./recent.ts";
 import "./halal.css";
 
@@ -49,14 +51,7 @@ const HEAD = (): Record<Verdict, [string, string, string]> => ({
     L("Nothing haram found", "হারাম কিছু পাওয়া যায়নি"),
     L("This is not a halal certificate.", "এটি হালাল সনদ নয়।"),
   ],
-  unknown: [
-    "package-search",
-    L("Not enough data", "যথেষ্ট তথ্য নেই"),
-    L(
-      "Type the ingredients from the packet below.",
-      "প্যাকেটের উপাদানগুলো নিচে লিখুন।",
-    ),
-  ],
+  unknown: ["package-search", L("Not enough data", "যথেষ্ট তথ্য নেই"), ""],
 });
 const MARK = { haram: "ban", doubt: "circle-help", note: "info" } as const;
 
@@ -72,7 +67,7 @@ const lines = (findings: Finding[]) => {
     : "";
 };
 const face = (product: Product) =>
-  `<div class="halal-product" data-no-translate><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}</span><p>${product.brand ? `<small>${esc(product.brand)}</small>` : ""}<strong>${esc(product.name)}</strong></p></div>`;
+  `<div class="halal-product" data-no-translate><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="96" height="96" decoding="async" referrerpolicy="no-referrer">` : ""}</span><p>${product.brand ? `<small>${esc(product.brand)}</small>` : ""}<strong>${esc(product.name || product.code)}</strong></p></div>`;
 const banner = (verdict: Verdict, tag = "h2") => {
   const [glyph, title] = HEAD()[verdict];
   return `<div class="halal-verdict">${icon(glyph)}<${tag}${tag === "h2" ? ' tabindex="-1"' : ""}>${title}</${tag}></div>`;
@@ -97,8 +92,11 @@ function card(
         "Compare the text with the packet.",
         "লেখাটি প্যাকেটের সঙ্গে মিলিয়ে নিন।",
       )
-    : HEAD()[result.verdict][2];
+    : result.verdict === "unknown" && product?.ingredients
+      ? L("This language is not read yet.", "এই ভাষা এখনো পড়া যায় না।")
+      : HEAD()[result.verdict][2];
   const text = product?.ingredients || photographed;
+  const own = !!product?.own;
   return `<section class="card halal-result" data-verdict="${result.verdict}">${
     product ? face(product) : ""
   }${banner(result.verdict)}${hint ? `<p>${hint}</p>` : ""}${lines(result.findings)}${text ? list(text, result.findings, product?.language) : ""}${
@@ -106,7 +104,15 @@ function card(
       ? `<button type="button" class="button secondary" data-edit>${L("Correct the text", "লেখা ঠিক করুন")}</button>`
       : ""
   }${
-    product
+    own && !product!.picture
+      ? `<label class="halal-name"><span>${L("Name of the product", "পণ্যের নাম")}</span><input type="text" maxlength="80" autocomplete="off" value="${esc(product!.name)}" data-name></label>`
+      : ""
+  }${
+    product && (own || !text)
+      ? `<button type="button" class="button ${text ? "secondary" : "primary"}" data-photo>${icon("scan-text")}<span>${text ? L("Take the photo again", "আবার ছবি তুলুন") : L("Photo of the ingredients", "উপাদানের ছবি তুলুন")}</span></button>`
+      : ""
+  }${
+    product && !own && !product.list
       ? `<a class="halal-source" href="${productPage(product.code)}" target="_blank" rel="noopener noreferrer">${L("Wrong or old? Open Food Facts", "ভুল বা পুরোনো? Open Food Facts")}${icon("external-link")}</a>`
       : ""
   }</section>`;
@@ -184,7 +190,7 @@ export function mountHalal(
       .map((product) => {
         const { verdict } = assessProduct(product);
         const [glyph, title] = HEAD()[verdict];
-        return `<a href="#halal/${product.code}" data-verdict="${verdict}"><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span><span><strong data-no-translate>${esc(product.name)}</strong><small>${icon(glyph)}${title}</small></span>${icon("chevron-right")}</a>`;
+        return `<a href="#halal/${product.code}" data-verdict="${verdict}"><span class="halal-photo">${icon("package-search")}${product.picture ? `<img src="${esc(product.picture)}" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span><span><strong data-no-translate>${esc(product.name || product.code)}</strong><small>${icon(glyph)}${title}</small></span>${icon("chevron-right")}</a>`;
       })
       .join(
         "",
@@ -206,28 +212,39 @@ export function mountHalal(
       answer.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
     if (focus) answer.scrollIntoView({ block: "nearest" });
   };
-  /** From the open database, or from the last time without internet. */
+  /** From the open database, from this person's photo, or from last time. */
   async function find(ean: string): Promise<Product | null> {
+    const own = ownProduct(localStorage, ean);
     try {
-      const product = await fetchProduct(ean, signal);
+      const listed = await fetchProduct(ean, signal);
+      const product =
+        own && !listed?.ingredients
+          ? { ...own, ...(listed && { ...listed, ...LIST(own) }) }
+          : listed;
       if (product) {
         keepRecent(localStorage, product);
         if (!signal.aborted) paintRecent();
       }
       return product;
     } catch (error) {
-      const known = readRecent(localStorage).find((one) => one.code === ean);
+      const known =
+        own ?? readRecent(localStorage).find((one) => one.code === ean);
       if (known && !signal.aborted) return known;
       throw error;
     }
   }
+  const LIST = ({ ingredients }: Product) => ({
+    ingredients,
+    language: "",
+    own: true,
+  });
   const NOT_YET = (): [string, string, string] => [
     "package-search",
     L("Not in the list yet", "তালিকায় এখনো নেই"),
     camera
       ? L(
-          "Take a photo of the ingredients instead.",
-          "এর বদলে উপাদানের ছবি তুলুন।",
+          "Take one photo of the ingredients. It is remembered for this barcode.",
+          "উপাদানের একটি ছবি তুলুন। এই বারকোডের জন্য তা মনে রাখা হবে।",
         )
       : L(
           "Type the ingredients from the packet below.",
@@ -253,8 +270,25 @@ export function mountHalal(
       const product = await find(ean);
       if (signal.aborted) return;
       show(
-        product ? card(assessProduct(product), product) : message(...NOT_YET()),
+        product
+          ? card(assessProduct(product), product)
+          : message(
+              ...NOT_YET(),
+              camera
+                ? `<button type="button" class="button primary" data-photo>${icon("scan-text")}<span>${L("Photo of the ingredients", "উপাদানের ছবি তুলুন")}</span></button>`
+                : "",
+            ),
       );
+      start(answer.querySelector("[data-photo]"), "label", ean);
+      const name = answer.querySelector<HTMLInputElement>("[data-name]");
+      name?.addEventListener("change", () => {
+        nameOwn(localStorage, ean, name.value);
+        const own = ownProduct(localStorage, ean)!;
+        keepRecent(localStorage, own);
+        paintRecent();
+        answer.querySelector(".halal-product strong")!.textContent =
+          own.name || ean;
+      });
     } catch {
       if (signal.aborted) return;
       show(
@@ -336,14 +370,21 @@ export function mountHalal(
                 tone: result.verdict,
                 html: brief(result, product),
                 details: () => open(ean),
+                ...(!product.ingredients &&
+                  !product.tags.length && { photo: ean }),
               }
-            : { tone: "unknown", html: short(...NOT_YET()) },
+            : { tone: "unknown", html: short(...NOT_YET()), photo: ean },
         );
       } catch {
-        tell({ tone: "unknown", html: short(...NO_ANSWER()) });
+        const [glyph, title] = NO_ANSWER();
+        tell({
+          tone: "unknown",
+          html: short(glyph, title, NOT_YET()[2]),
+          photo: ean,
+        });
       }
     },
-    async label(picture, progress): Promise<Answer> {
+    async label(picture, progress, ean): Promise<Answer> {
       const unclear = {
         tone: "unknown",
         html: short(
@@ -357,12 +398,19 @@ export function mountHalal(
       };
       try {
         const { readLabel } = await import("./label.ts");
-        const { text, sure } = await readLabel(picture, progress);
+        const { text, sure, weakest } = await readLabel(picture, progress);
         const result = assessText(text);
-        const words = text.match(/\p{L}{4,}/gu)?.length ?? 0;
+        const words =
+          text.match(ASIAN.test(text) ? /\p{L}{2,}/gu : /\p{L}{4,}/gu)
+            ?.length ?? 0;
         const found = result.findings.some(({ level }) => level !== "note");
         // A poor photo may hide a word, so it never says that all is well.
-        if (words < 3 || sure < (found ? 72 : 85)) return unclear;
+        if (
+          words < 3 ||
+          sure < (found ? 0.75 : 0.92) ||
+          (!found && weakest < 0.85)
+        )
+          return unclear;
         // Nor does a photo of the wrong side of the packet.
         if (result.verdict === "clear" && !isList(text))
           return {
@@ -376,6 +424,17 @@ export function mountHalal(
               ),
             ),
           };
+        if (ean) {
+          const known = await fetchProduct(ean, signal).catch(() => null);
+          const product = keepOwn(localStorage, ean, text, known);
+          keepRecent(localStorage, product);
+          if (!signal.aborted) paintRecent();
+          return {
+            tone: assessProduct(product).verdict,
+            html: brief(assessProduct(product), product),
+            details: () => (ean === code ? undefined : open(ean)),
+          };
+        }
         return {
           tone: result.verdict,
           html: brief(result, null),
@@ -412,10 +471,15 @@ export function mountHalal(
     field.style.height = `${Math.min(field.scrollHeight, 200)}px`;
   };
   field.addEventListener("input", grow);
-  const start = (button: HTMLButtonElement | null, mode: Mode) =>
+  const start = (button: HTMLButtonElement | null, mode: Mode, ean = "") =>
     button?.addEventListener("click", () => {
       button.disabled = true;
-      openCamera(signal, mode, work)
+      openCamera(signal, mode, work, ean)
+        .then(() => {
+          // The page behind shows what the photo has told.
+          if (ean && ean === code && ownProduct(localStorage, ean))
+            void look(ean);
+        })
         .catch((error) => {
           const blocked =
             error instanceof CameraError && error.problem === "blocked";

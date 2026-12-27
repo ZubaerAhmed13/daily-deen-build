@@ -1,3 +1,4 @@
+import { highlightLines } from "../companion/highlight.ts";
 import { addDays, bareTime, clock12, dateKey } from "../core/dates.ts";
 import { ANNOUNCED_KEY, MONTHS, MOON_KEY, myCalendar } from "../core/hijri.ts";
 import { getLanguage, L, locale } from "../core/language.ts";
@@ -25,6 +26,9 @@ export interface PlanDay {
   /** The five prayers, 0 where the source has no time. */
   at: number[];
   t: string[];
+  /** Special days to name, by day and from Maghrib. */
+  d?: string[];
+  e?: string[];
 }
 export function planDay(
   date: string,
@@ -38,12 +42,16 @@ export function planDay(
     (id) => day?.events.find((event) => event.id === id)?.at ?? null,
   );
   let h = "";
+  let d: string[] = [];
+  let e: string[] = [];
   try {
     const hijri = calendar.parts(date);
     const n = (value: number) =>
       value.toLocaleString(locale(), { useGrouping: false });
     const [en, bn] = MONTHS[hijri.month - 1];
     h = `${n(hijri.day)} ${L(en, bn)} ${n(hijri.year)}`;
+    d = highlightLines(date, false, calendar);
+    e = highlightLines(date, true, calendar);
   } catch {
     /* The times matter more than the date above them. */
   }
@@ -51,6 +59,8 @@ export function planDay(
     h,
     at: times.map((at) => at?.getTime() ?? 0),
     t: times.map((at) => (at ? bareTime(at, zone) : "–")),
+    ...(d.length ? { d } : {}),
+    ...(e.length ? { e } : {}),
   };
 }
 
@@ -71,7 +81,7 @@ function colors() {
 
 const daysTag = (settings: Settings, table: Timetable | null, now: Date) =>
   JSON.stringify([
-    1,
+    2,
     settings,
     settings.mode === "published" ? table : null,
     dateKey(now, settings.location.timeZone),

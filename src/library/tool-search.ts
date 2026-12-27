@@ -14,6 +14,17 @@ export function mountToolSearch(host: HTMLElement): () => void {
       count = searchCategories(query).length;
     clear.hidden = !query;
     results.innerHTML = query ? categoryGrid(query) : libraryHubCategories();
+    // The same guides as on the Ask page, loaded once somebody searches.
+    if (query.length > 2)
+      void import("../ask/index.ts")
+        .then(({ answers }) => {
+          if (input.value.trim() !== query || !results.isConnected) return;
+          const { html, found } = answers(query);
+          results.insertAdjacentHTML("beforeend", html);
+          if (found && !count)
+            status.textContent = L(`${found} answers`, `${found}টি উত্তর`);
+        })
+        .catch(() => {});
     status.textContent = !query
       ? ""
       : count
@@ -22,8 +33,8 @@ export function mountToolSearch(host: HTMLElement): () => void {
             `${count}টি উপকরণ পাওয়া গেছে`,
           )
         : L(
-            "No tools found. Try Qur’an, Dhikr or prayer guide.",
-            "কোনো উপকরণ পাওয়া যায়নি। কুরআন, যিকির বা সালাত শেখা লিখুন।",
+            "No tools found. Try other words.",
+            "কিছু পাওয়া যায়নি। অন্য শব্দে লিখুন।",
           );
   };
   const reset = () => {

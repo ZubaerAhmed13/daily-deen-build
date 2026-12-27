@@ -51,14 +51,19 @@
 #app#app .today-hero.has-picture .hero-content {
   grid-column: 1;
 }
+#app#app .hero-days {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+  margin-top: 8px;
+}
 #app#app .today-hero a.hero-day {
   display: flex;
-  grid-column: 1 / -1;
   min-height: 48px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 8px 14px;
   border: 1px solid rgb(255 255 255 / 26%);
   border-radius: 14px;
@@ -355,12 +360,6 @@
 }
 
 /* The daily verse and the daily dua share one spacing. */
-#app#app .daily-card .verse-card {
-  padding: 0;
-}
-#app#app .daily-card .verse-card + .button {
-  margin-top: 14px;
-}
 
 /* ---------- One tidy row of tools under each ayah ---------- */
 #app#app .verse-actions {
@@ -1251,9 +1250,6 @@
   justify-content: stretch;
   text-align: start;
 }
-#app#app .today-main .home-widgets {
-  margin-top: 0;
-}
 #app#app#app main .record-head :is(label, input) {
   min-height: 44px;
   margin: 0;
@@ -1429,6 +1425,9 @@
 #app#app .hadith-intro {
   padding-top: 18px;
 }
+#app#app .hadith-controls {
+  margin-top: 0;
+}
 /* White on the picture in every colour theme. */
 #app#app#app .today-hero a.hero-day :is(span, strong, svg) {
   color: #fff;
@@ -1534,57 +1533,37 @@
   text-align: center;
 }
 
-/* ---------- Halal check on the home page ---------- */
-#app#app .today-main .halal-home {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  margin: 14px 0 0;
-  padding: 14px 16px;
-}
-#app#app .halal-home a:first-child {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  min-height: 48px;
-  color: var(--e-ink);
-  text-decoration: none;
-}
-#app#app .halal-home .tile-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 0;
-  border-radius: 15px;
-}
-#app#app .halal-home .tile-icon svg {
-  width: 25px;
-  height: 25px;
-}
-#app#app .halal-home :is(strong, small) {
-  display: block;
-}
-#app#app .halal-home strong {
-  font-size: 1.05rem;
-}
-#app#app .halal-home small {
-  margin-top: 2px;
-  color: var(--e-muted);
-  font-size: 0.9rem;
-}
-#app#app .halal-home .button {
-  min-height: 48px;
-  margin: 0;
-  padding-inline: 22px;
-}
-
 /* ---------- The logo beside the name ---------- */
 #app#app .brand-logo {
   flex: none;
   width: 44px;
   height: 44px;
   border-radius: 12px;
+}
+/* ---------- Settings: rows that act instead of leading to a page ---------- */
+#app#app button.settings-item {
+  width: 100%;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+#app#app #check-update:disabled {
+  opacity: 1;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app#app #check-update:disabled .settings-item-icon svg {
+    animation: update-turn 1s linear infinite;
+  }
+}
+@keyframes update-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#app#app #apply-app-update {
+  flex: none;
+  white-space: nowrap;
 }

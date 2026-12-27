@@ -8,6 +8,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Comparator;
 import java.util.List;
 import org.json.JSONArray;
@@ -20,6 +21,7 @@ import org.json.JSONObject;
  */
 final class Plan {
     static final int PRAYERS = 5;
+    static final int DHUHR = 1;
     static final int MAGHRIB = 3;
     static final int NOW = 0;
     static final int SOON = 1;
@@ -135,6 +137,36 @@ final class Plan {
         long maghrib = at(day, MAGHRIB);
         JSONObject entry = days.optJSONObject(maghrib > 0 && now >= maghrib ? day + 1 : day);
         return entry == null ? "" : entry.optString("h");
+    }
+
+    /** The day this moment falls on: the one whose Dhuhr is on this date. */
+    int today(long now) {
+        Calendar date = Calendar.getInstance();
+        date.setTimeInMillis(now);
+        int year = date.get(Calendar.YEAR);
+        int of = date.get(Calendar.DAY_OF_YEAR);
+        for (int day = 0; day < days.length(); day++) {
+            date.setTimeInMillis(at(day, DHUHR));
+            if (date.get(Calendar.YEAR) == year && date.get(Calendar.DAY_OF_YEAR) == of) {
+                return day;
+            }
+        }
+        return -1;
+    }
+
+    /** Special days here or near, the main one first; empty on other days. */
+    String[] special(int day, long now) {
+        long maghrib = at(day, MAGHRIB);
+        JSONObject entry = days.optJSONObject(day);
+        JSONArray lines =
+                entry == null
+                        ? null
+                        : entry.optJSONArray(maghrib > 0 && now >= maghrib ? "e" : "d");
+        String[] found = new String[lines == null ? 0 : lines.length()];
+        for (int i = 0; i < found.length; i++) {
+            found[i] = lines.optString(i);
+        }
+        return found;
     }
 
     /** The first prayer after this moment, or null when the plan has run out. */

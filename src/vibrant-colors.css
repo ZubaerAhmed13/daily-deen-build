@@ -204,36 +204,6 @@ body:has(.today-main) {
   color: #145744;
 }
 
-.today-main .home-widgets #customize-home {
-  border-color: #ddd0ee;
-  background: var(--v-lavender-soft);
-  color: var(--v-lavender-ink);
-}
-
-.today-main .home-widgets .daily-featured .daily-card {
-  border-color: #e9ddba;
-  background:
-    radial-gradient(
-      circle at 98% 0%,
-      rgba(250, 223, 166, 0.2),
-      transparent 33%
-    ),
-    #fffefa;
-}
-
-.today-main .home-widgets .daily-featured .quran-arabic {
-  color: #11684f;
-}
-
-.today-main .daily-more {
-  border-color: #d8d0ee;
-  background: linear-gradient(150deg, #fcfaff, #fffefa);
-}
-
-.today-main .daily-more > summary {
-  color: var(--v-lavender-ink);
-}
-
 .library-resume .continuation-card {
   border-color: #bae0d5;
   background: linear-gradient(140deg, #e7f6ed, #f7fdf8);

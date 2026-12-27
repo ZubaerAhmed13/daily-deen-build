@@ -1,0 +1,289 @@
+/* ---------- Today, below the prayers ---------- */
+#app#app .now-tiles,
+#app#app .day-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#app#app .now-tiles {
+  margin: 14px 0 12px;
+}
+#app#app#app :is(.now-tile, .day-tile, .day-reading) {
+  margin: 0;
+  overflow: clip;
+}
+#app#app#app .now-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 14px;
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .now-tile > a:first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+#app#app .day-picture {
+  display: block;
+  height: 86px;
+  margin: 0 -14px 12px;
+  overflow: hidden;
+  background: var(--e-tint);
+}
+#app#app .day-picture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#app#app :is(.now-tile, .day-tile) strong {
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+#app#app :is(.now-tile, .day-tile) small {
+  margin-top: 2px;
+  color: var(--e-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+#app#app#app .now-tile .button {
+  width: 100%;
+  min-height: 46px;
+  margin: 12px 0 0;
+  padding-inline: 10px;
+}
+#app#app .now-tile .button svg {
+  width: 20px;
+  height: 20px;
+}
+/* Alone in the row, the tile lies down. */
+#app#app#app .now-tile:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(96px, 36%) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  justify-items: start;
+  column-gap: 16px;
+  min-height: 136px;
+  padding: 0 14px 0 0;
+}
+#app#app .now-tile:only-child .day-picture {
+  grid-area: 1 / 1 / -1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#app#app .now-tile:only-child .day-picture svg {
+  position: absolute;
+  inset: 0;
+}
+#app#app .now-tile:only-child .day-picture {
+  position: relative;
+}
+#app#app .now-tile:only-child strong {
+  grid-area: 2 / 2;
+}
+#app#app .now-tile:only-child small {
+  grid-area: 3 / 2;
+}
+#app#app#app .now-tile:only-child .button {
+  grid-area: 4 / 2;
+  width: auto;
+  margin: 10px 0 0;
+  padding-inline: 24px;
+}
+
+#app#app .for-today {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+#app#app .for-today > h2 {
+  margin: 0 4px;
+  font-size: 1.35rem;
+}
+#app#app .for-today > p:empty {
+  display: none;
+}
+#app#app#app .day-reading {
+  padding: 0;
+}
+#app#app .day-reading > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 16px 18px 12px;
+}
+#app#app .day-reading > header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+#app#app .day-reading > header span {
+  color: var(--e-muted);
+  font-size: 0.95rem;
+}
+#app#app .day-reading > .day-picture {
+  height: 116px;
+  margin: 0;
+}
+#app#app .day-reading > div > p {
+  margin: 0;
+  padding: 0 18px 18px;
+}
+#app#app#app .day-reading :is(.study-verse, .verse-card) {
+  overflow: clip;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#app#app .day-reading .verse-card .quran-arabic {
+  margin: 14px 18px 8px;
+  line-height: 2.1;
+}
+#app#app .day-reading .verse-card .say {
+  margin: 0 18px 8px;
+}
+#app#app .day-reading .verse-card .verse-meaning {
+  margin: 0 18px 18px;
+}
+#app#app .day-reading .verse-tafsir {
+  margin: 0 12px 12px;
+}
+#app#app .day-reading .verse-number {
+  border-radius: 16px;
+}
+
+#app#app#app .day-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 16px;
+  color: var(--e-ink);
+  text-decoration: none;
+}
+#app#app .day-kind {
+  margin-bottom: 2px;
+  color: var(--e-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+#app#app .day-tile small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+#app#app .day-tile .day-name {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  background: radial-gradient(circle at 50% 0, #1f6b57, #0d3a30);
+  color: #f3d894;
+  font-family: var(--font-arabic, "Amiri Quran"), serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+#app#app :is(.now-tile, .day-tile):active {
+  background: var(--e-tint);
+}
+#app#app .adhan-listen {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+#app#app .adhan-listen h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+@media (min-width: 701px) {
+  #app#app .day-picture {
+    height: 120px;
+  }
+}
+/* Reading or listening goes on from one plain row. */
+#app#app#app .today-main .continuation-card {
+  margin: 0;
+  padding: 4px 0;
+}
+#app#app .today-main .continuation-card .section-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#app#app#app .today-main .continuation-actions {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+#app#app#app .today-main .continuation-item {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: 60px;
+  padding: 10px 44px 10px 18px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: start;
+}
+#app#app#app .today-main .continuation-item + .continuation-item {
+  border-top: 1px solid var(--e-sep);
+}
+#app#app#app .today-main .continuation-item .eyebrow {
+  margin: 0;
+  color: var(--e-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#app#app#app .today-main .continuation-item strong {
+  color: var(--e-ink);
+  font-size: 1.05rem;
+}
+#app#app .today-main .continuation-item::after {
+  position: absolute;
+  inset-block-start: calc(50% - 5px);
+  inset-inline-end: 22px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--e-accent);
+  border-width: 2px 2px 0 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* While the app introduces itself, the page behind stays out of sight. */
+html[data-welcome] #app {
+  visibility: hidden;
+}
+/* The way to Ask, looking like the field it opens. */
+#app#app#app a.ask-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin: 14px 0 0;
+  padding: 0 18px;
+  border: 1.5px solid var(--e-sep-strong);
+  border-radius: 18px;
+  background: var(--e-surface);
+  color: var(--e-muted);
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+#app#app .ask-line svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}

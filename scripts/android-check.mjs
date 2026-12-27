@@ -276,6 +276,16 @@ check(
   ),
 );
 
+const named = plan.days
+  .slice(0, 3)
+  .flatMap(({ d, e }) => [...(d ?? []), ...(e ?? [])]);
+quietly(() => shell("uiautomator dump /sdcard/ui.xml"));
+const onHome = quietly(() => shell("cat /sdcard/ui.xml"));
+check(
+  `the widget names the special days (${[...new Set(named)].join(", ") || "none now"})`,
+  !named.length || named.some((line) => onHome.includes(line)),
+);
+
 // A real prayer, with the app closed.
 const soon = () => {
   const now = Number(shell("date +%s").trim()) * 1000;

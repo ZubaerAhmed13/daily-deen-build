@@ -33,15 +33,15 @@ export function verifiedStore(base: string, cacheName: string) {
       return null;
     }
   };
-  async function read(ref: FileRef): Promise<unknown> {
+  async function body(ref: FileRef): Promise<ArrayBuffer> {
     const url = address(ref).href;
     const cache = await open();
     const saved = await cache?.match(url).catch(() => undefined);
     const response = saved ?? (await fetch(url));
     if (!response.ok) throw Error("Text unavailable");
     const copy = response.clone();
-    const body = await response.arrayBuffer();
-    const hash = await digest(body);
+    const bytes = await response.arrayBuffer();
+    const hash = await digest(bytes);
     if (hash && hash !== ref.sha256) {
       await cache?.delete(url);
       throw Error("Text did not match its source");
@@ -50,8 +50,10 @@ export function verifiedStore(base: string, cacheName: string) {
       await cache?.put(url, copy).catch(() => {
         /* Reading still works when storage is full or blocked. */
       });
-    return JSON.parse(new TextDecoder().decode(body));
+    return bytes;
   }
+  const read = async (ref: FileRef): Promise<unknown> =>
+    JSON.parse(new TextDecoder().decode(await body(ref)));
   async function state(files: FileRef[]) {
     const cache = await open();
     const hits = await Promise.all(
@@ -67,15 +69,15 @@ export function verifiedStore(base: string, cacheName: string) {
   async function saveAll(
     files: FileRef[],
     current: FileRef[],
-    progress: (done: number, total: number) => void,
-    signal: AbortSignal,
+    progress: (done: number, total: number) => void = () => {},
+    signal?: AbortSignal,
   ): Promise<void> {
     const cache = await open();
     if (!cache) throw Error("Offline storage is unavailable");
     let done = 0;
     for (const ref of files) {
-      signal.throwIfAborted();
-      await read(ref);
+      signal?.throwIfAborted();
+      if (!(await cache.match(address(ref).href))) await body(ref);
       progress(++done, files.length);
     }
     if ((await state(files)).saved < files.length)
