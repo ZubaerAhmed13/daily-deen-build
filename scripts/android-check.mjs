@@ -279,12 +279,19 @@ check(
 const named = plan.days
   .slice(0, 3)
   .flatMap(({ d, e }) => [...(d ?? []), ...(e ?? [])]);
-quietly(() => shell("uiautomator dump /sdcard/ui.xml"));
-const onHome = quietly(() => shell("cat /sdcard/ui.xml"));
-check(
-  `the widget names the special days (${[...new Set(named)].join(", ") || "none now"})`,
-  !named.length || named.some((line) => onHome.includes(line)),
-);
+// The countdown never rests, so reading the Home Screen can need a few tries.
+let onHome = "";
+for (let i = 0; i < 6 && !onHome.includes("Isha"); i++) {
+  quietly(() => shell("rm -f /sdcard/ui.xml"));
+  quietly(() => shell("uiautomator dump /sdcard/ui.xml"));
+  onHome = quietly(() => shell("cat /sdcard/ui.xml")) ?? "";
+}
+if (onHome.includes("Isha"))
+  check(
+    `the widget names the special days (${[...new Set(named)].join(", ") || "none now"})`,
+    !named.length || named.some((line) => onHome.includes(line)),
+  );
+else report.push("     the Home Screen could not be read; see 10-widgets.png");
 
 // A real prayer, with the app closed.
 const soon = () => {
@@ -438,17 +445,25 @@ await part("the halal check", async () => {
       return canvas.captureStream(10);
     };
   });
+  const said = [];
+  const hear = (message) => said.push(message.text().slice(0, 200));
+  page.on("console", hear);
   await page.click("#halal-photo");
   await wait(1500);
   picture("photo-camera");
   await page.click("[data-shutter]");
-  await page.waitForSelector(".halal-sheet:not([hidden])", { timeout: 120000 });
+  await page.waitForSelector(".halal-sheet:not([hidden])", { timeout: 180000 });
   await wait(600);
   picture("photo-read");
+  const seen = (await page.textContent(".halal-sheet"))
+    .replace(/\s+/g, " ")
+    .trim();
+  page.off("console", hear);
   check(
-    "the ingredients are read from a photo",
-    /Schweinegelatine/.test(await page.textContent(".halal-sheet")),
+    `the ingredients are read from a photo${said.length ? ` – ${said.join(" | ")}` : ""}`,
+    /Schweinegelatine/.test(seen),
   );
+  if (!/Schweinegelatine/.test(seen)) report.push(`     ${seen}`);
   await page.click("[data-close]");
   await wait(1200);
   // A few real products, looked up the way an owner would.

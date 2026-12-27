@@ -398,7 +398,14 @@ export function mountHalal(
       };
       try {
         const { readLabel } = await import("./label.ts");
-        const { text, sure, weakest } = await readLabel(picture, progress);
+        // A reader that was stopped, as when memory runs short, starts anew once.
+        const { text, sure, weakest } = await readLabel(
+          picture,
+          progress,
+        ).catch((error: unknown) => {
+          console.warn("Label reader:", String(error));
+          return readLabel(picture, progress);
+        });
         const result = assessText(text);
         const words =
           text.match(ASIAN.test(text) ? /\p{L}{2,}/gu : /\p{L}{4,}/gu)
